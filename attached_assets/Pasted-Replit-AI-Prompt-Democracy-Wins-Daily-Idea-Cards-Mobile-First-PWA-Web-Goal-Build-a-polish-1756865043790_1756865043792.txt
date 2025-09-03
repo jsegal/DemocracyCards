@@ -1,0 +1,412 @@
+Replit AI Prompt — “Democracy Wins! Daily Idea Cards” (Mobile-First PWA + Web)
+
+Goal: Build a polished, mobile-first PWA (also works great on desktop) that shows each user a new “Democracy Wins!” card each day, lets them share the card (image + link), includes a Resources page (editable by admin with one-sentence descriptions), and ships with a secure admin panel (single admin with SMS 2FA when configured; TOTP fallback). The cards are PNG images I will upload. The app should be beautiful, accessible, and snappy.
+
+0) Tech stack & standards
+
+Framework: Next.js (App Router) + TypeScript
+
+Styling: Tailwind CSS + shadcn/ui components
+
+Icons: lucide-react
+
+State: Minimal; server actions + SWR where helpful
+
+DB: Replit DB (key/value) via @replit/database
+
+Storage: Store uploaded PNG card images in project filesystem under /public/cards/ (I will upload images there). Persist small JSON backups under /backups/.
+
+Auth (Admin only):
+
+Email + password (bcrypt).
+
+2FA via SMS (Twilio) if env vars present; otherwise TOTP fallback (time-based one-time password using otplib + QR enroll). Admin phone number via env var.
+
+PWA: Service worker, manifest, offline shell for core pages (cache the current and past 7 days card metadata, not all images).
+
+Animations: Framer Motion for smooth, tasteful transitions; add confetti burst on first view of “Today’s Card” each day.
+
+Analytics: Cloudflare Web Analytics (free, privacy-friendly). Env var token-based include.
+
+Accessibility: WCAG AA contrast, keyboard nav, proper landmarks, alt text, prefers-reduced-motion support.
+
+SEO: OG/Twitter/Bluesky card previews per card; canonical URLs, sitemap, robots; noindex admin.
+
+Testing: Basic Playwright smoke tests for: today card visible, share workflow, resources page links, admin CRUD.
+
+1) User stories (acceptance criteria)
+
+Daily card (personal rotation):
+
+Each user gets a personal next card each day from the uploaded pool.
+
+Reset occurs at local midnight (user’s timezone).
+
+Show “Today’s Card,” with fancy but subtle entrance transition; first daily view triggers confetti once.
+
+Button group: Share (uses Web Share API where supported), Copy Caption, Download Image, Permalink.
+
+“See Past Cards” link to an archive screen (paged list the user has seen before).
+
+Archive:
+
+Past cards the user has already seen, newest first; tap to open card detail/permalink.
+
+Resources:
+
+Top menu “Democracy Wins Resources.”
+
+List of links with one-sentence descriptions.
+
+Links include:
+
+https://www.democracydocket.com | “Democracy Docket — legal actions and updates on voting rights and democracy cases.”
+
+https://runforsomething.net/ | “Run For Something — helps young progressives run for down-ballot offices.”
+
+https://www.vote.org/am-i-registered-to-vote/ | “Vote.org — check if you’re registered and get voter tools.”
+
+Admin can add/edit/delete links and descriptions; reorder via drag handle.
+
+Sharing:
+
+Share image of the card (when platform allows) and a link to the app/permalink.
+
+Platforms: Facebook, X, Bluesky, Instagram (provide Download + Copy Caption flow since web-to-Instagram share is limited).
+
+Auto-generate OG/Twitter/Bluesky meta per permalink route for pretty previews.
+
+Admin:
+
+Route /admin behind auth (email + password + 2FA).
+
+CRUD for Cards: upload PNG, set status (active/draft/archived), optional title, alt text, notes, optional go-live date (if set, card only starts rotating that day or later).
+
+Rotation mode: Use an upload pool; app picks a new card per user per day. If go-live is used, only cards with go-live <= today are eligible.
+
+Resources CMS: add/edit/delete link + one-sentence description; categories/tags; drag-to-reorder.
+
+Backups: one-click Export JSON for cards/resources to /backups/resources-YYYY-MM-DD.json and /backups/cards-YYYY-MM-DD.json.
+
+Settings: Toggle web push notifications (disabled by default; only enabled if env keys present).
+
+Legal pages: About, Privacy, Terms/Disclaimer. Include a short liability disclaimer for civic info not being legal advice.
+
+Menu: Top app bar with: Today, See Past Cards, Democracy Wins Resources, About, Privacy, Feedback.
+
+Permalinks: /card/{yyyy-mm-dd} displays that day’s personal card for the current user; also support /card/id/{cardId} for a specific card file.
+
+2) Visual/brand
+
+Style: Modern, clean, accessible palette, auto light/dark theme via next-themes.
+
+Typography: System fonts (Inter fallback stack).
+
+Card display: Edge-to-edge on mobile with gentle elevation/shadow; motion on load; confetti burst (tiny, celebratory).
+
+Buttons: Large touch targets, rounded, clear labels.
+
+Empty states: Friendly guidance.
+
+3) Data model (Replit DB keys)
+
+Use a single DB namespace object with versioning, e.g. key dw:state containing:
+
+type Card = {
+  id: string;          // e.g. slug from filename: “card-vote-early”
+  filename: string;    // stored in /public/cards/
+  title?: string;
+  alt: string;         // required for a11y
+  status: 'active'|'draft'|'archived';
+  goLive?: string;     // ISO date, optional
+  createdAt: string;   // ISO
+  updatedAt: string;   // ISO
+};
+
+type Resource = {
+  id: string;
+  url: string;
+  label: string;       // Short name
+  description: string; // One sentence description
+  tags?: string[];     // e.g., ["Register","Run for Office"]
+  order: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
+type Settings = {
+  siteTitle: 'Democracy Wins!';
+  enablePush: boolean; // default false
+  analytics?: { cloudflareToken?: string };
+};
+
+type AppState = {
+  version: number;
+  cards: Card[];
+  resources: Resource[];
+  settings: Settings;
+  admin: {
+    emailHash: string;       // SHA256 of admin email
+    passwordHash: string;    // bcrypt
+    twoFA: {
+      mode: 'sms'|'totp'|'disabled';
+      phoneE164?: string;    // if sms
+      totpSecret?: string;   // if totp
+    };
+  };
+};
+
+User-side tracking (client)
+
+Generate an anonymous userId (UUID) on first load; store in localStorage (dw:uid) and cookie (dw_uid=...; Max-Age=…).
+
+Track which card was shown per day in localStorage map dw:history:{yyyy-mm-dd} -> cardId to drive the Archive.
+
+Server endpoints should accept userId to compute daily deterministic card.
+
+4) Daily rotation logic (deterministic per user)
+
+Eligible pool = cards with status === 'active' and goLive <= today (if set).
+
+Compute seed = hash(userId + yyyy-mm-dd-local).
+
+Pick index = seed % eligiblePool.length.
+
+Serve eligiblePool[index] as today’s card.
+
+This ensures each user gets a consistent but personal rotation that changes at local midnight.
+
+Client detects local midnight with a timer and triggers refresh; server also recomputes based on tzOffset header or a tz parameter.
+
+5) Routes & pages
+
+/ — Today’s Card
+
+Header with menu; large card image; buttons: Share, Copy Caption, Download, Permalink; link See Past Cards.
+
+Confetti on first daily view (store dw:lastSeenDate to avoid repeat).
+
+/archive — Past cards seen (from localStorage history). Each item links to its permalink.
+
+/resources — Democracy Wins Resources list with descriptions; category filter chips; outbound click tracking (aggregate only).
+
+/about — Short mission statement + contact.
+
+/privacy — Privacy policy (scaffold).
+
+/terms — Terms & Disclaimer (see template below).
+
+/feedback — Simple form sends to mailto:DW Feedback <{ENV.FEEDBACK_EMAIL}> (no server storage).
+
+/card/[date] — Daily permalink (computes card for that local date + userId).
+
+/card/id/[id] — Specific card id permalink (public).
+
+/admin — Auth screens (login, 2FA verify, TOTP enroll if SMS not configured).
+
+/admin/cards — Table + uploader; edit alt text/title/status/goLive; preview.
+
+/admin/resources — Reorderable list; CRUD links/descriptions/tags.
+
+/admin/settings — Toggle push (if env keys set), set analytics token, export backups.
+
+6) API (Next.js route handlers)
+
+POST /api/admin/login — email, password → issue session cookie (HttpOnly, SameSite=Lax). If 2FA required, return pending_2fa.
+
+POST /api/admin/verify-2fa — verify SMS code or TOTP; set session.
+
+POST /api/admin/logout
+
+GET /api/cards/today?tz=…&userId=… — returns today’s card metadata; server computes deterministically.
+
+GET /api/cards/:id — card by id
+
+POST /api/admin/cards — create/upload (multipart or reference filename in /public/cards)
+
+PUT /api/admin/cards/:id — update
+
+DELETE /api/admin/cards/:id
+
+GET /api/resources — list public
+
+POST /api/admin/resources — create
+
+PUT /api/admin/resources/:id — update
+
+DELETE /api/admin/resources/:id
+
+GET /api/admin/export — dumps JSON backups to /backups/*.json
+
+POST /api/track/outbound — track resource clicks (aggregate count only)
+
+POST /api/push/subscribe — (optional) save web-push subscription when enabled
+
+7) Auth & 2FA details
+
+Store admin.emailHash and admin.passwordHash in Replit DB.
+
+SMS 2FA (preferred if configured):
+
+Use Twilio with env: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER, ADMIN_PHONE_E164.
+
+On login (correct password), generate a 6-digit code (5-minute TTL), send SMS, require verify endpoint.
+
+Fallback TOTP (no Twilio):
+
+Use otplib to generate secret + QR enrollment (shown once in /admin after first login if not yet configured).
+
+Verify codes server-side.
+
+Session via iron-session (or NextAuth credentials configured minimally) with secure cookies.
+
+8) Social sharing & captions
+
+Web Share API: If available, share the page link + optionally file (if supported).
+
+Fallback UI: Buttons per platform open share URLs in new tab with correct parameters.
+
+Instagram: Provide Download button + Copy Caption (with hashtags) and short how-to note.
+
+Caption template (editable in admin settings):
+
+Today’s #DemocracyWins action: {title_or_filename_pretty}.
+Do one small thing to strengthen democracy. 💪
+{permalink}
+#Vote #CivicAction #Democracy
+
+9) PWA & notifications
+
+Installable PWA with manifest.json, icons, and service worker caching core shell + latest card metadata.
+
+Push notifications: Scaffolded but disabled by default. If env VAPID_PUBLIC_KEY & VAPID_PRIVATE_KEY are present, enable a “Remind me daily” toggle in Settings for local notification scheduling and/or Web Push subscription.
+
+10) Analytics (Cloudflare)
+
+If env CF_ANALYTICS_TOKEN present, load Cloudflare Web Analytics snippet.
+
+11) Accessibility & performance
+
+Use semantic regions (header, main, nav, footer), aria-labels, alt text from card metadata, focus rings.
+
+Respect prefers-reduced-motion (disable confetti/large transitions).
+
+Optimize card images via Next Image component.
+
+Lazy-load archive thumbnails.
+
+12) Styling & components (create these)
+
+components/AppHeader — top bar with menu & routes
+
+components/CardToday — shows today’s card + share/download buttons + confetti trigger
+
+components/ShareMenu — platform share options + Web Share API integration
+
+components/ResourceList — resource items with description and tag chips
+
+components/Admin/CardTable, CardForm, ResourceTable, ResourceForm
+
+components/ConfettiBurst — framer-motion + canvas-confetti (guarded by reduced-motion)
+
+components/Toast — simple global toast for copy/download success
+
+13) Project structure
+/app
+  /(public)
+    /page.tsx              # Today
+    /archive/page.tsx
+    /resources/page.tsx
+    /about/page.tsx
+    /privacy/page.tsx
+    /terms/page.tsx
+    /feedback/page.tsx
+    /card/[date]/page.tsx
+    /card/id/[id]/page.tsx
+  /admin
+    /login/page.tsx
+    /page.tsx              # redirect to /admin/cards
+    /cards/page.tsx
+    /resources/page.tsx
+    /settings/page.tsx
+  /api/...                 # route handlers described above
+/public
+  /cards/                  # PNG uploads
+  /icons/*                 # PWA icons
+/backups/                  # JSON exports
+/lib
+  db.ts                    # Replit DB wrapper
+  auth.ts                  # session, bcrypt, 2FA helpers
+  rotation.ts              # deterministic selection logic
+  time.ts                  # local date helpers
+/components/*              # as listed
+/styles/globals.css
+/next.config.js
+/tailwind.config.ts
+/postcss.config.js
+
+14) Defaults & seed
+
+Seed DB with 3 sample resource links (as above) with descriptions.
+
+Seed Settings with site title, push disabled.
+
+No cards bundled; page shows an “Upload cards in Admin” empty state until I add PNGs.
+
+15) Security
+
+Admin pages behind auth + 2FA code.
+
+Rate-limit login and 2FA verify endpoints.
+
+Sanitize filenames and alt text.
+
+Only serve images from /public/cards/.
+
+Set strong CSP headers where feasible; helmet equivalents via Next middleware.
+
+16) Legal copy templates
+
+About: Short mission text placeholder.
+
+Privacy: Basic template (no tracking beyond Cloudflare analytics; no personal data storage except anonymous userId in local storage/cookie; admin account only).
+
+Terms/Disclaimer (include this section):
+
+Disclaimer: The information provided by Democracy Wins! is for general civic engagement and educational purposes only and does not constitute legal advice. We do not guarantee completeness or timeliness of external resources. Links to third-party sites are provided for convenience; we are not responsible for their content. Always verify voter information with your local election officials.
+
+17) Testing (Playwright—basic)
+
+Loads / and displays Today’s Card (or empty state if none).
+
+Tapping See Past Cards navigates to /archive.
+
+Resources page has at least the three seeded links and they open in new tab.
+
+Admin login flow works; 2FA prompt appears when configured; CRUD for cards/resources works.
+
+18) Env vars to support (document in README)
+
+ADMIN_EMAIL (plaintext, hashed on boot if not present in DB)
+
+ADMIN_PASSWORD_HASH (bcrypt) or ADMIN_PASSWORD (hash at first run)
+
+ADMIN_PHONE_E164 (e.g., +15551234567)
+
+TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER (optional; enable SMS 2FA)
+
+CF_ANALYTICS_TOKEN (optional)
+
+VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY (optional; enable Web Push)
+
+FEEDBACK_EMAIL (for mailto link)
+
+19) Nice-to-haves (implement if quick)
+
+“Copy Caption” fills the template with hashtags + permalink.
+
+Local “Daily reminder” (Notification API + setTimeout for local midnight) if push not enabled.
+
+Drag-and-drop reorder for resources via keyboard accessible handles.
+
+Build all of the above now. Create clean, commented code and ensure it looks polished on mobile first with delightful micro-interactions, while staying accessible. After scaffolding, leave TODO comments where I need to upload PNGs to /public/cards/ and where to set env vars.
