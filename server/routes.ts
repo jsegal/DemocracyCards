@@ -1,0 +1,423 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import session from "express-session";
+import { storage } from "./storage";
+import { hashPassword, verifyPassword, hashEmail, generateSMSCode } from "./lib/auth";
+import { getDailyCard, getLocalDateString } from "./lib/rotation";
+import { createTwilioService } from "./lib/twilio";
+import { generateTOTPSecret, verifyTOTPCode, generateTOTPQRUrl } from "./lib/totp";
+import { requireAuth, requirePending2FA } from "./middleware/auth";
+import { createRateLimit } from "./middleware/rate-limit";
+import { 
+  loginSchema, 
+  verify2FASchema, 
+  insertCardSchema, 
+  updateCardSchema,
+  insertResourceSchema,
+  updateResourceSchema,
+  adminSettingsSchema
+} from "@shared/schema";
+import multer from "multer";
+import path from "path";
+import fs from "fs/promises";
+
+const upload = multer({ 
+  dest: path.join(process.cwd(), 'client/public/cards/'),
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype === 'image/png') {
+      cb(null, true);
+    } else {
+      cb(new Error('Only PNG files are allowed'));
+    }
+  },
+  limits: {
+    fileSize: 5 * 1024 * 1024, // 5MB
+  }
+});
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Initialize admin if not exists
+  await initializeAdmin();
+
+  // Session middleware
+  app.use(session({
+    secret: process.env.SESSION_SECRET || 'democracy-wins-dev-secret-change-in-production',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      secure: process.env.NODE_ENV === 'production',
+      httpOnly: true,
+      maxAge: 24 * 60 * 60 * 1000, // 24 hours
+    },
+  }));
+
+  // Rate limiting
+  const loginRateLimit = createRateLimit(15 * 60 * 1000, 5); // 5 attempts per 15 minutes
+  const apiRateLimit = createRateLimit(60 * 1000, 60); // 60 requests per minute
+
+  // Public API routes
+  app.get('/api/cards/today', async (req, res) => {
+    try {
+      const { userId, tz } = req.query;
+      
+      if (!userId) {
+        return res.status(400).json({ error: 'userId required' });
+      }
+
+      const cards = await storage.getCards();
+      const localDate = getLocalDateString(tz as string);
+      const todayCard = getDailyCard(userId as string, cards, localDate, tz as string);
+
+      if (!todayCard) {
+        return res.json({ card: null });
+      }
+
+      res.json({ card: todayCard, date: localDate });
+    } catch (error) {
+      console.error('Error fetching today card:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.get('/api/cards/:id', async (req, res) => {
+    try {
+      const card = await storage.getCard(req.params.id);
+      if (!card) {
+        return res.status(404).json({ error: 'Card not found' });
+      }
+      res.json({ card });
+    } catch (error) {
+      console.error('Error fetching card:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.get('/api/resources', async (req, res) => {
+    try {
+      const resources = await storage.getResources();
+      res.json({ resources });
+    } catch (error) {
+      console.error('Error fetching resources:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.post('/api/track/outbound', apiRateLimit, async (req, res) => {
+    try {
+      // In production, track to analytics
+      console.log('Outbound click tracked:', req.body);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error tracking outbound click:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  // Admin authentication routes
+  app.post('/api/admin/login', loginRateLimit, async (req, res) => {
+    try {
+      const { email, password } = loginSchema.parse(req.body);
+      
+      const admin = await storage.getAdmin();
+      const emailHash = hashEmail(email);
+      
+      if (admin.emailHash !== emailHash) {
+        return res.status(401).json({ error: 'Invalid credentials' });
+      }
+
+      const isValidPassword = await verifyPassword(password, admin.passwordHash);
+      if (!isValidPassword) {
+        return res.status(401).json({ error: 'Invalid credentials' });
+      }
+
+      // Check if 2FA is required
+      if (admin.twoFA.mode !== 'disabled') {
+        req.session.pending2FA = true;
+        
+        if (admin.twoFA.mode === 'sms' && admin.twoFA.phoneE164) {
+          const code = generateSMSCode();
+          const expiry = Date.now() + 5 * 60 * 1000; // 5 minutes
+          
+          req.session.smsCode = code;
+          req.session.smsCodeExpiry = expiry;
+          
+          const twilioService = createTwilioService();
+          if (twilioService) {
+            await twilioService.sendSMS(admin.twoFA.phoneE164, `Democracy Wins! verification code: ${code}`);
+          }
+        }
+        
+        return res.json({ requires2FA: true, method: admin.twoFA.mode });
+      }
+
+      req.session.adminId = 'admin';
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Login error:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.post('/api/admin/verify-2fa', requirePending2FA, async (req, res) => {
+    try {
+      const { code } = verify2FASchema.parse(req.body);
+      const admin = await storage.getAdmin();
+
+      let isValid = false;
+
+      if (admin.twoFA.mode === 'sms') {
+        const now = Date.now();
+        if (req.session.smsCode && 
+            req.session.smsCodeExpiry && 
+            now < req.session.smsCodeExpiry &&
+            req.session.smsCode === code) {
+          isValid = true;
+        }
+      } else if (admin.twoFA.mode === 'totp' && admin.twoFA.totpSecret) {
+        isValid = verifyTOTPCode(admin.twoFA.totpSecret, code);
+      }
+
+      if (!isValid) {
+        return res.status(401).json({ error: 'Invalid verification code' });
+      }
+
+      req.session.adminId = 'admin';
+      req.session.pending2FA = false;
+      delete req.session.smsCode;
+      delete req.session.smsCodeExpiry;
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error('2FA verification error:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.post('/api/admin/logout', (req, res) => {
+    req.session.destroy((err) => {
+      if (err) {
+        console.error('Logout error:', err);
+      }
+      res.json({ success: true });
+    });
+  });
+
+  // Admin card management
+  app.get('/api/admin/cards', requireAuth, async (req, res) => {
+    try {
+      const cards = await storage.getCards();
+      res.json({ cards });
+    } catch (error) {
+      console.error('Error fetching admin cards:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.post('/api/admin/cards', requireAuth, upload.single('file'), async (req, res) => {
+    try {
+      let cardData: any = req.body;
+
+      if (req.file) {
+        // Handle file upload
+        const filename = `${Date.now()}-${req.file.originalname}`;
+        const finalPath = path.join(process.cwd(), 'client/public/cards', filename);
+        await fs.rename(req.file.path, finalPath);
+        cardData.filename = filename;
+        cardData.id = filename.replace('.png', '');
+      }
+
+      const validatedCard = insertCardSchema.parse(cardData);
+      const card = await storage.createCard(validatedCard);
+      
+      res.json({ card });
+    } catch (error) {
+      console.error('Error creating card:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.put('/api/admin/cards/:id', requireAuth, async (req, res) => {
+    try {
+      const updates = updateCardSchema.parse(req.body);
+      const card = await storage.updateCard(req.params.id, updates);
+      res.json({ card });
+    } catch (error) {
+      console.error('Error updating card:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.delete('/api/admin/cards/:id', requireAuth, async (req, res) => {
+    try {
+      await storage.deleteCard(req.params.id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error deleting card:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  // Admin resource management
+  app.get('/api/admin/resources', requireAuth, async (req, res) => {
+    try {
+      const resources = await storage.getResources();
+      res.json({ resources });
+    } catch (error) {
+      console.error('Error fetching admin resources:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.post('/api/admin/resources', requireAuth, async (req, res) => {
+    try {
+      const resourceData = insertResourceSchema.parse(req.body);
+      const resource = await storage.createResource(resourceData);
+      res.json({ resource });
+    } catch (error) {
+      console.error('Error creating resource:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.put('/api/admin/resources/:id', requireAuth, async (req, res) => {
+    try {
+      const updates = updateResourceSchema.parse(req.body);
+      const resource = await storage.updateResource(req.params.id, updates);
+      res.json({ resource });
+    } catch (error) {
+      console.error('Error updating resource:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.delete('/api/admin/resources/:id', requireAuth, async (req, res) => {
+    try {
+      await storage.deleteResource(req.params.id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error deleting resource:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.post('/api/admin/resources/reorder', requireAuth, async (req, res) => {
+    try {
+      const { resourceIds } = req.body;
+      await storage.reorderResources(resourceIds);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error reordering resources:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  // Admin settings
+  app.get('/api/admin/settings', requireAuth, async (req, res) => {
+    try {
+      const settings = await storage.getSettings();
+      res.json({ settings });
+    } catch (error) {
+      console.error('Error fetching settings:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.put('/api/admin/settings', requireAuth, async (req, res) => {
+    try {
+      const updates = adminSettingsSchema.parse(req.body);
+      await storage.updateSettings(updates);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error updating settings:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.post('/api/admin/setup-totp', requireAuth, async (req, res) => {
+    try {
+      const admin = await storage.getAdmin();
+      
+      if (admin.twoFA.mode === 'totp' && admin.twoFA.totpSecret) {
+        return res.status(400).json({ error: 'TOTP already configured' });
+      }
+
+      const secret = generateTOTPSecret();
+      const adminEmail = process.env.ADMIN_EMAIL || 'admin@democracywins.com';
+      const qrUrl = generateTOTPQRUrl(secret, adminEmail);
+
+      await storage.updateAdmin({
+        twoFA: {
+          mode: 'totp',
+          totpSecret: secret,
+        },
+      });
+
+      res.json({ qrUrl, secret });
+    } catch (error) {
+      console.error('Error setting up TOTP:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  app.get('/api/admin/export', requireAuth, async (req, res) => {
+    try {
+      const { cardsFile, resourcesFile } = await storage.exportBackup();
+      res.json({ 
+        success: true, 
+        files: [
+          path.basename(cardsFile),
+          path.basename(resourcesFile)
+        ]
+      });
+    } catch (error) {
+      console.error('Error exporting backup:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  // Check auth status
+  app.get('/api/admin/auth-status', (req, res) => {
+    res.json({ 
+      authenticated: !!req.session.adminId,
+      pending2FA: !!req.session.pending2FA 
+    });
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
+
+async function initializeAdmin() {
+  try {
+    const admin = await storage.getAdmin();
+    
+    // Initialize admin from env vars if not set
+    const adminEmail = process.env.ADMIN_EMAIL;
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    const adminPasswordHash = process.env.ADMIN_PASSWORD_HASH;
+    
+    if (adminEmail && !admin.emailHash) {
+      const emailHash = hashEmail(adminEmail);
+      let passwordHash = adminPasswordHash;
+      
+      if (!passwordHash && adminPassword) {
+        passwordHash = await hashPassword(adminPassword);
+      }
+      
+      if (passwordHash) {
+        await storage.updateAdmin({
+          emailHash,
+          passwordHash,
+          twoFA: {
+            mode: process.env.ADMIN_PHONE_E164 ? 'sms' : 'disabled',
+            phoneE164: process.env.ADMIN_PHONE_E164,
+          },
+        });
+        
+        console.log('Admin account initialized from environment variables');
+      }
+    }
+  } catch (error) {
+    console.error('Error initializing admin:', error);
+  }
+}

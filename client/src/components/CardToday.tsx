@@ -1,0 +1,244 @@
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { Share, Download, Copy, Link as LinkIcon, Vote } from "lucide-react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { ShareMenu } from "./ShareMenu";
+import { ConfettiBurst } from "./ConfettiBurst";
+import { useToast } from "@/hooks/use-toast";
+import { formatDisplayDate } from "@/lib/time";
+import { hasSeenTodaysCard, markTodaysCardSeen } from "@/lib/user-tracking";
+import type { Card } from "@shared/schema";
+
+interface CardTodayProps {
+  card: Card | null;
+  date: string;
+}
+
+export function CardToday({ card, date }: CardTodayProps) {
+  const [showShare, setShowShare] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (card && !hasSeenTodaysCard()) {
+      setShowConfetti(true);
+      markTodaysCardSeen();
+    }
+  }, [card]);
+
+  const handleShare = async () => {
+    if (!card) return;
+
+    const shareData = {
+      title: `Democracy Wins! - ${card.title || card.filename}`,
+      text: `Today's #DemocracyWins action: ${card.title || card.filename}. Do one small thing to strengthen democracy. 💪`,
+      url: window.location.href,
+    };
+
+    if (navigator.share && navigator.canShare?.(shareData)) {
+      try {
+        await navigator.share(shareData);
+        toast({ title: "Card shared!", description: "Thanks for spreading democracy!" });
+      } catch (error) {
+        if ((error as Error).name !== 'AbortError') {
+          setShowShare(true);
+        }
+      }
+    } else {
+      setShowShare(true);
+    }
+  };
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      toast({ title: "Link copied!", description: "Permalink copied to clipboard" });
+    } catch (error) {
+      toast({ 
+        title: "Copy failed", 
+        description: "Please copy the URL manually",
+        variant: "destructive" 
+      });
+    }
+  };
+
+  const handleDownload = () => {
+    if (!card) return;
+    
+    const link = document.createElement('a');
+    link.href = `/cards/${card.filename}`;
+    link.download = card.filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    toast({ title: "Download started!", description: "Card image is being downloaded" });
+  };
+
+  const handleCopyCaption = async () => {
+    if (!card) return;
+    
+    const caption = `Today's #DemocracyWins action: ${card.title || card.filename}.\nDo one small thing to strengthen democracy. 💪\n${window.location.href}\n#Vote #CivicAction #Democracy`;
+    
+    try {
+      await navigator.clipboard.writeText(caption);
+      toast({ title: "Caption copied!", description: "Ready to paste on social media" });
+    } catch (error) {
+      toast({ 
+        title: "Copy failed", 
+        description: "Please copy the caption manually",
+        variant: "destructive" 
+      });
+    }
+  };
+
+  if (!card) {
+    return (
+      <section className="py-6 px-4">
+        <div className="container mx-auto max-w-md">
+          <div className="text-center">
+            <h2 className="text-2xl font-bold text-foreground mb-2">Today's Action</h2>
+            <p className="text-muted-foreground mb-6">{formatDisplayDate(date)}</p>
+            
+            <div className="bg-card rounded-2xl card-shadow p-8 text-center">
+              <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
+                <Vote className="w-8 h-8 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-semibold text-card-foreground mb-2">
+                No cards available
+              </h3>
+              <p className="text-muted-foreground text-sm">
+                Check back later for your daily democracy action!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="py-6 px-4">
+      <div className="container mx-auto max-w-md">
+        {/* Confetti container */}
+        <div className="relative mb-6">
+          {showConfetti && <ConfettiBurst onComplete={() => setShowConfetti(false)} />}
+          
+          <motion.div 
+            className="text-center"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <h2 className="text-2xl font-bold text-foreground mb-2">Today's Action</h2>
+            <p className="text-muted-foreground mb-6">{formatDisplayDate(date)}</p>
+          </motion.div>
+        </div>
+
+        {/* Card Display */}
+        <motion.div 
+          className="relative"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <div className="bg-card rounded-2xl card-shadow overflow-hidden">
+            <img 
+              src={`/cards/${card.filename}`}
+              alt={card.alt}
+              className="w-full h-80 object-cover"
+              data-testid="img-today-card"
+            />
+            {(card.title || card.alt) && (
+              <div className="p-6">
+                <h3 className="text-xl font-semibold text-card-foreground mb-2" data-testid="text-card-title">
+                  {card.title || card.alt}
+                </h3>
+                <p className="text-muted-foreground text-sm" data-testid="text-card-description">
+                  Take action to strengthen democracy today
+                </p>
+              </div>
+            )}
+          </div>
+        </motion.div>
+
+        {/* Share Actions */}
+        <motion.div 
+          className="mt-6"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+        >
+          <div className="grid grid-cols-2 gap-3 mb-4">
+            <Button 
+              onClick={handleShare}
+              className="flex items-center justify-center space-x-2"
+              data-testid="button-share"
+            >
+              <Share className="w-5 h-5" />
+              <span>Share</span>
+            </Button>
+            
+            <Button 
+              variant="secondary"
+              onClick={handleDownload}
+              className="flex items-center justify-center space-x-2"
+              data-testid="button-download"
+            >
+              <Download className="w-5 h-5" />
+              <span>Download</span>
+            </Button>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-3">
+            <Button 
+              variant="outline"
+              onClick={handleCopyCaption}
+              className="flex items-center justify-center space-x-2"
+              data-testid="button-copy-caption"
+            >
+              <Copy className="w-4 h-4" />
+              <span>Copy Caption</span>
+            </Button>
+            
+            <Button 
+              variant="outline"
+              onClick={handleCopyLink}
+              className="flex items-center justify-center space-x-2"
+              data-testid="button-copy-link"
+            >
+              <LinkIcon className="w-4 h-4" />
+              <span>Permalink</span>
+            </Button>
+          </div>
+        </motion.div>
+
+        {/* Archive Link */}
+        <motion.div 
+          className="mt-8 text-center"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.6 }}
+        >
+          <Link 
+            href="/archive"
+            className="inline-flex items-center space-x-2 text-primary hover:text-primary/80 transition-colors"
+            data-testid="link-archive"
+          >
+            <span className="font-medium">See Past Cards</span>
+            <span className="text-sm">→</span>
+          </Link>
+        </motion.div>
+
+        {/* Share Menu Overlay */}
+        {showShare && (
+          <ShareMenu 
+            card={card}
+            onClose={() => setShowShare(false)}
+          />
+        )}
+      </div>
+    </section>
+  );
+}

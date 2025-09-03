@@ -1,0 +1,64 @@
+# Democracy Wins! - Civic Engagement PWA
+
+## Overview
+
+Democracy Wins! is a mobile-first Progressive Web App (PWA) that delivers daily democracy action cards to inspire civic engagement. The application provides personalized card rotation, social sharing capabilities, and curated democracy resources. It features a secure admin interface for content management and supports both mobile and desktop experiences.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React with TypeScript using Vite as the build tool
+- **Routing**: Wouter for lightweight client-side routing
+- **Styling**: Tailwind CSS with shadcn/ui component library for consistent design
+- **State Management**: TanStack Query for server state and React hooks for local state
+- **Animation**: Framer Motion for smooth transitions and user interactions
+- **PWA Features**: Service worker for offline capabilities, web app manifest for installability
+
+### Backend Architecture
+- **Framework**: Express.js with TypeScript for API server
+- **Session Management**: Express-session with in-memory storage for admin authentication
+- **Authentication**: Email/password with bcrypt hashing, optional 2FA via SMS (Twilio) or TOTP
+- **Data Storage**: Custom memory storage implementation with JSON backup capabilities
+- **File Upload**: Multer for handling card image uploads (PNG format only)
+- **Card Rotation**: Deterministic algorithm using crypto hashing for daily personalized card selection
+
+### Data Storage Solutions
+- **Primary Storage**: In-memory storage with structured data models for cards, resources, settings, and admin data
+- **File Storage**: Static PNG images stored in `/client/public/cards/` directory
+- **Backup System**: JSON exports stored in `/backups/` directory for data persistence
+- **User Tracking**: Browser localStorage for user ID generation and card viewing history
+
+### Authentication and Authorization
+- **Admin-Only Access**: Single admin account with email/password authentication
+- **Two-Factor Authentication**: Optional SMS via Twilio or TOTP with QR code enrollment
+- **Session Security**: HTTP-only cookies with CSRF protection and secure flags in production
+- **Rate Limiting**: Custom middleware for login attempt protection
+
+### External Service Integrations
+- **SMS Service**: Twilio for 2FA SMS delivery (optional)
+- **Analytics**: Cloudflare Web Analytics for privacy-friendly tracking (optional)
+- **Push Notifications**: VAPID keys for browser push notifications (optional)
+- **Social Sharing**: Web Share API with fallback to custom share menu for multiple platforms
+
+## External Dependencies
+
+### Core Dependencies
+- **Database**: Uses Drizzle ORM configuration but currently implements custom memory storage
+- **UI Components**: Radix UI primitives via shadcn/ui for accessible component foundation
+- **Form Handling**: React Hook Form with Zod validation for type-safe form management
+- **Date Handling**: date-fns for date manipulation and formatting
+
+### Optional Services
+- **Twilio**: SMS delivery for two-factor authentication
+- **Cloudflare Analytics**: Privacy-focused web analytics
+- **VAPID**: Web push notification service
+
+### Development Tools
+- **TypeScript**: Full type safety across frontend, backend, and shared schemas
+- **ESBuild**: Fast bundling for production builds
+- **Tailwind CSS**: Utility-first styling with design system variables
+- **Vite**: Development server and build tool with hot module replacement

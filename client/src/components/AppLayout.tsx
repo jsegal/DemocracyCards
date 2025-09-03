@@ -1,0 +1,148 @@
+import { AppHeader } from "./AppHeader";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { Link, useLocation } from "wouter";
+import { Home, History, BookOpen, Info } from "lucide-react";
+
+interface AppLayoutProps {
+  children: React.ReactNode;
+}
+
+export function AppLayout({ children }: AppLayoutProps) {
+  const isMobile = useIsMobile();
+  const [location] = useLocation();
+
+  return (
+    <div className="min-h-full flex flex-col">
+      <AppHeader />
+      
+      <main className="flex-1">
+        {children}
+      </main>
+
+      {/* Mobile Navigation */}
+      {isMobile && (
+        <nav className="fixed bottom-0 left-0 right-0 bg-card border-t border-border z-40">
+          <div className="grid grid-cols-4 py-2">
+            <Link href="/">
+              <a 
+                className={`flex flex-col items-center py-2 ${
+                  location === '/' ? 'text-primary' : 'text-muted-foreground'
+                }`}
+                data-testid="nav-today"
+              >
+                <Home className="w-5 h-5 mb-1" />
+                <span className="text-xs">Today</span>
+              </a>
+            </Link>
+            
+            <Link href="/archive">
+              <a 
+                className={`flex flex-col items-center py-2 ${
+                  location === '/archive' ? 'text-primary' : 'text-muted-foreground'
+                }`}
+                data-testid="nav-archive"
+              >
+                <History className="w-5 h-5 mb-1" />
+                <span className="text-xs">Archive</span>
+              </a>
+            </Link>
+            
+            <Link href="/resources">
+              <a 
+                className={`flex flex-col items-center py-2 ${
+                  location === '/resources' ? 'text-primary' : 'text-muted-foreground'
+                }`}
+                data-testid="nav-resources"
+              >
+                <BookOpen className="w-5 h-5 mb-1" />
+                <span className="text-xs">Resources</span>
+              </a>
+            </Link>
+            
+            <Link href="/about">
+              <a 
+                className={`flex flex-col items-center py-2 ${
+                  location === '/about' ? 'text-primary' : 'text-muted-foreground'
+                }`}
+                data-testid="nav-about"
+              >
+                <Info className="w-5 h-5 mb-1" />
+                <span className="text-xs">About</span>
+              </a>
+            </Link>
+          </div>
+        </nav>
+      )}
+
+      {/* Footer */}
+      <footer className="bg-muted/30 mt-16 py-8 px-4 mb-16 md:mb-0">
+        <div className="container mx-auto max-w-4xl">
+          <div className="grid md:grid-cols-3 gap-8">
+            <div>
+              <div className="flex items-center space-x-2 mb-4">
+                <div className="w-6 h-6 bg-primary rounded-lg flex items-center justify-center">
+                  <Home className="w-4 h-4 text-primary-foreground" />
+                </div>
+                <span className="font-semibold text-foreground">Democracy Wins!</span>
+              </div>
+              <p className="text-sm text-muted-foreground">
+                Daily actions to strengthen democracy, one card at a time.
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-medium text-foreground mb-3">Quick Links</h4>
+              <div className="space-y-2 text-sm">
+                <Link href="/about">
+                  <a className="block text-muted-foreground hover:text-foreground transition-colors">About</a>
+                </Link>
+                <Link href="/privacy">
+                  <a className="block text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
+                </Link>
+                <Link href="/terms">
+                  <a className="block text-muted-foreground hover:text-foreground transition-colors">Terms</a>
+                </Link>
+                <Link href="/feedback">
+                  <a className="block text-muted-foreground hover:text-foreground transition-colors">Feedback</a>
+                </Link>
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="font-medium text-foreground mb-3">Connect</h4>
+              <div className="flex space-x-3">
+                <a 
+                  href="#" 
+                  className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center hover:bg-muted/80 transition-colors"
+                  aria-label="Twitter"
+                >
+                  <span className="w-4 h-4 text-muted-foreground">𝕏</span>
+                </a>
+                <a 
+                  href="#" 
+                  className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center hover:bg-muted/80 transition-colors"
+                  aria-label="Facebook"
+                >
+                  <span className="w-4 h-4 text-muted-foreground">f</span>
+                </a>
+                <a 
+                  href="#" 
+                  className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center hover:bg-muted/80 transition-colors"
+                  aria-label="Instagram"
+                >
+                  <span className="w-4 h-4 text-muted-foreground">📷</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <div className="border-t border-border mt-8 pt-4 text-center">
+            <p className="text-xs text-muted-foreground">
+              © 2024 Democracy Wins! • Empowering civic engagement through daily action.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

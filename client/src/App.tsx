@@ -1,0 +1,69 @@
+import { Switch, Route } from "wouter";
+import { queryClient } from "./lib/queryClient";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { ThemeProvider } from "@/components/ThemeProvider";
+
+// Public pages
+import Today from "@/pages/today";
+import Archive from "@/pages/archive";
+import Resources from "@/pages/resources";
+import About from "@/pages/about";
+import Privacy from "@/pages/privacy";
+import Terms from "@/pages/terms";
+import Feedback from "@/pages/feedback";
+import CardPermalink from "@/pages/card-permalink";
+
+// Admin pages
+import AdminLogin from "@/pages/admin/login";
+import AdminDashboard from "@/pages/admin/dashboard";
+import AdminCards from "@/pages/admin/cards";
+import AdminResources from "@/pages/admin/resources";
+import AdminSettings from "@/pages/admin/settings";
+import AdminVerify2FA from "@/pages/admin/verify-2fa";
+
+import NotFound from "@/pages/not-found";
+
+function Router() {
+  return (
+    <Switch>
+      {/* Public routes */}
+      <Route path="/" component={Today} />
+      <Route path="/archive" component={Archive} />
+      <Route path="/resources" component={Resources} />
+      <Route path="/about" component={About} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/terms" component={Terms} />
+      <Route path="/feedback" component={Feedback} />
+      <Route path="/card/:date" component={CardPermalink} />
+      <Route path="/card/id/:id" component={CardPermalink} />
+      
+      {/* Admin routes */}
+      <Route path="/admin" component={AdminDashboard} />
+      <Route path="/admin/login" component={AdminLogin} />
+      <Route path="/admin/verify-2fa" component={AdminVerify2FA} />
+      <Route path="/admin/cards" component={AdminCards} />
+      <Route path="/admin/resources" component={AdminResources} />
+      <Route path="/admin/settings" component={AdminSettings} />
+      
+      {/* Fallback to 404 */}
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </ThemeProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;
