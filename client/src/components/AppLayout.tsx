@@ -23,52 +23,48 @@ export function AppLayout({ children }: AppLayoutProps) {
       {isMobile && (
         <nav className="fixed bottom-0 left-0 right-0 bg-card border-t border-border z-40">
           <div className="grid grid-cols-4 py-2">
-            <Link href="/">
-              <a 
-                className={`flex flex-col items-center py-2 ${
-                  location === '/' ? 'text-primary' : 'text-muted-foreground'
-                }`}
-                data-testid="nav-today"
-              >
-                <Home className="w-5 h-5 mb-1" />
-                <span className="text-xs">Today</span>
-              </a>
+            <Link 
+              href="/"
+              className={`flex flex-col items-center py-2 ${
+                location === '/' ? 'text-primary' : 'text-muted-foreground'
+              }`}
+              data-testid="nav-today"
+            >
+              <Home className="w-5 h-5 mb-1" />
+              <span className="text-xs">Today</span>
             </Link>
             
-            <Link href="/archive">
-              <a 
-                className={`flex flex-col items-center py-2 ${
-                  location === '/archive' ? 'text-primary' : 'text-muted-foreground'
-                }`}
-                data-testid="nav-archive"
-              >
-                <History className="w-5 h-5 mb-1" />
-                <span className="text-xs">Archive</span>
-              </a>
+            <Link 
+              href="/archive"
+              className={`flex flex-col items-center py-2 ${
+                location === '/archive' ? 'text-primary' : 'text-muted-foreground'
+              }`}
+              data-testid="nav-archive"
+            >
+              <History className="w-5 h-5 mb-1" />
+              <span className="text-xs">Archive</span>
             </Link>
             
-            <Link href="/resources">
-              <a 
-                className={`flex flex-col items-center py-2 ${
-                  location === '/resources' ? 'text-primary' : 'text-muted-foreground'
-                }`}
-                data-testid="nav-resources"
-              >
-                <BookOpen className="w-5 h-5 mb-1" />
-                <span className="text-xs">Resources</span>
-              </a>
+            <Link 
+              href="/resources"
+              className={`flex flex-col items-center py-2 ${
+                location === '/resources' ? 'text-primary' : 'text-muted-foreground'
+              }`}
+              data-testid="nav-resources"
+            >
+              <BookOpen className="w-5 h-5 mb-1" />
+              <span className="text-xs">Resources</span>
             </Link>
             
-            <Link href="/about">
-              <a 
-                className={`flex flex-col items-center py-2 ${
-                  location === '/about' ? 'text-primary' : 'text-muted-foreground'
-                }`}
-                data-testid="nav-about"
-              >
-                <Info className="w-5 h-5 mb-1" />
-                <span className="text-xs">About</span>
-              </a>
+            <Link 
+              href="/about"
+              className={`flex flex-col items-center py-2 ${
+                location === '/about' ? 'text-primary' : 'text-muted-foreground'
+              }`}
+              data-testid="nav-about"
+            >
+              <Info className="w-5 h-5 mb-1" />
+              <span className="text-xs">About</span>
             </Link>
           </div>
         </nav>
@@ -93,17 +89,29 @@ export function AppLayout({ children }: AppLayoutProps) {
             <div>
               <h4 className="font-medium text-foreground mb-3">Quick Links</h4>
               <div className="space-y-2 text-sm">
-                <Link href="/about">
-                  <a className="block text-muted-foreground hover:text-foreground transition-colors">About</a>
+                <Link 
+                  href="/about"
+                  className="block text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  About
                 </Link>
-                <Link href="/privacy">
-                  <a className="block text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
+                <Link 
+                  href="/privacy"
+                  className="block text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Privacy
                 </Link>
-                <Link href="/terms">
-                  <a className="block text-muted-foreground hover:text-foreground transition-colors">Terms</a>
+                <Link 
+                  href="/terms"
+                  className="block text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Terms
                 </Link>
-                <Link href="/feedback">
-                  <a className="block text-muted-foreground hover:text-foreground transition-colors">Feedback</a>
+                <Link 
+                  href="/feedback"
+                  className="block text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Feedback
                 </Link>
               </div>
             </div>
