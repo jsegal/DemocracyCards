@@ -12,6 +12,14 @@ export const democracyHistory: DemocracyEvent[] = [
   {
     month: 1,
     day: 1,
+    year: 1808,
+    title: "U.S. Bans Transatlantic Slave Trade",
+    description: "The United States officially ended the legal importation of enslaved Africans, taking an early step toward human rights.",
+    category: 'human_rights'
+  },
+  {
+    month: 1,
+    day: 1,
     year: 1863,
     title: "Emancipation Proclamation",
     description: "President Abraham Lincoln issued the Emancipation Proclamation, freeing enslaved people in rebellious states and marking a crucial step toward equal rights for all Americans.",
@@ -19,11 +27,51 @@ export const democracyHistory: DemocracyEvent[] = [
   },
   {
     month: 1,
-    day: 15,
-    year: 1870,
-    title: "First African American Senator",
-    description: "Hiram Revels became the first African American to serve in the U.S. Senate, representing Mississippi and breaking barriers in political representation.",
-    category: 'civil_rights'
+    day: 4,
+    year: 1975,
+    title: "Indian Self-Determination Act",
+    description: "This act empowered Native American tribes to manage federal programs directly, advancing Indigenous sovereignty and self-governance.",
+    category: 'indigenous_rights'
+  },
+  {
+    month: 1,
+    day: 12,
+    year: 1932,
+    title: "Hattie Caraway First Elected Female Senator",
+    description: "Hattie Caraway became the first woman to win a U.S. Senate seat by election, breaking barriers in political representation.",
+    category: 'representation'
+  },
+  {
+    month: 1,
+    day: 16,
+    year: 1883,
+    title: "Pendleton Civil Service Reform Act",
+    description: "This act introduced merit-based hiring for government jobs, reducing corruption and strengthening democratic institutions.",
+    category: 'anti_corruption'
+  },
+  {
+    month: 1,
+    day: 20,
+    year: 2021,
+    title: "Kamala Harris Sworn as Vice President",
+    description: "Kamala Harris became the first woman, first Black person, and first South Asian person to serve as Vice President of the United States.",
+    category: 'representation'
+  },
+  {
+    month: 1,
+    day: 22,
+    year: 1973,
+    title: "Roe v. Wade Decision",
+    description: "The Supreme Court recognized a constitutional right to abortion, expanding reproductive freedom (later overturned in 2022).",
+    category: 'reproductive_rights'
+  },
+  {
+    month: 1,
+    day: 29,
+    year: 2009,
+    title: "Lilly Ledbetter Fair Pay Act",
+    description: "This act strengthened workers' ability to fight pay discrimination, advancing gender equality in the workplace.",
+    category: 'womens_rights'
   },
   {
     month: 1,
@@ -45,11 +93,27 @@ export const democracyHistory: DemocracyEvent[] = [
   },
   {
     month: 2,
-    day: 26,
-    year: 1869,
-    title: "First African American in Congress",
-    description: "Jefferson Franklin Long became the first African American to speak on the floor of the U.S. House of Representatives.",
+    day: 5,
+    year: 1993,
+    title: "Family and Medical Leave Act",
+    description: "This act provided job-protected unpaid leave for family or medical needs, supporting worker rights and family welfare.",
+    category: 'labor_rights'
+  },
+  {
+    month: 2,
+    day: 12,
+    year: 1909,
+    title: "NAACP Founded",
+    description: "The National Association for the Advancement of Colored People was founded, organizing national advocacy for racial justice and equal rights.",
     category: 'civil_rights'
+  },
+  {
+    month: 2,
+    day: 25,
+    year: 1870,
+    title: "Hiram Revels First African American Senator",
+    description: "Hiram Revels was sworn in as the first African American U.S. Senator, representing Mississippi and marking the first Black representation in the Senate.",
+    category: 'representation'
   },
   
   // March
@@ -63,6 +127,46 @@ export const democracyHistory: DemocracyEvent[] = [
   },
   {
     month: 3,
+    day: 9,
+    year: 1964,
+    title: "New York Times v. Sullivan",
+    description: "This Supreme Court decision protected freedom of the press by limiting libel suits by public officials, strengthening First Amendment rights.",
+    category: 'constitutional'
+  },
+  {
+    month: 3,
+    day: 16,
+    year: 2015,
+    title: "Oregon Enacts Automatic Voter Registration",
+    description: "Oregon became the first state to implement automatic voter registration, pioneering efforts to expand voter access nationwide.",
+    category: 'democratic_reform'
+  },
+  {
+    month: 3,
+    day: 17,
+    year: 1980,
+    title: "Refugee Act",
+    description: "This act established modern U.S. refugee protections, demonstrating America's commitment to humanitarian values and human rights.",
+    category: 'human_rights'
+  },
+  {
+    month: 3,
+    day: 18,
+    year: 1963,
+    title: "Gideon v. Wainwright",
+    description: "The Supreme Court guaranteed the right to legal counsel for defendants in criminal cases, strengthening due process protections.",
+    category: 'criminal_justice'
+  },
+  {
+    month: 3,
+    day: 27,
+    year: 1985,
+    title: "Tennessee v. Garner",
+    description: "This Supreme Court decision restricted police use of deadly force against fleeing suspects, advancing constitutional protections.",
+    category: 'criminal_justice'
+  },
+  {
+    month: 3,
     day: 31,
     year: 1776,
     title: "Abigail Adams' Letter",
@@ -73,7 +177,23 @@ export const democracyHistory: DemocracyEvent[] = [
   // April
   {
     month: 4,
-    day: 4,
+    day: 8,
+    year: 1913,
+    title: "17th Amendment Ratified",
+    description: "The 17th Amendment was ratified, requiring direct election of U.S. Senators by the people, strengthening democratic representation.",
+    category: 'democratic_reform'
+  },
+  {
+    month: 4,
+    day: 9,
+    year: 1866,
+    title: "Civil Rights Act of 1866",
+    description: "This act guaranteed birthright citizenship and equal rights regardless of race, laying the foundation for equal protection under law.",
+    category: 'civil_rights'
+  },
+  {
+    month: 4,
+    day: 11,
     year: 1968,
     title: "Fair Housing Act Signed",
     description: "The Fair Housing Act was signed into law, prohibiting discrimination in housing based on race, color, religion, or national origin.",
@@ -85,7 +205,7 @@ export const democracyHistory: DemocracyEvent[] = [
     year: 1775,
     title: "Battles of Lexington and Concord",
     description: "The first battles of the American Revolution began the fight for independence and democratic self-governance.",
-    category: 'constitutional'
+    category: 'founding'
   },
   
   // May
@@ -99,6 +219,22 @@ export const democracyHistory: DemocracyEvent[] = [
   },
   {
     month: 5,
+    day: 17,
+    year: 2004,
+    title: "Massachusetts Legalizes Same-Sex Marriage",
+    description: "Massachusetts became the first state to recognize same-sex marriage, pioneering marriage equality in America.",
+    category: 'lgbtq_rights'
+  },
+  {
+    month: 5,
+    day: 20,
+    year: 1993,
+    title: "National Voter Registration Act",
+    description: "This act expanded voter registration opportunities, including at DMVs, making it easier for Americans to participate in democracy.",
+    category: 'voting_rights'
+  },
+  {
+    month: 5,
     day: 21,
     year: 1919,
     title: "House Passes 19th Amendment",
@@ -109,11 +245,59 @@ export const democracyHistory: DemocracyEvent[] = [
   // June
   {
     month: 6,
+    day: 2,
+    year: 1924,
+    title: "Indian Citizenship Act",
+    description: "This act granted U.S. citizenship to all Native Americans, recognizing their rights as citizens while respecting tribal sovereignty.",
+    category: 'indigenous_rights'
+  },
+  {
+    month: 6,
     day: 4,
     year: 1919,
     title: "Senate Passes 19th Amendment",
     description: "The U.S. Senate passed the 19th Amendment, sending women's suffrage to the states for ratification.",
     category: 'womens_rights'
+  },
+  {
+    month: 6,
+    day: 7,
+    year: 1965,
+    title: "Griswold v. Connecticut",
+    description: "The Supreme Court recognized the right to marital privacy regarding contraception, establishing broader privacy rights.",
+    category: 'reproductive_rights'
+  },
+  {
+    month: 6,
+    day: 10,
+    year: 1963,
+    title: "Equal Pay Act",
+    description: "This act required equal pay for equal work regardless of gender, advancing economic equality for women.",
+    category: 'womens_rights'
+  },
+  {
+    month: 6,
+    day: 12,
+    year: 1967,
+    title: "Loving v. Virginia",
+    description: "The Supreme Court struck down interracial marriage bans nationwide, affirming the right to marry across racial lines.",
+    category: 'civil_rights'
+  },
+  {
+    month: 6,
+    day: 12,
+    year: 1776,
+    title: "Virginia Declaration of Rights",
+    description: "Virginia's Declaration of Rights was adopted, serving as a blueprint for individual rights later enshrined in the U.S. Bill of Rights.",
+    category: 'founding'
+  },
+  {
+    month: 6,
+    day: 13,
+    year: 1966,
+    title: "Miranda v. Arizona",
+    description: "The Supreme Court established 'Miranda rights,' requiring police to inform suspects of their constitutional rights during arrest.",
+    category: 'criminal_justice'
   },
   {
     month: 6,
@@ -125,11 +309,75 @@ export const democracyHistory: DemocracyEvent[] = [
   },
   {
     month: 6,
+    day: 15,
+    year: 2020,
+    title: "Bostock v. Clayton County",
+    description: "The Supreme Court ruled that Title VII protects LGBTQ+ people from workplace discrimination, expanding civil rights protections.",
+    category: 'lgbtq_rights'
+  },
+  {
+    month: 6,
+    day: 17,
+    year: 2021,
+    title: "Juneteenth Becomes Federal Holiday",
+    description: "Juneteenth was established as a federal holiday, recognizing the end of slavery and celebrating African American freedom.",
+    category: 'civil_rights'
+  },
+  {
+    month: 6,
+    day: 21,
+    year: 1788,
+    title: "U.S. Constitution Ratified",
+    description: "New Hampshire became the ninth state to ratify the Constitution, making it the supreme law of the land.",
+    category: 'founding'
+  },
+  {
+    month: 6,
     day: 23,
     year: 1972,
     title: "Title IX Enacted",
     description: "Title IX was enacted, prohibiting sex-based discrimination in education and opening doors for women in sports and academics.",
     category: 'womens_rights'
+  },
+  {
+    month: 6,
+    day: 25,
+    year: 1938,
+    title: "Fair Labor Standards Act",
+    description: "This act established minimum wage, overtime pay, and child labor protections, advancing workers' rights and dignity.",
+    category: 'labor_rights'
+  },
+  {
+    month: 6,
+    day: 25,
+    year: 1941,
+    title: "Executive Order 8802",
+    description: "This order banned discrimination in defense industries, opening wartime employment opportunities for African Americans.",
+    category: 'civil_rights'
+  },
+  {
+    month: 6,
+    day: 26,
+    year: 2003,
+    title: "Lawrence v. Texas",
+    description: "The Supreme Court struck down sodomy laws, expanding LGBTQ+ rights and privacy protections.",
+    category: 'lgbtq_rights'
+  },
+  {
+    month: 6,
+    day: 26,
+    year: 2015,
+    title: "Obergefell v. Hodges",
+    description: "The Supreme Court guaranteed marriage equality nationwide, allowing same-sex couples to marry in all 50 states.",
+    category: 'lgbtq_rights'
+  },
+  {
+    month: 6,
+    day: 30,
+    year: 2022,
+    title: "Ketanji Brown Jackson Joins Supreme Court",
+    description: "Ketanji Brown Jackson became the first Black woman Justice on the Supreme Court, breaking historical barriers in the judiciary.",
+    category: 'representation'
   },
   
   // July
