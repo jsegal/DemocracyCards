@@ -66,14 +66,18 @@ export function CardToday({ card, date }: CardTodayProps) {
   const handleDownload = () => {
     if (!card) return;
     
+    const currentUrl = window.location.origin;
     const link = document.createElement('a');
-    link.href = `/cards/${card.filename}`;
-    link.download = card.filename;
+    link.href = `/api/cards/${card.id}/branded-download?appUrl=${encodeURIComponent(currentUrl)}`;
+    link.download = `democracy-card-${card.filename}`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     
-    toast({ title: "Download started!", description: "Card image is being downloaded" });
+    toast({ 
+      title: "Branded card downloading!", 
+      description: "Card includes QR code to share your app" 
+    });
   };
 
   const handleCopyCaption = async () => {
@@ -187,7 +191,7 @@ export function CardToday({ card, date }: CardTodayProps) {
               data-testid="button-download"
             >
               <Download className="w-5 h-5" />
-              <span>Download</span>
+              <span>Download Branded</span>
             </Button>
           </div>
           

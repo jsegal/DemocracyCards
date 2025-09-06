@@ -20,6 +20,8 @@ import {
 import multer from "multer";
 import path from "path";
 import fs from "fs/promises";
+import { createCanvas, loadImage } from "canvas";
+import QRCode from "qrcode";
 
 const upload = multer({ 
   dest: path.join(process.cwd(), 'client/public/cards/'),
@@ -54,6 +56,79 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Rate limiting
   const loginRateLimit = createRateLimit(15 * 60 * 1000, 5); // 5 attempts per 15 minutes
   const apiRateLimit = createRateLimit(60 * 1000, 60); // 60 requests per minute
+
+  // Branded card download route
+  app.get('/api/cards/:cardId/branded-download', async (req, res) => {
+    try {
+      const { cardId } = req.params;
+      const { appUrl } = req.query;
+      
+      const cards = await storage.getCards();
+      const card = cards.find(c => c.id === cardId);
+      
+      if (!card) {
+        return res.status(404).json({ error: 'Card not found' });
+      }
+      
+      const baseUrl = appUrl as string || req.protocol + '://' + req.get('host');
+      const cardImagePath = path.join(process.cwd(), 'client/public/cards', card.filename);
+      
+      // Load the original card image
+      const originalImage = await loadImage(cardImagePath);
+      
+      // Create canvas with extra space for branding footer
+      const footerHeight = 120;
+      const canvas = createCanvas(originalImage.width, originalImage.height + footerHeight);
+      const ctx = canvas.getContext('2d');
+      
+      // Draw original card
+      ctx.drawImage(originalImage, 0, 0);
+      
+      // Create branded footer background
+      ctx.fillStyle = '#1f2937'; // Dark gray background
+      ctx.fillRect(0, originalImage.height, originalImage.width, footerHeight);
+      
+      // Generate QR code
+      const qrSize = 80;
+      const qrCanvas = createCanvas(qrSize, qrSize);
+      await QRCode.toCanvas(qrCanvas, baseUrl, {
+        width: qrSize,
+        margin: 0,
+        color: {
+          dark: '#000000',
+          light: '#ffffff'
+        }
+      });
+      
+      // Position QR code on the right side of footer
+      const qrX = originalImage.width - qrSize - 20;
+      const qrY = originalImage.height + 20;
+      ctx.drawImage(qrCanvas, qrX, qrY);
+      
+      // Add branding text
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px Arial, sans-serif';
+      ctx.fillText('Democracy Wins!', 20, originalImage.height + 35);
+      
+      ctx.font = '14px Arial, sans-serif';
+      ctx.fillText('Daily democracy action cards', 20, originalImage.height + 55);
+      ctx.fillText('Get the app:', 20, originalImage.height + 75);
+      ctx.fillText('Scan QR code →', 20, originalImage.height + 95);
+      
+      // Send the branded image
+      const buffer = canvas.toBuffer('image/png');
+      res.set({
+        'Content-Type': 'image/png',
+        'Content-Disposition': `attachment; filename="democracy-card-${card.filename}"`,
+        'Content-Length': buffer.length.toString()
+      });
+      res.send(buffer);
+      
+    } catch (error) {
+      console.error('Error generating branded card:', error);
+      res.status(500).json({ error: 'Failed to generate branded card' });
+    }
+  });
 
   // Public API routes
   app.get('/api/cards/today', async (req, res) => {
