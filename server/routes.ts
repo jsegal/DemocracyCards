@@ -15,7 +15,9 @@ import {
   updateCardSchema,
   insertResourceSchema,
   updateResourceSchema,
-  adminSettingsSchema
+  adminSettingsSchema,
+  insertNotificationSubscriptionSchema,
+  sendNotificationSchema
 } from "@shared/schema";
 import multer from "multer";
 import path from "path";
@@ -23,6 +25,7 @@ import fs from "fs/promises";
 import { createCanvas, loadImage } from "canvas";
 import QRCode from "qrcode";
 import webpush from "web-push";
+import crypto from "crypto";
 
 const upload = multer({ 
   dest: path.join(process.cwd(), 'client/public/cards/'),
@@ -205,6 +208,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error tracking outbound click:', error);
       res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  // Push notification endpoints
+  app.get('/api/vapid/public-key', (req, res) => {
+    res.json({ publicKey: process.env.VAPID_PUBLIC_KEY || null });
+  });
+
+  app.post('/api/notifications/subscribe', apiRateLimit, async (req, res) => {
+    try {
+      const subscriptionData = insertNotificationSubscriptionSchema.parse(req.body);
+      
+      const subscription = {
+        ...subscriptionData,
+        id: crypto.randomUUID(),
+        createdAt: new Date().toISOString(),
+      };
+
+      // Add to storage (we'll implement this method)
+      await storage.addNotificationSubscription(subscription);
+      
+      res.json({ success: true, id: subscription.id });
+    } catch (error) {
+      console.error('Error saving notification subscription:', error);
+      res.status(500).json({ error: 'Failed to subscribe to notifications' });
+    }
+  });
+
+  app.delete('/api/notifications/unsubscribe/:id', apiRateLimit, async (req, res) => {
+    try {
+      await storage.removeNotificationSubscription(req.params.id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error removing notification subscription:', error);
+      res.status(500).json({ error: 'Failed to unsubscribe' });
     }
   });
 
@@ -467,6 +505,80 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error exporting backup:', error);
       res.status(500).json({ error: 'Internal server error' });
+    }
+  });
+
+  // Send push notifications (Admin only)
+  app.post('/api/admin/notifications/send', requireAuth, async (req, res) => {
+    try {
+      const notificationData = sendNotificationSchema.parse(req.body);
+      const subscriptions = await storage.getNotificationSubscriptions();
+      
+      if (subscriptions.length === 0) {
+        return res.json({ success: true, sent: 0, message: 'No subscribers found' });
+      }
+
+      const payload = JSON.stringify({
+        title: notificationData.title,
+        body: notificationData.body,
+        url: notificationData.url || '/',
+        icon: notificationData.icon || '/icons/icon-192x192.png',
+      });
+
+      let successCount = 0;
+      let failureCount = 0;
+
+      for (const subscription of subscriptions) {
+        try {
+          await webpush.sendNotification(
+            {
+              endpoint: subscription.endpoint,
+              keys: {
+                p256dh: subscription.keys.p256dh,
+                auth: subscription.keys.auth,
+              },
+            },
+            payload
+          );
+          successCount++;
+        } catch (error) {
+          console.error('Failed to send notification:', error);
+          failureCount++;
+          
+          // Remove invalid subscriptions
+          if (error && typeof error === 'object' && 'statusCode' in error) {
+            const statusCode = (error as any).statusCode;
+            if (statusCode === 404 || statusCode === 410) {
+              await storage.removeNotificationSubscription(subscription.id);
+            }
+          }
+        }
+      }
+
+      res.json({ 
+        success: true, 
+        sent: successCount, 
+        failed: failureCount,
+        total: subscriptions.length 
+      });
+    } catch (error) {
+      console.error('Error sending notifications:', error);
+      res.status(500).json({ error: 'Failed to send notifications' });
+    }
+  });
+
+  // Generate new VAPID keys (Admin only)
+  app.post('/api/admin/vapid/generate', requireAuth, async (req, res) => {
+    try {
+      const vapidKeys = webpush.generateVAPIDKeys();
+      res.json({
+        publicKey: vapidKeys.publicKey,
+        privateKey: vapidKeys.privateKey,
+        subject: 'mailto:' + (process.env.ADMIN_EMAIL || 'admin@democracywins.com')
+      });
+    } catch (error) {
+      console.error('Error generating VAPID keys:', error);
+      res.status(500).json({ error: 'Failed to generate VAPID keys' });
     }
   });
 

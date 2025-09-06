@@ -33,6 +33,11 @@ export interface IStorage {
   getAdmin(): Promise<Admin>;
   updateAdmin(admin: Partial<Admin>): Promise<void>;
   
+  // Notifications
+  addNotificationSubscription(subscription: NotificationSubscription): Promise<void>;
+  removeNotificationSubscription(id: string): Promise<void>;
+  getNotificationSubscriptions(): Promise<NotificationSubscription[]>;
+
   // Backups
   exportBackup(): Promise<{ cardsFile: string; resourcesFile: string }>;
 }
@@ -269,6 +274,29 @@ export class MemStorage implements IStorage {
     const state = await this.getAppState();
     state.admin = { ...state.admin, ...admin };
     await this.updateAppState(state);
+  }
+
+  async addNotificationSubscription(subscription: NotificationSubscription): Promise<void> {
+    const state = await this.getAppState();
+    // Remove any existing subscription with the same endpoint to avoid duplicates
+    state.notificationSubscriptions = state.notificationSubscriptions.filter(
+      sub => sub.endpoint !== subscription.endpoint
+    );
+    state.notificationSubscriptions.push(subscription);
+    await this.updateAppState(state);
+  }
+
+  async removeNotificationSubscription(id: string): Promise<void> {
+    const state = await this.getAppState();
+    state.notificationSubscriptions = state.notificationSubscriptions.filter(
+      sub => sub.id !== id
+    );
+    await this.updateAppState(state);
+  }
+
+  async getNotificationSubscriptions(): Promise<NotificationSubscription[]> {
+    const state = await this.getAppState();
+    return state.notificationSubscriptions;
   }
 
   async exportBackup(): Promise<{ cardsFile: string; resourcesFile: string }> {
