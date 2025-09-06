@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AppLayout } from "@/components/AppLayout";
 import { getTodaysHistoryEvent, getRandomHistoryEvent, getEventsByCategory, type DemocracyEvent } from "@/data/democracyHistory";
+import noEventImage from "@assets/image_1757195555408.png";
 
 const categoryIcons = {
   voting_rights: <Scale className="w-4 h-4" />,
@@ -126,7 +127,7 @@ export default function History() {
             <Card>
               <CardContent className="py-12 text-center">
                 <img 
-                  src="/attached_assets/image_1757195555408.png" 
+                  src={noEventImage} 
                   alt="Check Back Tomorrow - No Recorded Democracy Win for Today. History is still being written. You are the author today! Progress is possible because people like you keep showing up."
                   className="w-full max-w-sm mx-auto rounded-lg"
                 />
