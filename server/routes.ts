@@ -22,6 +22,7 @@ import path from "path";
 import fs from "fs/promises";
 import { createCanvas, loadImage } from "canvas";
 import QRCode from "qrcode";
+import webpush from "web-push";
 
 const upload = multer({ 
   dest: path.join(process.cwd(), 'client/public/cards/'),
@@ -40,6 +41,23 @@ const upload = multer({
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize admin if not exists
   await initializeAdmin();
+
+  // Configure web-push
+  if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY && process.env.VAPID_SUBJECT) {
+    try {
+      webpush.setVapidDetails(
+        process.env.VAPID_SUBJECT,
+        process.env.VAPID_PUBLIC_KEY,
+        process.env.VAPID_PRIVATE_KEY
+      );
+      console.log('VAPID keys configured successfully');
+    } catch (error) {
+      console.error('VAPID key configuration failed:', error);
+      console.log('Push notifications will be disabled');
+    }
+  } else {
+    console.log('VAPID keys not configured, push notifications disabled');
+  }
 
   // Session middleware
   app.use(session({

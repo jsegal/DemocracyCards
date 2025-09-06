@@ -1,4 +1,4 @@
-import { type Card, type Resource, type AppState, type InsertCard, type UpdateCard, type InsertResource, type UpdateResource, type Settings, type Admin } from "@shared/schema";
+import { type Card, type Resource, type AppState, type InsertCard, type UpdateCard, type InsertResource, type UpdateResource, type Settings, type Admin, type NotificationSubscription, type InsertNotificationSubscription } from "@shared/schema";
 import { randomUUID } from "crypto";
 import fs from "fs/promises";
 import path from "path";
@@ -110,6 +110,7 @@ export class MemStorage implements IStorage {
             updatedAt: now,
           },
         ],
+        notificationSubscriptions: [],
         settings: {
           siteTitle: 'Democracy Wins!',
           enablePush: false,

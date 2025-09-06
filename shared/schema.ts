@@ -33,6 +33,16 @@ export const settingsSchema = z.object({
   ),
 });
 
+export const notificationSubscriptionSchema = z.object({
+  id: z.string(),
+  endpoint: z.string(),
+  keys: z.object({
+    p256dh: z.string(),
+    auth: z.string(),
+  }),
+  createdAt: z.string(),
+});
+
 export const adminSchema = z.object({
   emailHash: z.string(),
   passwordHash: z.string(),
@@ -49,6 +59,7 @@ export const appStateSchema = z.object({
   resources: z.array(resourceSchema),
   settings: settingsSchema,
   admin: adminSchema,
+  notificationSubscriptions: z.array(notificationSubscriptionSchema).default([]),
 });
 
 export const sessionDataSchema = z.object({
@@ -80,6 +91,15 @@ export const adminSettingsSchema = z.object({
   captionTemplate: z.string().optional(),
 });
 
+export const insertNotificationSubscriptionSchema = notificationSubscriptionSchema.omit({ createdAt: true });
+
+export const sendNotificationSchema = z.object({
+  title: z.string().min(1).max(100),
+  body: z.string().min(1).max(200),
+  url: z.string().optional(),
+  icon: z.string().optional(),
+});
+
 // Types
 export type Card = z.infer<typeof cardSchema>;
 export type Resource = z.infer<typeof resourceSchema>;
@@ -87,6 +107,7 @@ export type Settings = z.infer<typeof settingsSchema>;
 export type Admin = z.infer<typeof adminSchema>;
 export type AppState = z.infer<typeof appStateSchema>;
 export type SessionData = z.infer<typeof sessionDataSchema>;
+export type NotificationSubscription = z.infer<typeof notificationSubscriptionSchema>;
 
 export type InsertCard = z.infer<typeof insertCardSchema>;
 export type UpdateCard = z.infer<typeof updateCardSchema>;
@@ -95,3 +116,5 @@ export type UpdateResource = z.infer<typeof updateResourceSchema>;
 export type LoginRequest = z.infer<typeof loginSchema>;
 export type Verify2FARequest = z.infer<typeof verify2FASchema>;
 export type AdminSettingsUpdate = z.infer<typeof adminSettingsSchema>;
+export type InsertNotificationSubscription = z.infer<typeof insertNotificationSubscriptionSchema>;
+export type SendNotificationRequest = z.infer<typeof sendNotificationSchema>;
