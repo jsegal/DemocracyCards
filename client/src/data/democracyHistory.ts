@@ -4,7 +4,7 @@ export interface DemocracyEvent {
   year: number;
   title: string;
   description: string;
-  category: 'voting_rights' | 'civil_rights' | 'womens_rights' | 'labor_rights' | 'constitutional' | 'international';
+  category: 'voting_rights' | 'civil_rights' | 'womens_rights' | 'labor_rights' | 'constitutional' | 'international' | 'founding' | 'human_rights' | 'indigenous_rights' | 'lgbtq_rights' | 'disability_rights' | 'reproductive_rights' | 'criminal_justice' | 'representation' | 'anti_corruption' | 'democratic_reform';
 }
 
 export const democracyHistory: DemocracyEvent[] = [

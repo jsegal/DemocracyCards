@@ -13,7 +13,17 @@ const categoryIcons = {
   womens_rights: <Heart className="w-4 h-4" />,
   labor_rights: <Users className="w-4 h-4" />,
   constitutional: <Scale className="w-4 h-4" />,
-  international: <Trophy className="w-4 h-4" />
+  international: <Trophy className="w-4 h-4" />,
+  founding: <Trophy className="w-4 h-4" />,
+  human_rights: <Heart className="w-4 h-4" />,
+  indigenous_rights: <Users className="w-4 h-4" />,
+  lgbtq_rights: <Heart className="w-4 h-4" />,
+  disability_rights: <Users className="w-4 h-4" />,
+  reproductive_rights: <Heart className="w-4 h-4" />,
+  criminal_justice: <Scale className="w-4 h-4" />,
+  representation: <Users className="w-4 h-4" />,
+  anti_corruption: <Scale className="w-4 h-4" />,
+  democratic_reform: <Trophy className="w-4 h-4" />
 };
 
 const categoryColors = {
@@ -22,7 +32,17 @@ const categoryColors = {
   womens_rights: "bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200",
   labor_rights: "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200",
   constitutional: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
-  international: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200"
+  international: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200",
+  founding: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200",
+  human_rights: "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200",
+  indigenous_rights: "bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200",
+  lgbtq_rights: "bg-violet-100 text-violet-800 dark:bg-violet-900 dark:text-violet-200",
+  disability_rights: "bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200",
+  reproductive_rights: "bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-200",
+  criminal_justice: "bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-200",
+  representation: "bg-cyan-100 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-200",
+  anti_corruption: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200",
+  democratic_reform: "bg-lime-100 text-lime-800 dark:bg-lime-900 dark:text-lime-200"
 };
 
 const categoryLabels = {
@@ -31,7 +51,17 @@ const categoryLabels = {
   womens_rights: "Women's Rights",
   labor_rights: "Labor Rights",
   constitutional: "Constitutional",
-  international: "International"
+  international: "International",
+  founding: "Founding",
+  human_rights: "Human Rights",
+  indigenous_rights: "Indigenous Rights",
+  lgbtq_rights: "LGBTQ+ Rights",
+  disability_rights: "Disability Rights",
+  reproductive_rights: "Reproductive Rights",
+  criminal_justice: "Criminal Justice",
+  representation: "Representation",
+  anti_corruption: "Anti-Corruption",
+  democratic_reform: "Democratic Reform"
 };
 
 function formatDate(month: number, day: number, year: number): string {
