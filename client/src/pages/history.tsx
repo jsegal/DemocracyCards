@@ -125,13 +125,11 @@ export default function History() {
           ) : (
             <Card>
               <CardContent className="py-12 text-center">
-                <Calendar className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                <p className="text-lg text-muted-foreground mb-2">
-                  No recorded democracy victory for today
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  But every day is a chance to make democracy stronger!
-                </p>
+                <img 
+                  src="/attached_assets/image_1757195555408.png" 
+                  alt="Check Back Tomorrow - No Recorded Democracy Win for Today. History is still being written. You are the author today! Progress is possible because people like you keep showing up."
+                  className="w-full max-w-sm mx-auto rounded-lg"
+                />
               </CardContent>
             </Card>
           )}
