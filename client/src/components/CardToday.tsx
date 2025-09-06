@@ -147,7 +147,7 @@ export function CardToday({ card, date }: CardTodayProps) {
             <img 
               src={`/cards/${card.filename}`}
               alt={card.alt}
-              className="w-full h-80 object-cover"
+              className="w-full h-auto object-contain"
               data-testid="img-today-card"
             />
             {(card.title || card.alt) && (
