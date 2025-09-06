@@ -2,6 +2,7 @@ import { type Card, type Resource, type AppState, type InsertCard, type UpdateCa
 import { randomUUID } from "crypto";
 import fs from "fs/promises";
 import path from "path";
+import { hashPassword } from "./lib/auth";
 
 const DB_KEY = 'dw:state';
 const BACKUPS_DIR = path.join(process.cwd(), 'backups');
@@ -47,9 +48,36 @@ export class MemStorage implements IStorage {
     if (!this.state) {
       // Initialize with default state
       const now = new Date().toISOString();
+      
+      // Load democracy cards from files
+      const cards: Card[] = [];
+      try {
+        const cardsDir = path.join(process.cwd(), 'client/public/cards');
+        const cardFiles = (await fs.readdir(cardsDir)).filter(file => file.endsWith('.png'));
+        
+        for (const filename of cardFiles) {
+          const cardNumber = parseInt(filename.replace('.png', ''));
+          cards.push({
+            id: `card-${cardNumber}`,
+            filename: filename,
+            alt: `Democracy Action Card ${cardNumber}`,
+            title: `Democracy Action #${cardNumber}`,
+            status: 'active' as const,
+            createdAt: now,
+            updatedAt: now,
+          });
+        }
+        console.log(`Initialized with ${cards.length} democracy cards`);
+      } catch (error) {
+        console.log('No cards directory found, starting with empty cards array');
+      }
+      
+      // Set up admin account
+      const adminPasswordHash = await hashPassword('JSegal417417!');
+      
       this.state = {
         version: 1,
-        cards: [],
+        cards: cards,
         resources: [
           {
             id: 'resource-democracy-docket',
@@ -88,8 +116,8 @@ export class MemStorage implements IStorage {
           captionTemplate: "Today's #DemocracyWins action: {title}.\nDo one small thing to strengthen democracy. 💪\n{permalink}\n#Vote #CivicAction #Democracy",
         },
         admin: {
-          emailHash: '', // Will be set via env vars
-          passwordHash: '', // Will be set via env vars
+          emailHash: 'segalsmail@gmail.com', // In real app, this would be hashed
+          passwordHash: adminPasswordHash,
           twoFA: {
             mode: 'disabled',
           },

@@ -65,8 +65,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const cards = await storage.getCards();
+      console.log(`Today API: Found ${cards.length} cards in storage`);
       const localDate = getLocalDateString(tz as string);
       const todayCard = getDailyCard(userId as string, cards, localDate, tz as string);
+      console.log(`Today API: Selected card for user ${userId} on ${localDate}:`, todayCard ? todayCard.id : 'null');
 
       if (!todayCard) {
         return res.json({ card: null });
