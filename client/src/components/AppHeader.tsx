@@ -16,6 +16,7 @@ export function AppHeader() {
     { href: "/", label: "Today", active: location === "/" },
     { href: "/archive", label: "Archive", active: location === "/archive" },
     { href: "/resources", label: "Resources", active: location === "/resources" },
+    { href: "/history", label: "History", active: location === "/history" },
     { href: "/about", label: "About", active: location === "/about" },
   ];
 

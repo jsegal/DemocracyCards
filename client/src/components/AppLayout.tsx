@@ -1,7 +1,7 @@
 import { AppHeader } from "./AppHeader";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Link, useLocation } from "wouter";
-import { Home, History, BookOpen, Info } from "lucide-react";
+import { Home, Archive, BookOpen, Clock, Info } from "lucide-react";
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -41,7 +41,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               }`}
               data-testid="nav-archive"
             >
-              <History className="w-5 h-5 mb-1" />
+              <Archive className="w-5 h-5 mb-1" />
               <span className="text-xs">Archive</span>
             </Link>
             
@@ -57,14 +57,14 @@ export function AppLayout({ children }: AppLayoutProps) {
             </Link>
             
             <Link 
-              href="/about"
+              href="/history"
               className={`flex flex-col items-center py-2 ${
-                location === '/about' ? 'text-primary' : 'text-muted-foreground'
+                location === '/history' ? 'text-primary' : 'text-muted-foreground'
               }`}
-              data-testid="nav-about"
+              data-testid="nav-history"
             >
-              <Info className="w-5 h-5 mb-1" />
-              <span className="text-xs">About</span>
+              <Clock className="w-5 h-5 mb-1" />
+              <span className="text-xs">History</span>
             </Link>
           </div>
         </nav>
