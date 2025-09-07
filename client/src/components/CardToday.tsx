@@ -131,9 +131,12 @@ export function CardToday({ card, date }: CardTodayProps) {
           
           <motion.div 
             className="text-center"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ 
+              duration: 0.8, 
+              ease: [0.16, 1, 0.3, 1]
+            }}
           >
             <h2 className="text-2xl font-bold text-foreground mb-2">Today's Action</h2>
             <p className="text-muted-foreground mb-6">{formatDisplayDate(date)}</p>
@@ -143,11 +146,30 @@ export function CardToday({ card, date }: CardTodayProps) {
         {/* Card Display */}
         <motion.div 
           className="relative"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          initial={{ opacity: 0, y: 30, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ 
+            duration: 0.8, 
+            delay: 0.3,
+            ease: [0.16, 1, 0.3, 1] // Custom easing curve for elegance
+          }}
         >
-          <div className="bg-card rounded-2xl card-shadow overflow-hidden">
+          <motion.div 
+            className="bg-card rounded-2xl card-shadow overflow-hidden relative"
+            initial={{ boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)" }}
+            animate={{ 
+              boxShadow: [
+                "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                "0 10px 25px -5px rgba(59, 130, 246, 0.15), 0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                "0 4px 6px -1px rgba(0, 0, 0, 0.1)"
+              ]
+            }}
+            transition={{ 
+              duration: 2.5, 
+              delay: 0.5,
+              ease: "easeInOut"
+            }}
+          >
             <img 
               src={`/cards/${card.filename}`}
               alt={card.alt}
@@ -164,7 +186,7 @@ export function CardToday({ card, date }: CardTodayProps) {
                 </p>
               </div>
             )}
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* Share Actions */}
@@ -172,7 +194,11 @@ export function CardToday({ card, date }: CardTodayProps) {
           className="mt-6"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
+          transition={{ 
+            duration: 0.6, 
+            delay: 0.8,
+            ease: [0.16, 1, 0.3, 1]
+          }}
         >
           <div className="grid grid-cols-2 gap-3 mb-4">
             <Button 
@@ -223,7 +249,11 @@ export function CardToday({ card, date }: CardTodayProps) {
           className="mt-8 text-center"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
+          transition={{ 
+            duration: 0.6, 
+            delay: 1.0,
+            ease: [0.16, 1, 0.3, 1]
+          }}
         >
           <Link 
             href="/archive"
