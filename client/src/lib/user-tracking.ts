@@ -9,9 +9,36 @@ export function getUserId(): string {
     
     // Also set cookie for server-side access
     document.cookie = `dw_uid=${userId}; Max-Age=${365 * 24 * 60 * 60}; Path=/; SameSite=Lax`;
+    
+    // Prepopulate with some previous cards for new users
+    prepopulateArchive(userId);
   }
   
   return userId;
+}
+
+function prepopulateArchive(userId: string): void {
+  // Add some previous days' cards so the archive isn't empty
+  const today = new Date();
+  const cardsToAdd = [
+    { daysAgo: 1, cardId: 'card-12' },
+    { daysAgo: 2, cardId: 'card-8' },
+    { daysAgo: 3, cardId: 'card-23' },
+    { daysAgo: 4, cardId: 'card-15' },
+    { daysAgo: 5, cardId: 'card-31' },
+    { daysAgo: 6, cardId: 'card-7' },
+    { daysAgo: 7, cardId: 'card-19' }
+  ];
+  
+  cardsToAdd.forEach(({ daysAgo, cardId }) => {
+    const date = new Date(today);
+    date.setDate(date.getDate() - daysAgo);
+    const dateStr = date.toISOString().split('T')[0];
+    
+    // Mark this card as seen on that date
+    const historyKey = `dw:history:${dateStr}`;
+    localStorage.setItem(historyKey, cardId);
+  });
 }
 
 export function getLocalDate(): string {
