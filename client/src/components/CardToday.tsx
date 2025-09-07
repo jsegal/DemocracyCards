@@ -133,8 +133,8 @@ export function CardToday({ card, date }: CardTodayProps) {
     };
 
     // Check if we can share with files (images)
-    const canShareWithFiles = navigator.share && navigator.canShare && cardImage && navigator.canShare(shareData);
-    const canShareBasic = navigator.share && navigator.canShare && navigator.canShare({ 
+    const canShareWithFiles = navigator.share && cardImage && navigator.canShare?.(shareData);
+    const canShareBasic = navigator.share && navigator.canShare?.({ 
       title: shareData.title, 
       text: shareData.text, 
       url: shareData.url 
