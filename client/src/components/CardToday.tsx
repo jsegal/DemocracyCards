@@ -143,10 +143,9 @@ export function CardToday({ card, date }: CardTodayProps) {
           </motion.div>
         </div>
 
-        {/* Card Display with Flip Animation */}
+        {/* Card Display with Image Flip Animation */}
         <motion.div 
           className="relative"
-          style={{ perspective: "1000px" }}
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ 
@@ -155,62 +154,80 @@ export function CardToday({ card, date }: CardTodayProps) {
             ease: [0.16, 1, 0.3, 1]
           }}
         >
-          <motion.div 
-            className="relative w-full card-shadow rounded-2xl"
-            style={{ transformStyle: "preserve-3d" }}
-            initial={{ rotateY: 180 }}
-            animate={{ rotateY: 0 }}
-            transition={{ 
-              duration: 1.2, 
-              delay: 0.8,
-              ease: [0.16, 1, 0.3, 1]
-            }}
-          >
-            {/* Card Front */}
+          <div className="bg-card rounded-2xl card-shadow overflow-hidden">
+            {/* Image Area with Flip Animation */}
             <div 
-              className="bg-card rounded-2xl overflow-hidden relative"
-              style={{ backfaceVisibility: "hidden" }}
+              className="relative"
+              style={{ perspective: "1000px" }}
             >
-              <img 
-                src={`/cards/${card.filename}`}
-                alt={card.alt}
-                className="w-full h-auto object-contain"
-                data-testid="img-today-card"
-              />
-              {(card.title || card.alt) && (
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold text-card-foreground mb-2" data-testid="text-card-title">
-                    {card.title || card.alt}
-                  </h3>
-                  <p className="text-muted-foreground text-sm" data-testid="text-card-description">
-                    Take action to strengthen democracy today
-                  </p>
+              <motion.div 
+                className="relative w-full"
+                style={{ transformStyle: "preserve-3d" }}
+                initial={{ rotateY: 180 }}
+                animate={{ rotateY: 0 }}
+                transition={{ 
+                  duration: 1.2, 
+                  delay: 0.8,
+                  ease: [0.16, 1, 0.3, 1]
+                }}
+              >
+                {/* Card Image Front */}
+                <div 
+                  style={{ backfaceVisibility: "hidden" }}
+                >
+                  <img 
+                    src={`/cards/${card.filename}`}
+                    alt={card.alt}
+                    className="w-full h-auto object-contain"
+                    data-testid="img-today-card"
+                  />
                 </div>
-              )}
+
+                {/* Card Image Back */}
+                <div 
+                  className="absolute inset-0 bg-gradient-to-br from-primary to-primary/80 flex flex-col items-center justify-center text-primary-foreground"
+                  style={{ 
+                    backfaceVisibility: "hidden",
+                    transform: "rotateY(180deg)"
+                  }}
+                >
+                  <div className="text-center p-8">
+                    <div className="w-16 h-16 bg-primary-foreground/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Vote className="w-8 h-8 text-primary-foreground" />
+                    </div>
+                    <h3 className="text-2xl font-bold mb-2">Democracy Wins!</h3>
+                    <p className="text-primary-foreground/90 text-sm">
+                      Daily Idea Cards
+                    </p>
+                    <div className="mt-4 text-xs opacity-75">
+                      {formatDisplayDate(date)}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
             </div>
 
-            {/* Card Back */}
-            <div 
-              className="absolute inset-0 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex flex-col items-center justify-center text-primary-foreground"
-              style={{ 
-                backfaceVisibility: "hidden",
-                transform: "rotateY(180deg)"
-              }}
-            >
-              <div className="text-center p-8">
-                <div className="w-16 h-16 bg-primary-foreground/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Vote className="w-8 h-8 text-primary-foreground" />
-                </div>
-                <h3 className="text-2xl font-bold mb-2">Democracy Wins!</h3>
-                <p className="text-primary-foreground/90 text-sm">
-                  Daily Idea Cards
+            {/* Static Text Content Below */}
+            {(card.title || card.alt) && (
+              <motion.div 
+                className="p-6"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ 
+                  duration: 0.4, 
+                  delay: 0.1,
+                  ease: "easeOut"
+                }}
+              >
+                <h3 className="text-xl font-semibold text-card-foreground mb-2" data-testid="text-card-title">
+                  {card.title || card.alt}
+                </h3>
+                <p className="text-muted-foreground text-sm" data-testid="text-card-description">
+                  Take action to strengthen democracy today
                 </p>
-                <div className="mt-4 text-xs opacity-75">
-                  {formatDisplayDate(date)}
-                </div>
-              </div>
-            </div>
-          </motion.div>
+              </motion.div>
+            )}
+          </div>
         </motion.div>
 
         {/* Share Actions */}
