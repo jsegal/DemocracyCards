@@ -160,7 +160,7 @@ export function CardToday({ card, date }: CardTodayProps) {
             animate={{ 
               boxShadow: [
                 "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
-                "0 10px 25px -5px rgba(59, 130, 246, 0.15), 0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                "0 15px 35px -5px rgba(59, 130, 246, 0.25), 0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                 "0 4px 6px -1px rgba(0, 0, 0, 0.1)"
               ]
             }}
