@@ -9,6 +9,22 @@ import { motion } from "framer-motion";
 import { History } from "lucide-react";
 import type { Card } from "@shared/schema";
 
+// Mapping of card IDs to friendly display titles
+const getCardDisplayTitle = (cardId: string): string => {
+  const cardTitles: Record<string, string> = {
+    'card-7': 'Community Outreach',
+    'card-8': 'Spread Hope!',
+    'card-12': 'Voter Registration!',
+    'card-15': 'Local Elections',
+    'card-19': 'Civic Education',
+    'card-23': 'Town Hall Meeting',
+    'card-31': 'Volunteer Action',
+    // Add more as needed
+  };
+  
+  return cardTitles[cardId] || 'Democracy Action';
+};
+
 export default function Archive() {
   const [cardHistory, setCardHistory] = useState<Array<{ date: string; cardId: string }>>([]);
   const [cards, setCards] = useState<Record<string, Card>>({});
@@ -69,9 +85,10 @@ export default function Archive() {
             </span>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="space-y-4 max-w-md mx-auto">
             {cardHistory.map(({ date, cardId }, index) => {
               const card = cards[cardId];
+              const cardTitle = getCardDisplayTitle(cardId);
               
               return (
                 <motion.div
@@ -84,24 +101,33 @@ export default function Archive() {
                   <Link href={`/card/${date}`}>
                     <a className="block bg-card rounded-xl overflow-hidden card-shadow hover:scale-105 transition-transform duration-200">
                       {card ? (
-                        <>
+                        <div className="flex items-center p-4 space-x-4">
                           <img 
                             src={`/cards/${card.filename}`}
                             alt={card.alt}
-                            className="w-full h-32 object-cover"
+                            className="w-24 h-32 object-contain flex-shrink-0 rounded-lg border border-gray-200"
                             data-testid={`img-archive-${cardId}`}
                           />
-                          <div className="p-3">
-                            <h4 className="font-medium text-sm text-card-foreground mb-1" data-testid={`title-archive-${cardId}`}>
-                              {card.title || card.alt}
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-semibold text-lg text-card-foreground mb-2 truncate" data-testid={`title-archive-${cardId}`}>
+                              {cardTitle}
                             </h4>
-                            <p className="text-xs text-muted-foreground" data-testid={`date-archive-${cardId}`}>
+                            <p className="text-sm text-muted-foreground mb-1" data-testid={`date-archive-${cardId}`}>
                               {formatDisplayDate(date)}
                             </p>
+                            <p className="text-xs text-muted-foreground/75">
+                              Tap to view full card
+                            </p>
                           </div>
-                        </>
+                        </div>
                       ) : (
-                        <div className="w-full h-32 bg-muted animate-pulse"></div>
+                        <div className="flex items-center p-4 space-x-4">
+                          <div className="w-24 h-32 bg-muted animate-pulse rounded-lg"></div>
+                          <div className="flex-1">
+                            <div className="h-4 bg-muted animate-pulse rounded mb-2"></div>
+                            <div className="h-3 bg-muted animate-pulse rounded w-2/3"></div>
+                          </div>
+                        </div>
                       )}
                     </a>
                   </Link>
