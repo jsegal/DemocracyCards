@@ -27,6 +27,81 @@ const getCardDisplayTitle = (cardId: string): string => {
   return cardTitles[cardId] || 'Democracy Action';
 };
 
+// Enhanced caption generation for social media sharing
+const getEnhancedCaption = (cardId: string, cardTitle: string): { short: string; long: string; instagram: string } => {
+  const actionTitle = getCardDisplayTitle(cardId);
+  
+  const captions = {
+    'card-7': {
+      short: `🤝 Community Outreach: Small actions, big impact! Every conversation strengthens democracy. Join thousands taking daily action! #DemocracyWins #CommunityAction`,
+      long: `🤝 Today's democracy action: Community Outreach!\n\nEvery conversation with a neighbor, every community meeting attended, every local connection made strengthens our democratic foundation. When we engage with our communities, we build the trust and understanding that democracy needs to thrive.\n\n✨ What small step will you take today to connect with your community?\n\nGet your daily democracy action at DemocracyWins.app 💪\n\n#DemocracyWins #CommunityAction #CivicEngagement #LocalDemocracy`,
+      instagram: `🤝 Community Outreach Day!\n\nEvery conversation matters. Every connection counts. When we engage with our communities, we strengthen democracy from the ground up.\n\n✨ Your challenge: Reach out to one neighbor today\n\n💪 Join thousands taking daily democracy actions\n\n#DemocracyWins #CommunityAction #CivicEngagement #LocalDemocracy #Vote #Democracy #CommunityBuilding #Hope`
+    },
+    'card-8': {
+      short: `✨ Spread Hope! In challenging times, hope is our greatest tool for change. Be the light someone needs today! #DemocracyWins #SpreadHope`,
+      long: `✨ Today's democracy action: Spread Hope!\n\nIn times of uncertainty, hope becomes our most powerful tool for democratic change. When we share hope, we remind others that their voice matters, their vote counts, and their actions can create positive change.\n\n🌟 How will you spread hope in your community today?\n\nGet your daily democracy action at DemocracyWins.app 💪\n\n#DemocracyWins #SpreadHope #CivicEngagement #Democracy #Hope #PositiveChange`,
+      instagram: `✨ Spread Hope Challenge!\n\nYour hope can change someone's day. Your encouragement can inspire action. Your positivity can strengthen democracy.\n\n🌟 Today's mission: Be the hope someone needs\n\n💪 Small actions, massive impact\n\n#DemocracyWins #SpreadHope #CivicEngagement #Democracy #Hope #PositiveChange #Vote #Inspiration`
+    },
+    'card-12': {
+      short: `🗳️ Voter Registration! Every registered voter strengthens democracy. Help someone register today - it takes just minutes! #DemocracyWins #Vote`,
+      long: `🗳️ Today's democracy action: Voter Registration!\n\nEvery person who registers to vote strengthens our democratic foundation. When we help others register, we're not just adding names to voter rolls - we're expanding the circle of civic participation and ensuring every voice can be heard.\n\n📋 Challenge: Help one person check their registration status today\n\nGet your daily democracy action at DemocracyWins.app 💪\n\n#DemocracyWins #Vote #VoterRegistration #CivicEngagement #Democracy #YourVoteMatters`,
+      instagram: `🗳️ Voter Registration Day!\n\nEvery registered voter = a stronger democracy\nEvery conversation = potential change\nEvery action = hope in motion\n\n📋 Your mission: Help someone register to vote\n\n💪 Democracy wins when we all participate\n\n#DemocracyWins #Vote #VoterRegistration #CivicEngagement #Democracy #YourVoteMatters #GetOutTheVote #VoterRights`
+    },
+    'card-15': {
+      short: `🏛️ Local Elections matter! School boards, city councils, mayors - these decisions shape your daily life. Get involved locally! #DemocracyWins #LocalVote`,
+      long: `🏛️ Today's democracy action: Focus on Local Elections!\n\nWhile national politics get attention, local elections often have the biggest impact on your daily life. Your school board shapes education, your city council affects traffic and safety, your mayor influences economic development.\n\n🗳️ Challenge: Research one local race or attend one local meeting\n\nGet your daily democracy action at DemocracyWins.app 💪\n\n#DemocracyWins #LocalVote #CivicEngagement #LocalElections #CommunityPolitics #Vote`,
+      instagram: `🏛️ Local Elections = Real Impact\n\nSchool boards shape education\nCity councils improve neighborhoods\nMayors drive economic growth\n\n🗳️ Your local vote matters most\n\n💪 Democracy starts in your backyard\n\n#DemocracyWins #LocalVote #CivicEngagement #LocalElections #CommunityPolitics #Vote #LocalPolitics #MakeADifference`
+    },
+    'card-19': {
+      short: `📚 Civic Education! Understanding how government works empowers you to make it work better. Knowledge is democratic power! #DemocracyWins #CivicEducation`,
+      long: `📚 Today's democracy action: Civic Education!\n\nUnderstanding how government works - from local city councils to federal agencies - empowers you to engage more effectively. When citizens are informed, democracy is stronger.\n\n🧠 Challenge: Learn about one government process today\n\nGet your daily democracy action at DemocracyWins.app 💪\n\n#DemocracyWins #CivicEducation #KnowledgeIsPower #CivicEngagement #Democracy #InformedCitizen`,
+      instagram: `📚 Civic Education Power!\n\nKnowledge = Democratic strength\nUnderstanding = Better participation\nEducation = Effective action\n\n🧠 Challenge: Learn something new about government\n\n💪 Informed citizens build stronger democracy\n\n#DemocracyWins #CivicEducation #KnowledgeIsPower #CivicEngagement #Democracy #InformedCitizen #Learning #Empowerment`
+    },
+    'card-23': {
+      short: `🎤 Town Hall Meetings! Your voice, your community, your democracy in action. Show up, speak up, make democracy work! #DemocracyWins #TownHall`,
+      long: `🎤 Today's democracy action: Attend a Town Hall Meeting!\n\nTown halls are democracy in its purest form - citizens gathering to discuss, debate, and decide on issues that affect their community. Your presence and voice matter.\n\n🗣️ Challenge: Find and attend one local meeting this month\n\nGet your daily democracy action at DemocracyWins.app 💪\n\n#DemocracyWins #TownHall #CivicEngagement #LocalDemocracy #YourVoiceMatters #CommunityAction`,
+      instagram: `🎤 Town Hall Power!\n\nYour voice + Your community = Real change\n\nDemocracy isn't just voting - it's participating, speaking up, showing up.\n\n🗣️ Challenge: Attend a local meeting\n\n💪 Democracy works when we work it\n\n#DemocracyWins #TownHall #CivicEngagement #LocalDemocracy #YourVoiceMatters #CommunityAction #Participate #MakeADifference`
+    },
+    'card-25': {
+      short: `🇺🇸 Make Democracy Win! Every action, every vote, every conversation moves us toward a more perfect union. Let's do this together! #DemocracyWins`,
+      long: `🇺🇸 Today's democracy action: Make Democracy Win!\n\nDemocracy isn't a spectator sport - it requires all of us to participate, engage, and work toward a more perfect union. Every action you take, no matter how small, contributes to a stronger democratic society.\n\n⭐ Challenge: Take one action today that strengthens democracy\n\nGet your daily democracy action at DemocracyWins.app 💪\n\n#DemocracyWins #CivicAction #StrongerTogether #Democracy #YourActionMatters`,
+      instagram: `🇺🇸 Make Democracy Win!\n\nEvery action counts\nEvery voice matters\nEvery person makes a difference\n\n⭐ Today's mission: Strengthen democracy\n\n💪 Together we build a more perfect union\n\n#DemocracyWins #CivicAction #StrongerTogether #Democracy #YourActionMatters #United #Hope #Progress`
+    },
+    'card-31': {
+      short: `🙌 Volunteer Action! Democracy thrives when citizens step up to serve their communities. Your time and energy make the difference! #DemocracyWins #Volunteer`,
+      long: `🙌 Today's democracy action: Take Volunteer Action!\n\nVolunteering is civic engagement in action. Whether it's helping with elections, community clean-up, or local nonprofits, your volunteer efforts strengthen the social fabric that democracy depends on.\n\n🌟 Challenge: Find one volunteer opportunity in your community\n\nGet your daily democracy action at DemocracyWins.app 💪\n\n#DemocracyWins #Volunteer #CivicEngagement #CommunityService #MakeADifference #Democracy`,
+      instagram: `🙌 Volunteer Power!\n\nYour time = Community strength\nYour service = Democratic action\nYour effort = Real change\n\n🌟 Challenge: Volunteer in your community\n\n💪 Democracy thrives when we serve together\n\n#DemocracyWins #Volunteer #CivicEngagement #CommunityService #MakeADifference #Democracy #Service #Community`
+    }
+  };
+  
+  const defaultCaption = {
+    short: `💪 Democracy Action: ${actionTitle}! Every small action strengthens our democracy. Join thousands taking daily action! #DemocracyWins #CivicAction`,
+    long: `💪 Today's democracy action: ${actionTitle}!\n\nEvery action we take to strengthen our democratic institutions matters. When we engage with our communities and participate in civic life, we build a stronger democracy for everyone.\n\n✨ What action will you take today?\n\nGet your daily democracy action at DemocracyWins.app 💪\n\n#DemocracyWins #CivicAction #Democracy #YourActionMatters`,
+    instagram: `💪 ${actionTitle} Challenge!\n\nSmall actions create big change\nYour participation strengthens democracy\nTogether we make a difference\n\n✨ Take action today\n\n#DemocracyWins #CivicAction #Democracy #YourActionMatters #MakeADifference #Hope`
+  };
+  
+  return captions[cardId as keyof typeof captions] || defaultCaption;
+};
+
+// Get card image as File object for sharing
+const getCardImageFile = async (card: Card): Promise<File | null> => {
+  try {
+    const response = await fetch(`/cards/${card.filename}`);
+    if (!response.ok) return null;
+    
+    const blob = await response.blob();
+    const file = new File([blob], `democracy-card-${card.id}.png`, {
+      type: 'image/png',
+      lastModified: Date.now()
+    });
+    
+    return file;
+  } catch (error) {
+    console.error('Failed to fetch card image for sharing:', error);
+    return null;
+  }
+};
+
 interface CardTodayProps {
   card: Card | null;
   date: string;
@@ -47,16 +122,41 @@ export function CardToday({ card, date }: CardTodayProps) {
   const handleShare = async () => {
     if (!card) return;
 
+    const captions = getEnhancedCaption(card.id, getCardDisplayTitle(card.id));
+    const cardImage = await getCardImageFile(card);
+    
     const shareData = {
-      title: `Democracy Wins! - ${card.title || card.filename}`,
-      text: `Today's #DemocracyWins action: ${card.title || card.filename}. Do one small thing to strengthen democracy. 💪`,
+      title: `Democracy Wins! - ${getCardDisplayTitle(card.id)}`,
+      text: captions.short,
       url: window.location.href,
+      ...(cardImage && { files: [cardImage] })
     };
 
-    if (navigator.share && navigator.canShare?.(shareData)) {
+    // Check if we can share with files (images)
+    const canShareWithFiles = navigator.share && navigator.canShare && cardImage && navigator.canShare(shareData);
+    const canShareBasic = navigator.share && navigator.canShare && navigator.canShare({ 
+      title: shareData.title, 
+      text: shareData.text, 
+      url: shareData.url 
+    });
+
+    if (canShareWithFiles) {
       try {
         await navigator.share(shareData);
-        toast({ title: "Card shared!", description: "Thanks for spreading democracy!" });
+        toast({ title: "Card shared with image!", description: "Thanks for spreading democracy!" });
+      } catch (error) {
+        if ((error as Error).name !== 'AbortError') {
+          setShowShare(true);
+        }
+      }
+    } else if (canShareBasic) {
+      try {
+        await navigator.share({ 
+          title: shareData.title, 
+          text: shareData.text, 
+          url: shareData.url 
+        });
+        toast({ title: "Card shared!", description: "Thanks for spreading democracy! (Tip: Try our enhanced sharing options for images)" });
       } catch (error) {
         if ((error as Error).name !== 'AbortError') {
           setShowShare(true);
@@ -100,11 +200,32 @@ export function CardToday({ card, date }: CardTodayProps) {
   const handleCopyCaption = async () => {
     if (!card) return;
     
-    const caption = `Today's #DemocracyWins action: ${card.title || card.filename}.\nDo one small thing to strengthen democracy. 💪\n${window.location.href}\n#Vote #CivicAction #Democracy`;
+    const captions = getEnhancedCaption(card.id, getCardDisplayTitle(card.id));
+    const captionText = `${captions.long}\n\n🔗 ${window.location.href}`;
     
     try {
-      await navigator.clipboard.writeText(caption);
-      toast({ title: "Caption copied!", description: "Ready to paste on social media" });
+      await navigator.clipboard.writeText(captionText);
+      toast({ title: "Enhanced caption copied!", description: "Inspiring message ready for social media!" });
+    } catch (error) {
+      toast({ 
+        title: "Copy failed", 
+        description: "Please copy the caption manually",
+        variant: "destructive" 
+      });
+    }
+  };
+  
+  const handleCopyInstagramPost = async () => {
+    if (!card) return;
+    
+    const captions = getEnhancedCaption(card.id, getCardDisplayTitle(card.id));
+    
+    try {
+      await navigator.clipboard.writeText(captions.instagram);
+      toast({ 
+        title: "Instagram caption copied!", 
+        description: "Perfect for Instagram! Don't forget to download the card image too." 
+      });
     } catch (error) {
       toast({ 
         title: "Copy failed", 
@@ -318,9 +439,21 @@ export function CardToday({ card, date }: CardTodayProps) {
               data-testid="button-download"
             >
               <Download className="w-5 h-5" />
-              <span>Download Branded</span>
+              <span>Download Image</span>
             </Button>
             
+            <Button 
+              variant="outline"
+              onClick={handleCopyInstagramPost}
+              className="flex items-center justify-center space-x-2 bg-gradient-to-r from-purple-500/10 to-pink-500/10 border-purple-300/20 hover:from-purple-500/20 hover:to-pink-500/20"
+              data-testid="button-copy-instagram"
+            >
+              <span className="text-lg">📷</span>
+              <span>Instagram Post</span>
+            </Button>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-3">
             <Button 
               variant="outline"
               onClick={handleCopyCaption}
@@ -328,11 +461,9 @@ export function CardToday({ card, date }: CardTodayProps) {
               data-testid="button-copy-caption"
             >
               <Copy className="w-4 h-4" />
-              <span>Copy Caption</span>
+              <span>Copy Full Post</span>
             </Button>
-          </div>
-          
-          <div className="grid grid-cols-1 gap-3">
+            
             <Button 
               variant="outline"
               onClick={handleCopyLink}
