@@ -76,6 +76,13 @@ export function ShareMenu({ card, onClose }: ShareMenuProps) {
       description: "Tweet with hashtags"
     },
     {
+      name: "Bluesky",
+      icon: "🦋",
+      color: "bg-sky-500",
+      url: `https://bsky.app/intent/compose?text=${encodeURIComponent(`${captions.twitter}\n\n${shareUrl}`)}`,
+      description: "Growing social network"
+    },
+    {
       name: "LinkedIn",
       icon: "💼",
       color: "bg-blue-700",
