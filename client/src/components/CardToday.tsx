@@ -10,6 +10,23 @@ import { formatDisplayDate } from "@/lib/time";
 import { hasSeenTodaysCard, markTodaysCardSeen } from "@/lib/user-tracking";
 import type { Card } from "@shared/schema";
 
+// Mapping of card IDs to friendly display titles
+const getCardDisplayTitle = (cardId: string): string => {
+  const cardTitles: Record<string, string> = {
+    'card-7': 'Community Outreach',
+    'card-8': 'Spread Hope!',
+    'card-12': 'Voter Registration!',
+    'card-15': 'Local Elections',
+    'card-19': 'Civic Education',
+    'card-23': 'Town Hall Meeting',
+    'card-25': 'Make Democracy Win!',
+    'card-31': 'Volunteer Action',
+    // Add more as needed
+  };
+  
+  return cardTitles[cardId] || 'Democracy Action';
+};
+
 interface CardTodayProps {
   card: Card | null;
   date: string;
@@ -190,7 +207,9 @@ export function CardToday({ card, date }: CardTodayProps) {
                     backfaceVisibility: "hidden",
                     transform: "rotateY(180deg)",
                     width: "303px",
-                    height: "421px"
+                    height: "421px",
+                    left: "50%",
+                    marginLeft: "-151.5px"
                   }}
                 >
                   <div className="text-center p-6 h-full flex flex-col justify-between">
@@ -240,7 +259,7 @@ export function CardToday({ card, date }: CardTodayProps) {
                 }}
               >
                 <h3 className="text-xl font-semibold text-card-foreground mb-2" data-testid="text-card-title">
-                  {card.title || card.alt}
+                  {getCardDisplayTitle(card.id)}
                 </h3>
                 <p className="text-muted-foreground text-sm" data-testid="text-card-description">
                   Take action to strengthen democracy today
@@ -261,16 +280,22 @@ export function CardToday({ card, date }: CardTodayProps) {
             ease: [0.16, 1, 0.3, 1]
           }}
         >
-          <div className="grid grid-cols-2 gap-3 mb-4">
+          {/* Featured Share Button */}
+          <div className="mb-6">
             <Button 
               onClick={handleShare}
-              className="flex items-center justify-center space-x-2"
+              size="lg"
+              className="w-full py-4 text-lg font-semibold relative overflow-hidden bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02] border border-blue-500/20"
               data-testid="button-share"
             >
-              <Share className="w-5 h-5" />
-              <span>Share</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+              <Share className="w-6 h-6 mr-3" />
+              <span>Share This Action</span>
+              <div className="absolute inset-0 rounded-md ring-1 ring-white/20 pointer-events-none"></div>
             </Button>
-            
+          </div>
+          
+          <div className="grid grid-cols-2 gap-3 mb-4">
             <Button 
               variant="secondary"
               onClick={handleDownload}
@@ -280,9 +305,7 @@ export function CardToday({ card, date }: CardTodayProps) {
               <Download className="w-5 h-5" />
               <span>Download Branded</span>
             </Button>
-          </div>
-          
-          <div className="grid grid-cols-2 gap-3">
+            
             <Button 
               variant="outline"
               onClick={handleCopyCaption}
@@ -292,7 +315,9 @@ export function CardToday({ card, date }: CardTodayProps) {
               <Copy className="w-4 h-4" />
               <span>Copy Caption</span>
             </Button>
-            
+          </div>
+          
+          <div className="grid grid-cols-1 gap-3">
             <Button 
               variant="outline"
               onClick={handleCopyLink}
@@ -300,7 +325,7 @@ export function CardToday({ card, date }: CardTodayProps) {
               data-testid="button-copy-link"
             >
               <LinkIcon className="w-4 h-4" />
-              <span>Permalink</span>
+              <span>Copy Link</span>
             </Button>
           </div>
         </motion.div>
