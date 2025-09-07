@@ -70,6 +70,22 @@ export function getCardHistory(): Array<{ date: string; cardId: string }> {
     }
   }
   
+  // If no history exists, prepopulate it for a better first experience
+  if (history.length === 0) {
+    prepopulateArchive('existing-user');
+    // Re-scan after prepopulation
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key?.startsWith('dw:history:')) {
+        const date = key.replace('dw:history:', '');
+        const cardId = localStorage.getItem(key);
+        if (cardId) {
+          history.push({ date, cardId });
+        }
+      }
+    }
+  }
+  
   // Sort by date descending (newest first)
   return history.sort((a, b) => b.date.localeCompare(a.date));
 }
