@@ -167,7 +167,7 @@ export function CardToday({ card, date }: CardTodayProps) {
                 animate={{ rotateY: 0 }}
                 transition={{ 
                   duration: 1.2, 
-                  delay: 0.8,
+                  delay: 2.0,
                   ease: [0.16, 1, 0.3, 1]
                 }}
               >
