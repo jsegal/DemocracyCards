@@ -185,11 +185,12 @@ export function CardToday({ card, date }: CardTodayProps) {
 
                 {/* Card Image Back */}
                 <div 
-                  className="absolute inset-0 bg-blue-600 flex flex-col items-center justify-center text-white border-2 border-black rounded-lg"
+                  className="absolute inset-0 bg-blue-800 flex flex-col items-center justify-center text-white border-2 border-black rounded-lg"
                   style={{ 
                     backfaceVisibility: "hidden",
                     transform: "rotateY(180deg)",
-                    aspectRatio: "auto"
+                    width: "303px",
+                    height: "421px"
                   }}
                 >
                   <div className="text-center p-6 h-full flex flex-col justify-between">
