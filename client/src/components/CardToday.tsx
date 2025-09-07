@@ -174,11 +174,11 @@ export function CardToday({ card, date }: CardTodayProps) {
           <div className="bg-card rounded-2xl card-shadow overflow-hidden">
             {/* Image Area with Flip Animation */}
             <div 
-              className="relative"
+              className="relative flex justify-center"
               style={{ perspective: "1000px" }}
             >
               <motion.div 
-                className="relative w-full"
+                className="relative"
                 style={{ transformStyle: "preserve-3d" }}
                 initial={{ rotateY: 180 }}
                 animate={{ rotateY: 0 }}
@@ -202,14 +202,12 @@ export function CardToday({ card, date }: CardTodayProps) {
 
                 {/* Card Image Back */}
                 <div 
-                  className="absolute inset-0 bg-blue-800 flex flex-col items-center justify-center text-white border-2 border-black rounded-lg"
+                  className="absolute top-0 bg-blue-800 flex flex-col items-center justify-center text-white border-2 border-black rounded-lg"
                   style={{ 
                     backfaceVisibility: "hidden",
                     transform: "rotateY(180deg)",
                     width: "303px",
-                    height: "421px",
-                    left: "50%",
-                    marginLeft: "-151.5px"
+                    height: "421px"
                   }}
                 >
                   <div className="text-center p-6 h-full flex flex-col justify-between">
@@ -285,13 +283,26 @@ export function CardToday({ card, date }: CardTodayProps) {
             <Button 
               onClick={handleShare}
               size="lg"
-              className="w-full py-4 text-lg font-semibold relative overflow-hidden bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02] border border-blue-500/20"
+              className="w-full py-5 text-lg font-bold relative overflow-hidden transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
+              style={{
+                background: 'linear-gradient(145deg, #3b82f6 0%, #1d4ed8 50%, #1e40af 100%)',
+                boxShadow: '0 8px 25px -5px rgba(59, 130, 246, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.1)',
+                border: '1px solid rgba(59, 130, 246, 0.3)',
+                textShadow: '0 1px 2px rgba(0, 0, 0, 0.3)'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.boxShadow = '0 12px 35px -5px rgba(59, 130, 246, 0.6), 0 6px 10px -2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.15)';
+                e.currentTarget.style.background = 'linear-gradient(145deg, #2563eb 0%, #1d4ed8 50%, #1e3a8a 100%)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.boxShadow = '0 8px 25px -5px rgba(59, 130, 246, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.1)';
+                e.currentTarget.style.background = 'linear-gradient(145deg, #3b82f6 0%, #1d4ed8 50%, #1e40af 100%)';
+              }}
               data-testid="button-share"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
-              <Share className="w-6 h-6 mr-3" />
-              <span>Share This Action</span>
-              <div className="absolute inset-0 rounded-md ring-1 ring-white/20 pointer-events-none"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-transparent via-white/10 to-white/20 opacity-50 rounded-md"></div>
+              <Share className="w-6 h-6 mr-3 drop-shadow-sm" />
+              <span className="drop-shadow-sm">Share This Action</span>
             </Button>
           </div>
           
