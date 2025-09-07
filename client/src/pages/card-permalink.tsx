@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useRoute } from "wouter";
 import { AppLayout } from "@/components/AppLayout";
@@ -9,6 +10,11 @@ import { Loader2 } from "lucide-react";
 export default function CardPermalink() {
   const [match, params] = useRoute<{ date: string }>("/card/:date");
   const [matchById, paramsById] = useRoute<{ id: string }>("/card/id/:id");
+  
+  // Scroll to top when component mounts or route changes
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [params?.date, paramsById?.id]);
   
   const userId = getUserId();
   const timezone = getTimezone();
