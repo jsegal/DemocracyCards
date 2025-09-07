@@ -164,7 +164,7 @@ export function CardToday({ card, date }: CardTodayProps) {
                 className="relative w-full"
                 style={{ transformStyle: "preserve-3d" }}
                 initial={{ rotateY: 180 }}
-                animate={{ rotateY: 180 }}
+                animate={{ rotateY: 0 }}
                 transition={{ 
                   duration: 1.2, 
                   delay: 0.8,
@@ -185,22 +185,40 @@ export function CardToday({ card, date }: CardTodayProps) {
 
                 {/* Card Image Back */}
                 <div 
-                  className="absolute inset-0 bg-gradient-to-br from-primary to-primary/80 flex flex-col items-center justify-center text-primary-foreground border-2 border-black/20 rounded-lg"
+                  className="absolute inset-0 bg-blue-600 flex flex-col items-center justify-center text-white border-2 border-black rounded-lg"
                   style={{ 
                     backfaceVisibility: "hidden",
                     transform: "rotateY(180deg)",
                     aspectRatio: "auto"
                   }}
                 >
-                  <div className="text-center p-8">
-                    <div className="w-16 h-16 bg-primary-foreground/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Vote className="w-8 h-8 text-primary-foreground" />
+                  <div className="text-center p-6 h-full flex flex-col justify-between">
+                    {/* Top Section */}
+                    <div className="flex-1 flex flex-col justify-center">
+                      <h3 className="text-2xl font-bold mb-6 text-white">Democracy Wins!</h3>
+                      
+                      {/* Government Building Icon */}
+                      <div className="mb-6">
+                        <svg 
+                          className="w-20 h-20 mx-auto text-white" 
+                          fill="currentColor" 
+                          viewBox="0 0 24 24"
+                        >
+                          <path d="M12 1L3 9v2h18V9l-9-8zM5 12v9h3v-6h8v6h3v-9H5zm7 7v-4h-4v4h4z"/>
+                          <circle cx="6" cy="20" r="1"/>
+                          <circle cx="9" cy="20" r="1"/>
+                          <circle cx="15" cy="20" r="1"/>
+                          <circle cx="18" cy="20" r="1"/>
+                        </svg>
+                      </div>
+                      
+                      <h4 className="text-lg font-semibold mb-1 text-white leading-tight">
+                        Daily Ideas To Help<br/>Save Our Country
+                      </h4>
                     </div>
-                    <h3 className="text-2xl font-bold mb-2">Democracy Wins!</h3>
-                    <p className="text-primary-foreground/90 text-sm">
-                      Daily Idea Cards
-                    </p>
-                    <div className="mt-4 text-xs opacity-75">
+                    
+                    {/* Bottom Date */}
+                    <div className="text-sm opacity-90 text-white">
                       {formatDisplayDate(date)}
                     </div>
                   </div>
