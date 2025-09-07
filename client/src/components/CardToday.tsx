@@ -143,49 +143,73 @@ export function CardToday({ card, date }: CardTodayProps) {
           </motion.div>
         </div>
 
-        {/* Card Display */}
+        {/* Card Display with Flip Animation */}
         <motion.div 
           className="relative"
-          initial={{ opacity: 0, y: 30, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
+          style={{ perspective: "1000px" }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ 
-            duration: 0.8, 
-            delay: 0.3,
-            ease: [0.16, 1, 0.3, 1] // Custom easing curve for elegance
+            duration: 0.6, 
+            delay: 0.2,
+            ease: [0.16, 1, 0.3, 1]
           }}
         >
           <motion.div 
-            className="bg-card rounded-2xl card-shadow overflow-hidden relative"
-            initial={{ boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)" }}
-            animate={{ 
-              boxShadow: [
-                "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
-                "0 15px 35px -5px rgba(59, 130, 246, 0.25), 0 4px 6px -1px rgba(0, 0, 0, 0.1)",
-                "0 4px 6px -1px rgba(0, 0, 0, 0.1)"
-              ]
-            }}
+            className="relative w-full card-shadow rounded-2xl"
+            style={{ transformStyle: "preserve-3d" }}
+            initial={{ rotateY: 180 }}
+            animate={{ rotateY: 0 }}
             transition={{ 
-              duration: 2.5, 
-              delay: 0.5,
-              ease: "easeInOut"
+              duration: 1.2, 
+              delay: 0.8,
+              ease: [0.16, 1, 0.3, 1]
             }}
           >
-            <img 
-              src={`/cards/${card.filename}`}
-              alt={card.alt}
-              className="w-full h-auto object-contain"
-              data-testid="img-today-card"
-            />
-            {(card.title || card.alt) && (
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-card-foreground mb-2" data-testid="text-card-title">
-                  {card.title || card.alt}
-                </h3>
-                <p className="text-muted-foreground text-sm" data-testid="text-card-description">
-                  Take action to strengthen democracy today
+            {/* Card Front */}
+            <div 
+              className="bg-card rounded-2xl overflow-hidden relative"
+              style={{ backfaceVisibility: "hidden" }}
+            >
+              <img 
+                src={`/cards/${card.filename}`}
+                alt={card.alt}
+                className="w-full h-auto object-contain"
+                data-testid="img-today-card"
+              />
+              {(card.title || card.alt) && (
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold text-card-foreground mb-2" data-testid="text-card-title">
+                    {card.title || card.alt}
+                  </h3>
+                  <p className="text-muted-foreground text-sm" data-testid="text-card-description">
+                    Take action to strengthen democracy today
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Card Back */}
+            <div 
+              className="absolute inset-0 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex flex-col items-center justify-center text-primary-foreground"
+              style={{ 
+                backfaceVisibility: "hidden",
+                transform: "rotateY(180deg)"
+              }}
+            >
+              <div className="text-center p-8">
+                <div className="w-16 h-16 bg-primary-foreground/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Vote className="w-8 h-8 text-primary-foreground" />
+                </div>
+                <h3 className="text-2xl font-bold mb-2">Democracy Wins!</h3>
+                <p className="text-primary-foreground/90 text-sm">
+                  Daily Idea Cards
                 </p>
+                <div className="mt-4 text-xs opacity-75">
+                  {formatDisplayDate(date)}
+                </div>
               </div>
-            )}
+            </div>
           </motion.div>
         </motion.div>
 
