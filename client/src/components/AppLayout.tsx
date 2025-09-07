@@ -108,6 +108,12 @@ export function AppLayout({ children }: AppLayoutProps) {
                   Terms
                 </Link>
                 <Link 
+                  href="/disclaimer"
+                  className="block text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Disclaimer
+                </Link>
+                <Link 
                   href="/feedback"
                   className="block text-muted-foreground hover:text-foreground transition-colors"
                 >

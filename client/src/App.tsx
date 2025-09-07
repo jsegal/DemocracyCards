@@ -13,6 +13,7 @@ import History from "@/pages/history";
 import About from "@/pages/about";
 import Privacy from "@/pages/privacy";
 import Terms from "@/pages/terms";
+import Disclaimer from "@/pages/disclaimer";
 import Feedback from "@/pages/feedback";
 import CardPermalink from "@/pages/card-permalink";
 
@@ -37,6 +38,7 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
+      <Route path="/disclaimer" component={Disclaimer} />
       <Route path="/feedback" component={Feedback} />
       <Route path="/card/:date" component={CardPermalink} />
       <Route path="/card/id/:id" component={CardPermalink} />
