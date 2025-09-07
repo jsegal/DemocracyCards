@@ -174,11 +174,11 @@ export function CardToday({ card, date }: CardTodayProps) {
           <div className="bg-card rounded-2xl card-shadow overflow-hidden">
             {/* Image Area with Flip Animation */}
             <div 
-              className="relative flex justify-center"
+              className="relative w-full flex justify-center"
               style={{ perspective: "1000px" }}
             >
               <motion.div 
-                className="relative"
+                className="relative w-full flex justify-center"
                 style={{ transformStyle: "preserve-3d" }}
                 initial={{ rotateY: 180 }}
                 animate={{ rotateY: 0 }}
@@ -190,24 +190,28 @@ export function CardToday({ card, date }: CardTodayProps) {
               >
                 {/* Card Image Front */}
                 <div 
+                  className="w-full flex justify-center"
                   style={{ backfaceVisibility: "hidden" }}
                 >
                   <img 
                     src={`/cards/${card.filename}`}
                     alt={card.alt}
-                    className="w-full h-auto object-contain"
+                    className="w-full h-auto object-contain max-w-[303px]"
                     data-testid="img-today-card"
                   />
                 </div>
 
                 {/* Card Image Back */}
                 <div 
-                  className="absolute top-0 bg-blue-800 flex flex-col items-center justify-center text-white border-2 border-black rounded-lg"
+                  className="absolute inset-0 bg-blue-800 flex flex-col items-center justify-center text-white border-2 border-black rounded-lg mx-auto"
                   style={{ 
                     backfaceVisibility: "hidden",
                     transform: "rotateY(180deg)",
                     width: "303px",
-                    height: "421px"
+                    height: "421px",
+                    left: "50%",
+                    marginLeft: "-151.5px",
+                    top: "0"
                   }}
                 >
                   <div className="text-center p-6 h-full flex flex-col justify-between">
