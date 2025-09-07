@@ -164,7 +164,7 @@ export function CardToday({ card, date }: CardTodayProps) {
                 className="relative w-full"
                 style={{ transformStyle: "preserve-3d" }}
                 initial={{ rotateY: 180 }}
-                animate={{ rotateY: 0 }}
+                animate={{ rotateY: 180 }}
                 transition={{ 
                   duration: 1.2, 
                   delay: 0.8,
