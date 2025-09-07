@@ -83,24 +83,6 @@ const getEnhancedCaption = (cardId: string, cardTitle: string): { short: string;
   return captions[cardId as keyof typeof captions] || defaultCaption;
 };
 
-// Get card image as File object for sharing
-const getCardImageFile = async (card: Card): Promise<File | null> => {
-  try {
-    const response = await fetch(`/cards/${card.filename}`);
-    if (!response.ok) return null;
-    
-    const blob = await response.blob();
-    const file = new File([blob], `democracy-card-${card.id}.png`, {
-      type: 'image/png',
-      lastModified: Date.now()
-    });
-    
-    return file;
-  } catch (error) {
-    console.error('Failed to fetch card image for sharing:', error);
-    return null;
-  }
-};
 
 interface CardTodayProps {
   card: Card | null;
@@ -122,49 +104,8 @@ export function CardToday({ card, date }: CardTodayProps) {
   const handleShare = async () => {
     if (!card) return;
 
-    const captions = getEnhancedCaption(card.id, getCardDisplayTitle(card.id));
-    const cardImage = await getCardImageFile(card);
-    
-    const shareData = {
-      title: `Democracy Wins! - ${getCardDisplayTitle(card.id)}`,
-      text: captions.short,
-      url: window.location.href,
-      ...(cardImage && { files: [cardImage] })
-    };
-
-    // Check if we can share with files (images)
-    const canShareWithFiles = navigator.share && cardImage && navigator.canShare?.(shareData);
-    const canShareBasic = navigator.share && navigator.canShare?.({ 
-      title: shareData.title, 
-      text: shareData.text, 
-      url: shareData.url 
-    });
-
-    if (canShareWithFiles) {
-      try {
-        await navigator.share(shareData);
-        toast({ title: "Card shared with image!", description: "Thanks for spreading democracy!" });
-      } catch (error) {
-        if ((error as Error).name !== 'AbortError') {
-          setShowShare(true);
-        }
-      }
-    } else if (canShareBasic) {
-      try {
-        await navigator.share({ 
-          title: shareData.title, 
-          text: shareData.text, 
-          url: shareData.url 
-        });
-        toast({ title: "Card shared!", description: "Thanks for spreading democracy! (Tip: Try our enhanced sharing options for images)" });
-      } catch (error) {
-        if ((error as Error).name !== 'AbortError') {
-          setShowShare(true);
-        }
-      }
-    } else {
-      setShowShare(true);
-    }
+    // Show enhanced social media sharing options directly
+    setShowShare(true);
   };
 
   const handleCopyLink = async () => {
