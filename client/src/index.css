@@ -72,6 +72,38 @@
   .share-overlay {
     backdrop-filter: blur(8px);
   }
+
+  .header-gradient {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 50%, rgba(255, 255, 255, 0.4) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .nav-watercolor-today {
+    background: radial-gradient(circle at 30% 40%, rgba(255, 165, 0, 0.15) 0%, rgba(255, 193, 7, 0.1) 40%, transparent 70%);
+  }
+
+  .nav-watercolor-archive {
+    background: radial-gradient(circle at 60% 30%, rgba(76, 175, 80, 0.15) 0%, rgba(139, 195, 74, 0.1) 40%, transparent 70%);
+  }
+
+  .nav-watercolor-resources {
+    background: radial-gradient(circle at 20% 60%, rgba(33, 150, 243, 0.15) 0%, rgba(103, 58, 183, 0.1) 40%, transparent 70%);
+  }
+
+  .nav-watercolor-history {
+    background: radial-gradient(circle at 70% 50%, rgba(233, 30, 99, 0.15) 0%, rgba(156, 39, 176, 0.1) 40%, transparent 70%);
+  }
+
+  .nav-watercolor-active {
+    background-size: 150% 150%;
+    animation: pulse-watercolor 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-watercolor {
+    0%, 100% { opacity: 0.6; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
 }
 
 @layer utilities {

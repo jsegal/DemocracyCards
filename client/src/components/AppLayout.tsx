@@ -21,50 +21,50 @@ export function AppLayout({ children }: AppLayoutProps) {
 
       {/* Mobile Navigation */}
       {isMobile && (
-        <nav className="fixed bottom-0 left-0 right-0 bg-card border-t border-border z-40">
+        <nav className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-border z-40">
           <div className="grid grid-cols-4 py-2">
             <Link 
               href="/"
-              className={`flex flex-col items-center py-2 ${
-                location === '/' ? 'text-primary' : 'text-muted-foreground'
+              className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-today ${
+                location === '/' ? 'text-primary nav-watercolor-active' : 'text-muted-foreground'
               }`}
               data-testid="nav-today"
             >
               <Home className="w-5 h-5 mb-1" />
-              <span className="text-xs">Today</span>
+              <span className="text-xs font-medium">Today</span>
             </Link>
             
             <Link 
               href="/archive"
-              className={`flex flex-col items-center py-2 ${
-                location === '/archive' ? 'text-primary' : 'text-muted-foreground'
+              className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-archive ${
+                location === '/archive' ? 'text-primary nav-watercolor-active' : 'text-muted-foreground'
               }`}
               data-testid="nav-archive"
             >
               <Archive className="w-5 h-5 mb-1" />
-              <span className="text-xs">Archive</span>
+              <span className="text-xs font-medium">Archive</span>
             </Link>
             
             <Link 
               href="/resources"
-              className={`flex flex-col items-center py-2 ${
-                location === '/resources' ? 'text-primary' : 'text-muted-foreground'
+              className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-resources ${
+                location === '/resources' ? 'text-primary nav-watercolor-active' : 'text-muted-foreground'
               }`}
               data-testid="nav-resources"
             >
               <BookOpen className="w-5 h-5 mb-1" />
-              <span className="text-xs">Resources</span>
+              <span className="text-xs font-medium">Resources</span>
             </Link>
             
             <Link 
               href="/history"
-              className={`flex flex-col items-center py-2 ${
-                location === '/history' ? 'text-primary' : 'text-muted-foreground'
+              className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-history ${
+                location === '/history' ? 'text-primary nav-watercolor-active' : 'text-muted-foreground'
               }`}
               data-testid="nav-history"
             >
               <Clock className="w-5 h-5 mb-1" />
-              <span className="text-xs">History</span>
+              <span className="text-xs font-medium">History</span>
             </Link>
           </div>
         </nav>
