@@ -322,7 +322,7 @@ export function CardToday({ card, date }: CardTodayProps) {
                   ease: "easeOut"
                 }}
               >
-                <h3 className="text-xl font-semibold text-card-foreground mb-2" data-testid="text-card-title">
+                <h3 className="text-xl font-semibold text-card-foreground mb-2 text-center" data-testid="text-card-title">
                   {getCardDisplayTitle(card.id)}
                 </h3>
                 <p className="text-muted-foreground text-sm text-center" data-testid="text-card-description">
