@@ -118,7 +118,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                 </Link>
                 <Link 
                   href="/feedback"
-                  className="block text-muted-foreground hover:text-foreground transition-colors col-span-2 text-center"
+                  className="block text-muted-foreground hover:text-foreground transition-colors"
                 >
                   Feedback
                 </Link>
