@@ -66,7 +66,7 @@ export function ShareMenu({ card, onClose }: ShareMenuProps) {
       icon: "📘",
       color: "bg-blue-500",
       action: "facebook",
-      description: "Copy message + open Facebook"
+      description: "Download image + copy caption"
     },
     {
       name: "X (Twitter)",
@@ -115,19 +115,35 @@ export function ShareMenu({ card, onClose }: ShareMenuProps) {
 
   const handleShareOption = async (option: typeof shareOptions[0]) => {
     if (option.action === "facebook") {
-      // Facebook: Copy optimized caption and open Facebook
+      // Facebook: Download image and copy caption for image post
       try {
+        // Download the card image
+        const response = await fetch(`/cards/${card.filename}`);
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `democracy-card-${card.id}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+        
+        // Copy the caption
         await navigator.clipboard.writeText(captions.facebook);
-        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+        
+        // Open Facebook to create new photo post
+        window.open('https://www.facebook.com/', '_blank', 'noopener,noreferrer');
+        
         toast({ 
-          title: "Facebook caption copied!", 
-          description: "Paste the message when Facebook opens. Upload the card image for best results!" 
+          title: "Image downloaded + caption copied!", 
+          description: "Create a new Facebook photo post, upload the downloaded image, and paste your caption!" 
         });
       } catch (error) {
-        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+        window.open('https://www.facebook.com/', '_blank', 'noopener,noreferrer');
         toast({ 
           title: "Opening Facebook...", 
-          description: "Copy your custom message manually from the app" 
+          description: "Download the card image and copy the caption manually" 
         });
       }
     } else if (option.action === "instagram") {
