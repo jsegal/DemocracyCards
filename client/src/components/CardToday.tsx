@@ -376,7 +376,7 @@ export function CardToday({ card, date }: CardTodayProps) {
             <Button 
               variant="secondary"
               onClick={handleDownload}
-              className="flex items-center justify-center space-x-2"
+              className="flex items-center justify-center space-x-2 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 transition-all duration-200"
               data-testid="button-download"
             >
               <Download className="w-5 h-5" />
@@ -398,7 +398,7 @@ export function CardToday({ card, date }: CardTodayProps) {
             <Button 
               variant="outline"
               onClick={handleCopyCaption}
-              className="flex items-center justify-center space-x-2"
+              className="flex items-center justify-center space-x-2 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300 transition-all duration-200"
               data-testid="button-copy-caption"
             >
               <Copy className="w-4 h-4" />
@@ -408,7 +408,7 @@ export function CardToday({ card, date }: CardTodayProps) {
             <Button 
               variant="outline"
               onClick={handleCopyLink}
-              className="flex items-center justify-center space-x-2"
+              className="flex items-center justify-center space-x-2 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300 transition-all duration-200"
               data-testid="button-copy-link"
             >
               <LinkIcon className="w-4 h-4" />
