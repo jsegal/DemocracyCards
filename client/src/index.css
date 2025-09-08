@@ -81,28 +81,63 @@
 
   .nav-watercolor-today {
     background: radial-gradient(circle at 30% 40%, rgba(255, 165, 0, 0.15) 0%, rgba(255, 193, 7, 0.1) 40%, transparent 70%);
+    transition: all 0.3s ease;
+  }
+
+  .nav-watercolor-today:hover {
+    background: radial-gradient(circle at 30% 40%, rgba(255, 165, 0, 0.25) 0%, rgba(255, 193, 7, 0.18) 40%, transparent 70%);
+    transform: translateY(-1px);
   }
 
   .nav-watercolor-archive {
     background: radial-gradient(circle at 60% 30%, rgba(76, 175, 80, 0.15) 0%, rgba(139, 195, 74, 0.1) 40%, transparent 70%);
+    transition: all 0.3s ease;
+  }
+
+  .nav-watercolor-archive:hover {
+    background: radial-gradient(circle at 60% 30%, rgba(76, 175, 80, 0.25) 0%, rgba(139, 195, 74, 0.18) 40%, transparent 70%);
+    transform: translateY(-1px);
   }
 
   .nav-watercolor-resources {
     background: radial-gradient(circle at 20% 60%, rgba(33, 150, 243, 0.15) 0%, rgba(103, 58, 183, 0.1) 40%, transparent 70%);
+    transition: all 0.3s ease;
+  }
+
+  .nav-watercolor-resources:hover {
+    background: radial-gradient(circle at 20% 60%, rgba(33, 150, 243, 0.25) 0%, rgba(103, 58, 183, 0.18) 40%, transparent 70%);
+    transform: translateY(-1px);
   }
 
   .nav-watercolor-history {
     background: radial-gradient(circle at 70% 50%, rgba(233, 30, 99, 0.15) 0%, rgba(156, 39, 176, 0.1) 40%, transparent 70%);
+    transition: all 0.3s ease;
   }
 
-  .nav-watercolor-active {
-    background-size: 150% 150%;
-    animation: pulse-watercolor 3s ease-in-out infinite;
+  .nav-watercolor-history:hover {
+    background: radial-gradient(circle at 70% 50%, rgba(233, 30, 99, 0.25) 0%, rgba(156, 39, 176, 0.18) 40%, transparent 70%);
+    transform: translateY(-1px);
   }
 
-  @keyframes pulse-watercolor {
-    0%, 100% { opacity: 0.6; transform: scale(0.95); }
-    50% { opacity: 1; transform: scale(1.05); }
+  .nav-watercolor-active.nav-watercolor-today {
+    background: radial-gradient(circle at 30% 40%, rgba(255, 165, 0, 0.35) 0%, rgba(255, 193, 7, 0.25) 40%, transparent 70%) !important;
+  }
+
+  .nav-watercolor-active.nav-watercolor-archive {
+    background: radial-gradient(circle at 60% 30%, rgba(76, 175, 80, 0.35) 0%, rgba(139, 195, 74, 0.25) 40%, transparent 70%) !important;
+  }
+
+  .nav-watercolor-active.nav-watercolor-resources {
+    background: radial-gradient(circle at 20% 60%, rgba(33, 150, 243, 0.35) 0%, rgba(103, 58, 183, 0.25) 40%, transparent 70%) !important;
+  }
+
+  .nav-watercolor-active.nav-watercolor-history {
+    background: radial-gradient(circle at 70% 50%, rgba(233, 30, 99, 0.35) 0%, rgba(156, 39, 176, 0.25) 40%, transparent 70%) !important;
+  }
+
+  /* Prevent hover effects on active buttons */
+  .nav-watercolor-active:hover {
+    transform: none !important;
   }
 }
 
