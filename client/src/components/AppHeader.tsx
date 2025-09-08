@@ -29,10 +29,10 @@ export function AppHeader() {
             className="flex items-center space-x-3" 
             data-testid="link-home"
           >
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <Vote className="w-5 h-5 text-primary-foreground" />
+            <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+              <Vote className="w-5 h-5 text-blue-600" />
             </div>
-            <h1 className="text-xl font-bold text-foreground">Democracy Wins!</h1>
+            <h1 className="text-xl font-bold text-white">Democracy Wins!</h1>
           </Link>
           
           {!isMobile && (
@@ -43,8 +43,8 @@ export function AppHeader() {
                   href={item.href}
                   className={`text-sm font-medium transition-colors ${
                     item.active 
-                      ? 'text-primary' 
-                      : 'text-muted-foreground hover:text-foreground'
+                      ? 'text-white font-semibold' 
+                      : 'text-white/80 hover:text-white'
                   }`}
                   data-testid={`nav-${item.label.toLowerCase()}`}
                 >
@@ -63,9 +63,9 @@ export function AppHeader() {
               data-testid="button-theme-toggle"
             >
               {theme === 'light' ? (
-                <Moon className="w-5 h-5" />
+                <Moon className="w-5 h-5 text-white" />
               ) : (
-                <Sun className="w-5 h-5" />
+                <Sun className="w-5 h-5 text-white" />
               )}
             </Button>
             
@@ -73,7 +73,7 @@ export function AppHeader() {
               <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
                 <SheetTrigger asChild>
                   <Button variant="ghost" size="icon" data-testid="button-mobile-menu">
-                    <Menu className="w-5 h-5" />
+                    <Menu className="w-5 h-5 text-white" />
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="right" className="w-72">
