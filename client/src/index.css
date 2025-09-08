@@ -1,7 +1,6 @@
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap');
 
 :root {
   --background: hsl(220, 50%, 96%);
@@ -25,7 +24,7 @@
   --ring: hsl(217, 91%, 60%);
   --radius: 0.75rem;
   --font-sans: 'Inter', system-ui, sans-serif;
-  --font-serif: 'Fraunces', Georgia, serif;
+  --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
 }
 

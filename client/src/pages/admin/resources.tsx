@@ -137,7 +137,7 @@ export default function AdminResources() {
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-foreground font-serif">Resource Management</h1>
+            <h1 className="text-2xl font-bold text-foreground">Resource Management</h1>
             <p className="text-muted-foreground">
               Manage democracy resources and external links
             </p>

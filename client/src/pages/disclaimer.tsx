@@ -11,7 +11,7 @@ export default function Disclaimer() {
         <div className="text-center space-y-3">
           <div className="flex items-center justify-center space-x-2 mb-2">
             <AlertTriangle className="w-6 h-6 text-amber-600 dark:text-amber-400" />
-            <h1 className="text-3xl font-bold text-foreground font-serif">Disclaimer</h1>
+            <h1 className="text-3xl font-bold text-foreground">Disclaimer</h1>
           </div>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Important information about our independence and non-affiliation
