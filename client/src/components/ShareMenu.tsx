@@ -65,8 +65,8 @@ export function ShareMenu({ card, onClose }: ShareMenuProps) {
       name: "Facebook",
       icon: "📘",
       color: "bg-blue-500",
-      url: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(captions.facebook)}`,
-      description: "Share with detailed message"
+      action: "facebook",
+      description: "Copy message + open Facebook"
     },
     {
       name: "X (Twitter)",
@@ -114,7 +114,23 @@ export function ShareMenu({ card, onClose }: ShareMenuProps) {
   ];
 
   const handleShareOption = async (option: typeof shareOptions[0]) => {
-    if (option.action === "instagram") {
+    if (option.action === "facebook") {
+      // Facebook: Copy optimized caption and open Facebook
+      try {
+        await navigator.clipboard.writeText(captions.facebook);
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+        toast({ 
+          title: "Facebook caption copied!", 
+          description: "Paste the message when Facebook opens. Upload the card image for best results!" 
+        });
+      } catch (error) {
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+        toast({ 
+          title: "Opening Facebook...", 
+          description: "Copy your custom message manually from the app" 
+        });
+      }
+    } else if (option.action === "instagram") {
       // Instagram: Copy optimized caption
       try {
         await navigator.clipboard.writeText(captions.instagram);
