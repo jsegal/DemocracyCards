@@ -90,8 +90,8 @@ export function AppLayout({ children }: AppLayoutProps) {
             </div>
             
             <div>
-              <h4 className="font-medium text-foreground mb-4 text-center">Quick Links</h4>
-              <div className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
+              <h4 className="font-medium text-foreground mb-4">Quick Links</h4>
+              <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm">
                 <Link 
                   href="/about"
                   className="block text-muted-foreground hover:text-foreground transition-colors"
@@ -118,7 +118,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                 </Link>
                 <Link 
                   href="/feedback"
-                  className="block text-muted-foreground hover:text-foreground transition-colors col-span-1 mt-3"
+                  className="block text-muted-foreground hover:text-foreground transition-colors"
                 >
                   Feedback
                 </Link>
