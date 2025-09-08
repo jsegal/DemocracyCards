@@ -32,7 +32,7 @@ export function AppHeader() {
             <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
               <Vote className="w-5 h-5 text-blue-600" />
             </div>
-            <h1 className="text-xl font-bold text-white">Democracy Wins!</h1>
+            <h1 className="text-xl font-bold text-white font-serif">Democracy Wins!</h1>
           </Link>
           
           {!isMobile && (
