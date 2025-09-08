@@ -81,7 +81,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                 </div>
                 <span className="font-semibold text-foreground">Democracy Wins!</span>
               </div>
-              <p className="text-sm text-muted-foreground mb-3">
+              <p className="text-sm text-foreground mb-3">
                 "Never doubt that a small group of thoughtful, committed citizens can change the world; indeed, it's the only thing that ever has."
               </p>
               <p className="text-sm font-medium text-foreground">
@@ -116,11 +116,9 @@ export function AppLayout({ children }: AppLayoutProps) {
                 >
                   Disclaimer
                 </Link>
-              </div>
-              <div className="mt-4 text-center">
                 <Link 
                   href="/feedback"
-                  className="block text-muted-foreground hover:text-foreground transition-colors text-sm"
+                  className="block text-muted-foreground hover:text-foreground transition-colors col-span-1 mt-3"
                 >
                   Feedback
                 </Link>
