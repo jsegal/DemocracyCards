@@ -56,14 +56,17 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased text-foreground;
     font-family: var(--font-sans);
+    background: linear-gradient(135deg, #e3f2fd 0%, #f1f8ff 30%, #f8fbff 70%, #fefefe 100%);
+    min-height: 100vh;
+    background-attachment: fixed;
   }
 }
 
 @layer components {
   .card-shadow {
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.12), 0 8px 15px -3px rgba(0, 0, 0, 0.08);
   }
 
   .share-overlay {
