@@ -326,7 +326,7 @@ export function CardToday({ card, date }: CardTodayProps) {
                   {getCardDisplayTitle(card.id)}
                 </h3>
                 <p className="text-muted-foreground text-sm text-center" data-testid="text-card-description">
-                  Take action to strengthen democracy today
+                  Today is a great day to take action to strengthen democracy!
                 </p>
               </motion.div>
             )}
