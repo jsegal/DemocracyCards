@@ -137,7 +137,7 @@ export default function History() {
         <div className="text-center space-y-3">
           <div className="flex items-center justify-center space-x-2 mb-2">
             <Clock className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-            <h1 className="text-3xl font-bold text-foreground">Today In Democracy Wins</h1>
+            <h1 className="text-3xl font-bold text-foreground font-serif">Today In Democracy Wins</h1>
           </div>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Discover the historic victories that shaped democracy and continue to inspire our fight for freedom and equality.

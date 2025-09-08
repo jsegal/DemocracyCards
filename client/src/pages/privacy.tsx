@@ -7,7 +7,7 @@ export default function Privacy() {
       <section className="py-8 px-4">
         <div className="container mx-auto max-w-3xl">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-foreground mb-4">Privacy Policy</h1>
+            <h1 className="text-3xl font-bold text-foreground mb-4 font-serif">Privacy Policy</h1>
             <p className="text-muted-foreground">
               How we protect your privacy while empowering democracy
             </p>

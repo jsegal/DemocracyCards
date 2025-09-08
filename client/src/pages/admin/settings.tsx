@@ -134,7 +134,7 @@ export default function AdminSettings() {
     <AdminLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Settings</h1>
+          <h1 className="text-2xl font-bold text-foreground font-serif">Settings</h1>
           <p className="text-muted-foreground">
             Configure app settings and export backups
           </p>

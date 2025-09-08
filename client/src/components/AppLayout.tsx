@@ -81,10 +81,10 @@ export function AppLayout({ children }: AppLayoutProps) {
                 </div>
                 <span className="font-semibold text-foreground">Democracy Wins!</span>
               </div>
-              <p className="text-sm text-foreground mb-3 text-center">
+              <p className="text-sm text-foreground mb-3 text-center font-serif italic">
                 "Never doubt that a small group of thoughtful, committed citizens can change the world; indeed, it's the only thing that ever has."
               </p>
-              <p className="text-sm font-medium text-foreground text-center">
+              <p className="text-sm font-medium text-foreground text-center font-serif">
                 Margaret Mead
               </p>
             </div>

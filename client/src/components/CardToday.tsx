@@ -181,7 +181,7 @@ export function CardToday({ card, date }: CardTodayProps) {
       <section className="py-6 px-4">
         <div className="container mx-auto max-w-md">
           <div className="text-center">
-            <h2 className="text-2xl font-bold text-foreground mb-2">Today's Action</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-2 font-serif">Today's Action</h2>
             <p className="text-muted-foreground mb-6">{formatDisplayDate(date)}</p>
             
             <div className="bg-card rounded-2xl card-shadow p-8 text-center">
@@ -217,7 +217,7 @@ export function CardToday({ card, date }: CardTodayProps) {
               ease: [0.16, 1, 0.3, 1]
             }}
           >
-            <h2 className="text-2xl font-bold text-foreground mb-2">Today's Action</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-2 font-serif">Today's Action</h2>
             <p className="text-muted-foreground mb-6">{formatDisplayDate(date)}</p>
           </motion.div>
         </div>

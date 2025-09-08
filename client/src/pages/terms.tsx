@@ -8,7 +8,7 @@ export default function Terms() {
       <section className="py-8 px-4">
         <div className="container mx-auto max-w-3xl">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-foreground mb-4">Terms of Service & Disclaimer</h1>
+            <h1 className="text-3xl font-bold text-foreground mb-4 font-serif">Terms of Service & Disclaimer</h1>
             <p className="text-muted-foreground">
               Important information about using Democracy Wins!
             </p>
