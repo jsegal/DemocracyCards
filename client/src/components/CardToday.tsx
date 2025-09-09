@@ -259,7 +259,7 @@ export function CardToday({ card, date }: CardTodayProps) {
                   <img 
                     src={`/cards/${card.filename}`}
                     alt={card.alt}
-                    className="w-full h-auto object-contain max-w-[303px]"
+                    className="w-full h-auto object-contain max-w-[303px] card-image-blend"
                     data-testid="img-today-card"
                   />
                 </div>

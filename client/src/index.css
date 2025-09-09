@@ -69,6 +69,11 @@
     box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.12), 0 8px 15px -3px rgba(0, 0, 0, 0.08);
   }
 
+  .card-image-blend {
+    mix-blend-mode: multiply;
+    filter: brightness(1.1) contrast(1.05);
+  }
+
   .share-overlay {
     backdrop-filter: blur(8px);
   }
