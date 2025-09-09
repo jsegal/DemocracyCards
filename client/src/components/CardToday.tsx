@@ -243,10 +243,10 @@ export function CardToday({ card, date }: CardTodayProps) {
                 className="relative w-full flex justify-center"
                 style={{ transformStyle: "preserve-3d" }}
                 initial={{ rotateY: 180 }}
-                animate={{ rotateY: 180 }}
+                animate={{ rotateY: 0 }}
                 transition={{ 
                   duration: 1.2, 
-                  delay: 2.0,
+                  delay: 4.0,
                   ease: [0.16, 1, 0.3, 1]
                 }}
               >
@@ -281,23 +281,22 @@ export function CardToday({ card, date }: CardTodayProps) {
                     <div className="flex-1 flex flex-col justify-center">
                       <h3 className="text-2xl font-bold mb-6 text-white">Democracy Wins!</h3>
                       
-                      {/* Government Building Icon */}
+                      {/* Ballot Box/Checkmark Icon */}
                       <div className="mb-6">
                         <svg 
-                          className="w-20 h-20 mx-auto text-white" 
-                          fill="currentColor" 
+                          className="w-16 h-16 mx-auto text-white" 
+                          fill="none" 
+                          stroke="currentColor" 
+                          strokeWidth="2"
                           viewBox="0 0 24 24"
                         >
-                          <path d="M12 1L3 9v2h18V9l-9-8zM5 12v9h3v-6h8v6h3v-9H5zm7 7v-4h-4v4h4z"/>
-                          <circle cx="6" cy="20" r="1"/>
-                          <circle cx="9" cy="20" r="1"/>
-                          <circle cx="15" cy="20" r="1"/>
-                          <circle cx="18" cy="20" r="1"/>
+                          <rect x="3" y="4" width="18" height="16" rx="2" ry="2" fill="currentColor" stroke="currentColor"/>
+                          <path d="M9 12l2 2 4-4" stroke="white" strokeWidth="3" fill="none"/>
                         </svg>
                       </div>
                       
                       <h4 className="text-lg font-semibold mb-1 text-white leading-tight">
-                        Daily Ideas To Help<br/>Save Our Country
+                        Daily Ideas To Help<br/>Strengthen Democracy
                       </h4>
                     </div>
                     
