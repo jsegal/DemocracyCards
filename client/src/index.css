@@ -70,8 +70,8 @@
   }
 
   .card-image-blend {
-    mix-blend-mode: multiply;
-    filter: brightness(1.1) contrast(1.05);
+    background-color: #061d71;
+    mix-blend-mode: darken;
   }
 
   .share-overlay {
