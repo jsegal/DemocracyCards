@@ -9,7 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { formatDisplayDate } from "@/lib/time";
 import { hasSeenTodaysCard, markTodaysCardSeen } from "@/lib/user-tracking";
 import type { Card } from "@shared/schema";
-import cardBackImage from "@assets/new back final_1757385855055.png";
+import cardBackImage from "@assets/back side of card final_1757439019659.png";
 
 // Mapping of card IDs to friendly display titles
 const getCardDisplayTitle = (cardId: string): string => {
@@ -277,11 +277,20 @@ export function CardToday({ card, date }: CardTodayProps) {
                     top: "0"
                   }}
                 >
-                  <img 
-                    src={cardBackImage}
-                    alt="Democracy Wins! card back"
-                    className="w-full h-full object-cover rounded-lg"
-                  />
+                  <div className="relative w-full h-full">
+                    <img 
+                      src={cardBackImage}
+                      alt="Democracy Wins! card back"
+                      className="w-full h-full object-cover rounded-lg"
+                    />
+                    
+                    {/* Dynamic Date Overlay */}
+                    <div className="absolute bottom-6 left-0 right-0 text-center">
+                      <div className="text-sm text-white opacity-90">
+                        {formatDisplayDate(date)}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             </div>
