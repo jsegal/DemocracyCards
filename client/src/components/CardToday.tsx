@@ -183,7 +183,7 @@ export function CardToday({ card, date }: CardTodayProps) {
         <div className="container mx-auto max-w-md">
           <div className="text-center">
             <h2 className="text-2xl font-bold text-foreground mb-2">Today's Action</h2>
-            <p className="text-muted-foreground mb-3">{formatDisplayDate(date)}</p>
+            <p className="text-blue-400 font-medium mb-3">{formatDisplayDate(date)}</p>
             
             <div className="bg-card rounded-2xl card-shadow p-8 text-center">
               <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
@@ -219,7 +219,7 @@ export function CardToday({ card, date }: CardTodayProps) {
             }}
           >
             <h2 className="text-2xl font-bold text-foreground mb-2">Today's Action</h2>
-            <p className="text-muted-foreground mb-3">{formatDisplayDate(date)}</p>
+            <p className="text-blue-400 font-medium mb-3">{formatDisplayDate(date)}</p>
           </motion.div>
         </div>
 
@@ -361,7 +361,7 @@ export function CardToday({ card, date }: CardTodayProps) {
             <Button 
               variant="outline"
               onClick={handleDownload}
-              className="flex items-center justify-center space-x-2 hover:bg-[#a7f6ed] hover:text-black transition-colors duration-200"
+              className="flex items-center justify-center space-x-2 bg-blue-200 text-gray-800 hover:bg-blue-300 transition-colors duration-200"
               data-testid="button-download"
             >
               <Download className="w-5 h-5" />
@@ -371,7 +371,7 @@ export function CardToday({ card, date }: CardTodayProps) {
             <Button 
               variant="outline"
               onClick={handleCopyInstagramPost}
-              className="flex items-center justify-center space-x-2 hover:bg-[#a7f6ed] hover:text-black transition-colors duration-200"
+              className="flex items-center justify-center space-x-2 bg-blue-200 text-gray-800 hover:bg-blue-300 transition-colors duration-200"
               data-testid="button-copy-instagram"
             >
               <span className="text-lg">📷</span>
@@ -383,7 +383,7 @@ export function CardToday({ card, date }: CardTodayProps) {
             <Button 
               variant="outline"
               onClick={handleCopyCaption}
-              className="flex items-center justify-center space-x-2 hover:bg-[#a7f6ed] hover:text-black transition-colors duration-200"
+              className="flex items-center justify-center space-x-2 bg-blue-200 text-gray-800 hover:bg-blue-300 transition-colors duration-200"
               data-testid="button-copy-caption"
             >
               <Copy className="w-4 h-4" />
@@ -393,7 +393,7 @@ export function CardToday({ card, date }: CardTodayProps) {
             <Button 
               variant="outline"
               onClick={handleCopyLink}
-              className="flex items-center justify-center space-x-2 hover:bg-[#a7f6ed] hover:text-black transition-colors duration-200"
+              className="flex items-center justify-center space-x-2 bg-blue-200 text-gray-800 hover:bg-blue-300 transition-colors duration-200"
               data-testid="button-copy-link"
             >
               <LinkIcon className="w-4 h-4" />
