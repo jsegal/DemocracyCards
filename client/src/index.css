@@ -3,25 +3,25 @@
 @import 'tailwindcss/utilities';
 
 :root {
-  --background: hsl(220, 50%, 96%);
-  --foreground: hsl(210, 20%, 12%);
+  --background: hsl(220, 45%, 8%);
+  --foreground: hsl(210, 40%, 98%);
   --card: hsl(210, 40%, 100%);
   --card-foreground: hsl(210, 20%, 12%);
-  --popover: hsl(210, 40%, 100%);
-  --popover-foreground: hsl(210, 20%, 12%);
-  --primary: hsl(217, 91%, 60%);
+  --popover: hsl(210, 20%, 12%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --primary: hsl(217, 91%, 65%);
   --primary-foreground: hsl(210, 40%, 98%);
-  --secondary: hsl(210, 40%, 96%);
-  --secondary-foreground: hsl(210, 20%, 12%);
-  --muted: hsl(210, 40%, 96%);
-  --muted-foreground: hsl(210, 25%, 46%);
-  --accent: hsl(27, 87%, 67%);
-  --accent-foreground: hsl(210, 40%, 98%);
-  --destructive: hsl(0, 84%, 60%);
+  --secondary: hsl(210, 20%, 16%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --muted: hsl(210, 20%, 16%);
+  --muted-foreground: hsl(210, 25%, 65%);
+  --accent: hsl(27, 87%, 72%);
+  --accent-foreground: hsl(210, 20%, 8%);
+  --destructive: hsl(0, 84%, 65%);
   --destructive-foreground: hsl(210, 40%, 98%);
-  --border: hsl(210, 40%, 91%);
-  --input: hsl(210, 40%, 91%);
-  --ring: hsl(217, 91%, 60%);
+  --border: hsl(210, 20%, 20%);
+  --input: hsl(210, 20%, 20%);
+  --ring: hsl(217, 91%, 65%);
   --radius: 0.75rem;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-serif: Georgia, serif;
@@ -58,7 +58,7 @@
   body {
     @apply font-sans antialiased text-foreground;
     font-family: var(--font-sans);
-    background: linear-gradient(135deg, #bbdefb 0%, #e3f2fd 25%, #f1f8ff 50%, #f8fbff 75%, #ffffff 100%);
+    background: hsl(220, 45%, 8%);
     min-height: 100vh;
     background-attachment: fixed;
   }
