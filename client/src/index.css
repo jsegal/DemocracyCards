@@ -58,7 +58,7 @@
   body {
     @apply font-sans antialiased text-foreground;
     font-family: var(--font-sans);
-    background: hsl(218, 70%, 12%);
+    background: linear-gradient(180deg, #1e3a8a 0%, #3b82f6 100%);
     min-height: 100vh;
     background-attachment: fixed;
   }
