@@ -5,8 +5,8 @@
 :root {
   --background: hsl(218, 70%, 12%);
   --foreground: hsl(210, 40%, 98%);
-  --card: hsl(210, 40%, 100%);
-  --card-foreground: hsl(210, 20%, 12%);
+  --card: #061d71;
+  --card-foreground: hsl(210, 40%, 98%);
   --popover: hsl(210, 20%, 12%);
   --popover-foreground: hsl(210, 40%, 98%);
   --primary: hsl(217, 91%, 65%);
