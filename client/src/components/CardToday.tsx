@@ -242,7 +242,7 @@ export function CardToday({ card, date }: CardTodayProps) {
               <motion.div 
                 className="relative w-full flex justify-center"
                 style={{ transformStyle: "preserve-3d" }}
-                initial={{ rotateY: 180 }}
+                initial={{ rotateY: 0 }}
                 animate={{ rotateY: 0 }}
                 transition={{ 
                   duration: 1.2, 
