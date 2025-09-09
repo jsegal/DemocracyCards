@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { formatDisplayDate } from "@/lib/time";
 import { hasSeenTodaysCard, markTodaysCardSeen } from "@/lib/user-tracking";
 import type { Card } from "@shared/schema";
+import cardBackImage from "@assets/new back final_1757385855055.png";
 
 // Mapping of card IDs to friendly display titles
 const getCardDisplayTitle = (cardId: string): string => {
@@ -229,7 +230,7 @@ export function CardToday({ card, date }: CardTodayProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ 
             duration: 0.6, 
-            delay: 0.2,
+            delay: 0.0,
             ease: [0.16, 1, 0.3, 1]
           }}
         >
@@ -277,7 +278,7 @@ export function CardToday({ card, date }: CardTodayProps) {
                   }}
                 >
                   <img 
-                    src="/attached_assets/new back final_1757385855055.png"
+                    src={cardBackImage}
                     alt="Democracy Wins! card back"
                     className="w-full h-full object-cover rounded-lg"
                   />
