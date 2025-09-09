@@ -265,7 +265,7 @@ export function CardToday({ card, date }: CardTodayProps) {
 
                 {/* Card Image Back */}
                 <div 
-                  className="absolute inset-0 bg-blue-800 flex flex-col items-center justify-center text-white border-2 border-black rounded-lg mx-auto"
+                  className="absolute inset-0 mx-auto"
                   style={{ 
                     backfaceVisibility: "hidden",
                     transform: "rotateY(180deg)",
@@ -276,35 +276,11 @@ export function CardToday({ card, date }: CardTodayProps) {
                     top: "0"
                   }}
                 >
-                  <div className="text-center p-6 h-full flex flex-col justify-between">
-                    {/* Top Section */}
-                    <div className="flex-1 flex flex-col justify-center">
-                      <h3 className="text-2xl font-bold mb-6 text-white">Democracy Wins!</h3>
-                      
-                      {/* Ballot Box/Checkmark Icon */}
-                      <div className="mb-6">
-                        <svg 
-                          className="w-16 h-16 mx-auto text-white" 
-                          fill="none" 
-                          stroke="currentColor" 
-                          strokeWidth="2"
-                          viewBox="0 0 24 24"
-                        >
-                          <rect x="3" y="4" width="18" height="16" rx="2" ry="2" fill="currentColor" stroke="currentColor"/>
-                          <path d="M9 12l2 2 4-4" stroke="white" strokeWidth="3" fill="none"/>
-                        </svg>
-                      </div>
-                      
-                      <h4 className="text-lg font-semibold mb-1 text-white leading-tight">
-                        Daily Ideas To Help<br/>Strengthen Democracy
-                      </h4>
-                    </div>
-                    
-                    {/* Bottom Date */}
-                    <div className="text-sm opacity-90 text-white">
-                      {formatDisplayDate(date)}
-                    </div>
-                  </div>
+                  <img 
+                    src="/attached_assets/new back final_1757385855055.png"
+                    alt="Democracy Wins! card back"
+                    className="w-full h-full object-cover rounded-lg"
+                  />
                 </div>
               </motion.div>
             </div>
