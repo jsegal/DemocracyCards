@@ -179,11 +179,11 @@ export function CardToday({ card, date }: CardTodayProps) {
 
   if (!card) {
     return (
-      <section className="py-6 px-4">
+      <section className="py-2 px-4">
         <div className="container mx-auto max-w-md">
           <div className="text-center">
             <h2 className="text-2xl font-bold text-foreground mb-2">Today's Action</h2>
-            <p className="text-muted-foreground mb-6">{formatDisplayDate(date)}</p>
+            <p className="text-muted-foreground mb-3">{formatDisplayDate(date)}</p>
             
             <div className="bg-card rounded-2xl card-shadow p-8 text-center">
               <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
@@ -203,10 +203,10 @@ export function CardToday({ card, date }: CardTodayProps) {
   }
 
   return (
-    <section className="py-6 px-4">
+    <section className="py-2 px-4">
       <div className="container mx-auto max-w-md">
         {/* Confetti container */}
-        <div className="relative mb-6">
+        <div className="relative mb-3">
           {showConfetti && <ConfettiBurst onComplete={() => setShowConfetti(false)} />}
           
           <motion.div 
@@ -219,7 +219,7 @@ export function CardToday({ card, date }: CardTodayProps) {
             }}
           >
             <h2 className="text-2xl font-bold text-foreground mb-2">Today's Action</h2>
-            <p className="text-muted-foreground mb-6">{formatDisplayDate(date)}</p>
+            <p className="text-muted-foreground mb-3">{formatDisplayDate(date)}</p>
           </motion.div>
         </div>
 
