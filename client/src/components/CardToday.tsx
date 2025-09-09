@@ -183,7 +183,7 @@ export function CardToday({ card, date }: CardTodayProps) {
         <div className="container mx-auto max-w-md">
           <div className="text-center">
             <h2 className="text-2xl font-bold text-foreground mb-2">Today's Action</h2>
-            <p className="text-blue-400 font-medium mb-3">{formatDisplayDate(date)}</p>
+            <p className="text-blue-300 font-semibold mb-3" style={{textShadow: '0 0 8px rgba(147, 197, 253, 0.5)'}}>{formatDisplayDate(date)}</p>
             
             <div className="bg-card rounded-2xl card-shadow p-8 text-center">
               <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
@@ -219,7 +219,7 @@ export function CardToday({ card, date }: CardTodayProps) {
             }}
           >
             <h2 className="text-2xl font-bold text-foreground mb-2">Today's Action</h2>
-            <p className="text-blue-400 font-medium mb-3">{formatDisplayDate(date)}</p>
+            <p className="text-blue-300 font-semibold mb-3" style={{textShadow: '0 0 8px rgba(147, 197, 253, 0.5)'}}>{formatDisplayDate(date)}</p>
           </motion.div>
         </div>
 
