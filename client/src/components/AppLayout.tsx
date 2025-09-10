@@ -23,7 +23,7 @@ export function AppLayout({ children }: AppLayoutProps) {
       {/* Mobile Navigation */}
       {isMobile && (
         <nav className="fixed bottom-0 left-0 right-0 border-t border-border z-40" style={{ backgroundColor: '#061d71' }}>
-          <div className="grid grid-cols-4 py-2">
+          <div className="grid grid-cols-4 py-2 place-items-center">
             <Link 
               href="/"
               className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-today ${

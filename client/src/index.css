@@ -123,11 +123,7 @@
   .nav-watercolor-active {
     border: 2px solid white !important;
     color: white !important;
-    padding-top: 4px !important;
-    padding-bottom: 4px !important;
-    padding-left: 1px !important;
-    padding-right: 1px !important;
-    margin: 8px 4px !important;
+    padding: 6px 8px !important;
   }
 
   /* Prevent hover effects on active buttons */
