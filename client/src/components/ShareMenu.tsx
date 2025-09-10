@@ -176,10 +176,10 @@ export function ShareMenu({ card, onClose, onHome }: ShareMenuProps) {
 
   return (
     <AppLayout>
-      <div className="fixed inset-0 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 z-50">
-        <div className="flex flex-col h-full pb-20">
+      <div className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 min-h-screen">
+        <div className="flex flex-col min-h-screen pb-24">
           {/* Header */}
-          <div className="flex items-center justify-between p-4 pt-8">
+          <div className="flex items-center justify-between p-4 pt-2">
             <div className="w-8"></div> {/* Spacer */}
             <h1 className="text-xl font-bold text-white">Share this card</h1>
             <Button 
@@ -195,7 +195,7 @@ export function ShareMenu({ card, onClose, onHome }: ShareMenuProps) {
           </div>
 
           {/* Content */}
-          <div className="flex-1 p-6 pt-4">
+          <div className="flex-1 p-6 pt-2">
             {/* First Row - 3 icons */}
             <div className="grid grid-cols-3 gap-6 mb-8">
               {topRowOptions.map((option) => (
