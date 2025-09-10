@@ -10,6 +10,7 @@ import Today from "@/pages/today";
 import Archive from "@/pages/archive";
 import Resources from "@/pages/resources";
 import History from "@/pages/history";
+import Share from "@/pages/share";
 import About from "@/pages/about";
 import Privacy from "@/pages/privacy";
 import Terms from "@/pages/terms";
@@ -35,6 +36,7 @@ function Router() {
       <Route path="/archive" component={Archive} />
       <Route path="/resources" component={Resources} />
       <Route path="/history" component={History} />
+      <Route path="/share" component={Share} />
       <Route path="/about" component={About} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />

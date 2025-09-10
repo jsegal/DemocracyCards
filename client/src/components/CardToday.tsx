@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { Share, Download, Copy, Link as LinkIcon, Vote } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ShareMenu } from "./ShareMenu";
 import { ConfettiBurst } from "./ConfettiBurst";
 import { useToast } from "@/hooks/use-toast";
 import { formatDisplayDate } from "@/lib/time";
@@ -91,7 +90,6 @@ interface CardTodayProps {
 }
 
 export function CardToday({ card, date }: CardTodayProps) {
-  const [showShare, setShowShare] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
   const { toast } = useToast();
 
@@ -105,8 +103,8 @@ export function CardToday({ card, date }: CardTodayProps) {
   const handleShare = async () => {
     if (!card) return;
 
-    // Show enhanced social media sharing options directly
-    setShowShare(true);
+    // Navigate to share page
+    window.location.href = '/share';
   };
 
   const handleCopyLink = async () => {
@@ -423,17 +421,6 @@ export function CardToday({ card, date }: CardTodayProps) {
           </Link>
         </motion.div>
 
-        {/* Share Menu Overlay */}
-        {showShare && (
-          <ShareMenu 
-            card={card}
-            onClose={() => setShowShare(false)}
-            onHome={() => { 
-              setShowShare(false);
-              // Navigate to home - this will be handled by the AppLayout footer
-            }}
-          />
-        )}
       </div>
     </section>
   );
