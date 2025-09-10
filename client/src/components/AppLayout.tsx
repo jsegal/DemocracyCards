@@ -29,7 +29,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-today ${
                 location === '/' ? 'nav-watercolor-active' : ''
               }`}
-              style={{ color: location === '/' ? '#061d71' : 'white' }}
+              style={{ color: 'white' }}
               data-testid="nav-today"
             >
               <Home className="w-5 h-5 mb-1" />
@@ -41,7 +41,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-archive ${
                 location === '/archive' ? 'nav-watercolor-active' : ''
               }`}
-              style={{ color: location === '/archive' ? '#061d71' : 'white' }}
+              style={{ color: 'white' }}
               data-testid="nav-archive"
             >
               <Archive className="w-5 h-5 mb-1" />
@@ -53,7 +53,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-resources ${
                 location === '/resources' ? 'nav-watercolor-active' : ''
               }`}
-              style={{ color: location === '/resources' ? '#061d71' : 'white' }}
+              style={{ color: 'white' }}
               data-testid="nav-resources"
             >
               <BookOpen className="w-5 h-5 mb-1" />
@@ -65,7 +65,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-history ${
                 location === '/history' ? 'nav-watercolor-active' : ''
               }`}
-              style={{ color: location === '/history' ? '#061d71' : 'white' }}
+              style={{ color: 'white' }}
               data-testid="nav-history"
             >
               <Clock className="w-5 h-5 mb-1" />

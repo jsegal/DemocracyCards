@@ -121,8 +121,8 @@
   }
 
   .nav-watercolor-active {
-    background: white !important;
-    color: #061d71 !important;
+    border: 2px solid white !important;
+    color: white !important;
   }
 
   /* Prevent hover effects on active buttons */
