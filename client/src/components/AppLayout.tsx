@@ -2,6 +2,7 @@ import { AppHeader } from "./AppHeader";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Link, useLocation } from "wouter";
 import { Home, Archive, BookOpen, Clock, Info } from "lucide-react";
+import { SiTwitter, SiFacebook, SiInstagram } from "react-icons/si";
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -26,8 +27,9 @@ export function AppLayout({ children }: AppLayoutProps) {
             <Link 
               href="/"
               className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-today ${
-                location === '/' ? 'text-primary nav-watercolor-active' : 'text-muted-foreground'
+                location === '/' ? 'nav-watercolor-active' : ''
               }`}
+              style={{ color: '#04ebf2' }}
               data-testid="nav-today"
             >
               <Home className="w-5 h-5 mb-1" />
@@ -37,8 +39,9 @@ export function AppLayout({ children }: AppLayoutProps) {
             <Link 
               href="/archive"
               className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-archive ${
-                location === '/archive' ? 'text-primary nav-watercolor-active' : 'text-muted-foreground'
+                location === '/archive' ? 'nav-watercolor-active' : ''
               }`}
+              style={{ color: '#04ebf2' }}
               data-testid="nav-archive"
             >
               <Archive className="w-5 h-5 mb-1" />
@@ -48,8 +51,9 @@ export function AppLayout({ children }: AppLayoutProps) {
             <Link 
               href="/resources"
               className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-resources ${
-                location === '/resources' ? 'text-primary nav-watercolor-active' : 'text-muted-foreground'
+                location === '/resources' ? 'nav-watercolor-active' : ''
               }`}
+              style={{ color: '#04ebf2' }}
               data-testid="nav-resources"
             >
               <BookOpen className="w-5 h-5 mb-1" />
@@ -59,8 +63,9 @@ export function AppLayout({ children }: AppLayoutProps) {
             <Link 
               href="/history"
               className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-history ${
-                location === '/history' ? 'text-primary nav-watercolor-active' : 'text-muted-foreground'
+                location === '/history' ? 'nav-watercolor-active' : ''
               }`}
+              style={{ color: '#04ebf2' }}
               data-testid="nav-history"
             >
               <Clock className="w-5 h-5 mb-1" />
@@ -125,29 +130,29 @@ export function AppLayout({ children }: AppLayoutProps) {
               </div>
             </div>
             
-            <div>
-              <h4 className="font-medium text-foreground mb-3">Connect</h4>
-              <div className="flex space-x-3">
+            <div className="flex flex-col items-center">
+              <h4 className="font-medium text-foreground mb-3 text-center">Connect</h4>
+              <div className="flex justify-center space-x-3">
                 <a 
                   href="#" 
                   className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center hover:bg-muted/80 transition-colors"
                   aria-label="Twitter"
                 >
-                  <span className="w-4 h-4 text-muted-foreground">𝕏</span>
+                  <SiTwitter className="w-4 h-4 text-muted-foreground" />
                 </a>
                 <a 
                   href="#" 
                   className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center hover:bg-muted/80 transition-colors"
                   aria-label="Facebook"
                 >
-                  <span className="w-4 h-4 text-muted-foreground">f</span>
+                  <SiFacebook className="w-4 h-4 text-muted-foreground" />
                 </a>
                 <a 
                   href="#" 
                   className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center hover:bg-muted/80 transition-colors"
                   aria-label="Instagram"
                 >
-                  <span className="w-4 h-4 text-muted-foreground">📷</span>
+                  <SiInstagram className="w-4 h-4 text-muted-foreground" />
                 </a>
               </div>
             </div>
