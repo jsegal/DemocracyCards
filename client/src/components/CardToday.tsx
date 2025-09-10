@@ -428,6 +428,10 @@ export function CardToday({ card, date }: CardTodayProps) {
           <ShareMenu 
             card={card}
             onClose={() => setShowShare(false)}
+            onHome={() => { 
+              setShowShare(false);
+              // Navigate to home - this will be handled by the AppLayout footer
+            }}
           />
         )}
       </div>

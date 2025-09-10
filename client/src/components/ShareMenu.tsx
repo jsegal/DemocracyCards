@@ -1,7 +1,10 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { AppLayout } from "@/components/AppLayout";
+import { SiFacebook, SiX, SiBluesky, SiLinkedin, SiInstagram, SiWhatsapp } from "react-icons/si";
+import { HiMail } from "react-icons/hi";
 import type { Card } from "@shared/schema";
 
 // Enhanced caption generation for social media sharing (shared with CardToday)
@@ -51,9 +54,10 @@ const getEnhancedCaption = (cardId: string): { twitter: string; facebook: string
 interface ShareMenuProps {
   card: Card;
   onClose: () => void;
+  onHome: () => void;
 }
 
-export function ShareMenu({ card, onClose }: ShareMenuProps) {
+export function ShareMenu({ card, onClose, onHome }: ShareMenuProps) {
   const { toast } = useToast();
 
   const shareUrl = window.location.href;
@@ -63,53 +67,46 @@ export function ShareMenu({ card, onClose }: ShareMenuProps) {
   const shareOptions = [
     {
       name: "Facebook",
-      icon: "📘",
-      color: "bg-blue-500",
-      action: "facebook",
-      description: "Share as link with preview"
+      icon: <SiFacebook className="w-6 h-6" />,
+      color: "bg-blue-600",
+      action: "facebook"
     },
     {
-      name: "X (Twitter)",
-      icon: "𝕏",
-      color: "bg-gray-900",
-      url: `https://twitter.com/intent/tweet?text=${encodeURIComponent(captions.twitter)}&url=${encodeURIComponent(shareUrl)}`,
-      description: "Tweet with hashtags"
+      name: "X",
+      icon: <SiX className="w-6 h-6" />,
+      color: "bg-black",
+      url: `https://twitter.com/intent/tweet?text=${encodeURIComponent(captions.twitter)}&url=${encodeURIComponent(shareUrl)}`
     },
     {
       name: "Bluesky",
-      icon: "🦋",
-      color: "bg-sky-500",
-      url: `https://bsky.app/intent/compose?text=${encodeURIComponent(`${captions.twitter}\n\n${shareUrl}`)}`,
-      description: "Growing social network"
+      icon: <SiBluesky className="w-6 h-6" />,
+      color: "bg-blue-500",
+      url: `https://bsky.app/intent/compose?text=${encodeURIComponent(`${captions.twitter}\n\n${shareUrl}`)}`
     },
     {
       name: "LinkedIn",
-      icon: "💼",
+      icon: <SiLinkedin className="w-6 h-6" />,
       color: "bg-blue-700",
       url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`,
-      action: "linkedin",
-      description: "Professional network"
+      action: "linkedin"
     },
     {
       name: "Instagram",
-      icon: "📷",
-      color: "bg-gradient-to-br from-purple-500 to-pink-500",
-      action: "instagram",
-      description: "Copy caption + download image"
+      icon: <SiInstagram className="w-6 h-6" />,
+      color: "bg-gradient-to-br from-purple-500 via-pink-500 to-orange-500",
+      action: "instagram"
     },
     {
       name: "WhatsApp",
-      icon: "💬",
+      icon: <SiWhatsapp className="w-6 h-6" />,
       color: "bg-green-500",
-      url: `https://wa.me/?text=${encodeURIComponent(`${captions.twitter}\n\n${shareUrl}`)}`,
-      description: "Message friends & family"
+      url: `https://wa.me/?text=${encodeURIComponent(`${captions.twitter}\n\n${shareUrl}`)}`
     },
     {
       name: "Email",
-      icon: "📧",
+      icon: <HiMail className="w-6 h-6" />,
       color: "bg-gray-600",
-      action: "email",
-      description: "Send via email"
+      action: "email"
     },
   ];
 
@@ -173,72 +170,92 @@ export function ShareMenu({ card, onClose }: ShareMenuProps) {
     onClose();
   };
 
+  const topRowOptions = shareOptions.slice(0, 3); // Facebook, X, Bluesky
+  const middleRowOptions = shareOptions.slice(3, 6); // LinkedIn, Instagram, WhatsApp  
+  const emailOption = shareOptions[6]; // Email
+
   return (
-    <AnimatePresence>
-      <motion.div 
-        className="fixed inset-0 bg-black/50 share-overlay z-50"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onClose}
-        data-testid="overlay-share"
-      >
-        <motion.div 
-          className="absolute bottom-0 left-0 right-0 bg-card rounded-t-2xl p-6"
-          initial={{ y: "100%" }}
-          animate={{ y: 0 }}
-          exit={{ y: "100%" }}
-          transition={{ type: "spring", damping: 25, stiffness: 200 }}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div className="w-12 h-1 bg-muted rounded-full mx-auto mb-6"></div>
-          
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-card-foreground">Share this card</h3>
+    <AppLayout>
+      <div className="fixed inset-0 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 z-50">
+        <div className="flex flex-col h-full">
+          {/* Header */}
+          <div className="flex items-center justify-between p-4 pt-8">
+            <div className="w-8"></div> {/* Spacer */}
+            <h1 className="text-xl font-bold text-white">Share this card</h1>
             <Button 
               variant="ghost" 
-              size="icon" 
-              onClick={onClose}
-              data-testid="button-close-share"
+              size="sm"
+              onClick={onHome}
+              className="text-white hover:bg-white/10 text-sm px-3 py-1"
+              data-testid="button-home"
             >
-              <X className="w-5 h-5" />
+              <Home className="w-4 h-4 mr-1" />
+              HOME
             </Button>
           </div>
-          
-          <div className="grid grid-cols-3 gap-3 mb-6">
-            {shareOptions.map((option) => (
-              <Button
-                key={option.name}
-                variant="ghost"
-                className="flex flex-col items-center space-y-2 p-3 h-auto hover:bg-muted/50 transition-colors"
-                onClick={() => handleShareOption(option)}
-                data-testid={`button-share-${option.name.toLowerCase().replace(/[^a-z]/g, '')}`}
-              >
-                <div className={`w-12 h-12 ${option.color} rounded-xl flex items-center justify-center text-white text-lg shadow-lg`}>
-                  {option.icon}
-                </div>
-                <span className="text-xs font-medium text-center leading-tight">{option.name}</span>
-                <span className="text-[10px] text-muted-foreground text-center leading-tight">{option.description}</span>
-              </Button>
-            ))}
-          </div>
-          
-          <div className="bg-muted/30 rounded-lg p-3 mb-4">
-            <p className="text-xs text-muted-foreground text-center">
-              💡 <strong>Pro tip:</strong> Each platform gets a customized message for maximum engagement!
-            </p>
-          </div>
 
-          <Button 
-            variant="outline" 
-            className="w-full"
-            onClick={onClose}
-            data-testid="button-cancel-share"
-          >
-            Cancel
-          </Button>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
+          {/* Content */}
+          <div className="flex-1 p-6 pt-12">
+            {/* First Row - 3 icons */}
+            <div className="grid grid-cols-3 gap-6 mb-8">
+              {topRowOptions.map((option) => (
+                <Button
+                  key={option.name}
+                  variant="ghost"
+                  className="flex flex-col items-center space-y-3 p-6 h-auto hover:bg-white/10 rounded-2xl transition-colors"
+                  onClick={() => handleShareOption(option)}
+                  data-testid={`button-share-${option.name.toLowerCase().replace(/[^a-z]/g, '')}`}
+                >
+                  <div className={`w-16 h-16 ${option.color} rounded-2xl flex items-center justify-center text-white shadow-xl`}>
+                    {option.icon}
+                  </div>
+                  <span className="text-sm font-medium text-white text-center">{option.name}</span>
+                </Button>
+              ))}
+            </div>
+
+            {/* Second Row - 3 icons */}
+            <div className="grid grid-cols-3 gap-6 mb-8">
+              {middleRowOptions.map((option) => (
+                <Button
+                  key={option.name}
+                  variant="ghost"
+                  className="flex flex-col items-center space-y-3 p-6 h-auto hover:bg-white/10 rounded-2xl transition-colors"
+                  onClick={() => handleShareOption(option)}
+                  data-testid={`button-share-${option.name.toLowerCase().replace(/[^a-z]/g, '')}`}
+                >
+                  <div className={`w-16 h-16 ${option.color} rounded-2xl flex items-center justify-center text-white shadow-xl`}>
+                    {option.icon}
+                  </div>
+                  <span className="text-sm font-medium text-white text-center">{option.name}</span>
+                </Button>
+              ))}
+            </div>
+
+            {/* Third Row - Email + Pro Tip */}
+            <div className="flex items-center justify-start gap-8">
+              <Button
+                variant="ghost"
+                className="flex flex-col items-center space-y-3 p-6 h-auto hover:bg-white/10 rounded-2xl transition-colors"
+                onClick={() => handleShareOption(emailOption)}
+                data-testid={`button-share-email`}
+              >
+                <div className={`w-16 h-16 ${emailOption.color} rounded-2xl flex items-center justify-center text-white shadow-xl`}>
+                  {emailOption.icon}
+                </div>
+                <span className="text-sm font-medium text-white text-center">{emailOption.name}</span>
+              </Button>
+
+              {/* Pro Tip */}
+              <div className="flex-1 pl-4">
+                <p className="text-sm text-white">
+                  💡 <strong>Pro tip:</strong> Each platform gets a customized message for maximum engagement! Sharing helps multiply our efforts together!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </AppLayout>
   );
 }
