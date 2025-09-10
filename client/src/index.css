@@ -120,20 +120,9 @@
     transform: translateY(-1px);
   }
 
-  .nav-watercolor-active.nav-watercolor-today {
-    background: radial-gradient(circle at 40% 50%, rgba(139, 69, 19, 0.45) 0%, rgba(160, 82, 45, 0.35) 25%, rgba(139, 69, 19, 0.20) 45%, transparent 60%) !important;
-  }
-
-  .nav-watercolor-active.nav-watercolor-archive {
-    background: radial-gradient(circle at 50% 40%, rgba(34, 139, 34, 0.45) 0%, rgba(46, 125, 50, 0.35) 25%, rgba(34, 139, 34, 0.20) 45%, transparent 60%) !important;
-  }
-
-  .nav-watercolor-active.nav-watercolor-resources {
-    background: radial-gradient(circle at 45% 45%, rgba(25, 118, 210, 0.45) 0%, rgba(63, 81, 181, 0.35) 25%, rgba(25, 118, 210, 0.20) 45%, transparent 60%) !important;
-  }
-
-  .nav-watercolor-active.nav-watercolor-history {
-    background: radial-gradient(circle at 55% 45%, rgba(173, 20, 87, 0.45) 0%, rgba(136, 14, 79, 0.35) 25%, rgba(173, 20, 87, 0.20) 45%, transparent 60%) !important;
+  .nav-watercolor-active {
+    background: white !important;
+    color: #061d71 !important;
   }
 
   /* Prevent hover effects on active buttons */

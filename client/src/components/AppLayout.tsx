@@ -2,7 +2,7 @@ import { AppHeader } from "./AppHeader";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Link, useLocation } from "wouter";
 import { Home, Archive, BookOpen, Clock, Info } from "lucide-react";
-import { SiX, SiFacebook, SiInstagram } from "react-icons/si";
+import { SiX, SiFacebook, SiInstagram, SiBluesky } from "react-icons/si";
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -22,14 +22,14 @@ export function AppLayout({ children }: AppLayoutProps) {
 
       {/* Mobile Navigation */}
       {isMobile && (
-        <nav className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-lg border-t border-border z-40">
+        <nav className="fixed bottom-0 left-0 right-0 border-t border-border z-40" style={{ backgroundColor: '#061d71' }}>
           <div className="grid grid-cols-4 py-2">
             <Link 
               href="/"
               className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-today ${
                 location === '/' ? 'nav-watercolor-active' : ''
               }`}
-              style={{ color: '#04ebf2' }}
+              style={{ color: location === '/' ? '#061d71' : 'white' }}
               data-testid="nav-today"
             >
               <Home className="w-5 h-5 mb-1" />
@@ -41,7 +41,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-archive ${
                 location === '/archive' ? 'nav-watercolor-active' : ''
               }`}
-              style={{ color: '#04ebf2' }}
+              style={{ color: location === '/archive' ? '#061d71' : 'white' }}
               data-testid="nav-archive"
             >
               <Archive className="w-5 h-5 mb-1" />
@@ -53,7 +53,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-resources ${
                 location === '/resources' ? 'nav-watercolor-active' : ''
               }`}
-              style={{ color: '#04ebf2' }}
+              style={{ color: location === '/resources' ? '#061d71' : 'white' }}
               data-testid="nav-resources"
             >
               <BookOpen className="w-5 h-5 mb-1" />
@@ -65,7 +65,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-history ${
                 location === '/history' ? 'nav-watercolor-active' : ''
               }`}
-              style={{ color: '#04ebf2' }}
+              style={{ color: location === '/history' ? '#061d71' : 'white' }}
               data-testid="nav-history"
             >
               <Clock className="w-5 h-5 mb-1" />
@@ -131,7 +131,7 @@ export function AppLayout({ children }: AppLayoutProps) {
             </div>
             
             <div className="flex flex-col items-center">
-              <h4 className="font-medium text-foreground mb-3 text-center">Connect</h4>
+              <h4 className="font-medium text-foreground mb-4 text-center">Connect</h4>
               <div className="flex justify-center space-x-3">
                 <a 
                   href="#" 
@@ -153,6 +153,13 @@ export function AppLayout({ children }: AppLayoutProps) {
                   aria-label="Instagram"
                 >
                   <SiInstagram className="w-4 h-4 text-muted-foreground" />
+                </a>
+                <a 
+                  href="#" 
+                  className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center hover:bg-muted/80 transition-colors"
+                  aria-label="Bluesky"
+                >
+                  <SiBluesky className="w-4 h-4 text-muted-foreground" />
                 </a>
               </div>
             </div>
