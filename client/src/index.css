@@ -85,59 +85,59 @@
   }
 
   .nav-watercolor-today {
-    background: radial-gradient(circle at 40% 50%, rgba(255, 165, 0, 0.12) 0%, rgba(255, 193, 7, 0.06) 25%, rgba(255, 165, 0, 0.03) 45%, transparent 60%);
+    background: radial-gradient(circle at 40% 50%, rgba(139, 69, 19, 0.25) 0%, rgba(160, 82, 45, 0.15) 25%, rgba(139, 69, 19, 0.08) 45%, transparent 60%);
     transition: all 0.3s ease;
   }
 
   .nav-watercolor-today:hover {
-    background: radial-gradient(circle at 40% 50%, rgba(255, 165, 0, 0.20) 0%, rgba(255, 193, 7, 0.12) 25%, rgba(255, 165, 0, 0.06) 45%, transparent 60%);
+    background: radial-gradient(circle at 40% 50%, rgba(139, 69, 19, 0.35) 0%, rgba(160, 82, 45, 0.25) 25%, rgba(139, 69, 19, 0.15) 45%, transparent 60%);
     transform: translateY(-1px);
   }
 
   .nav-watercolor-archive {
-    background: radial-gradient(circle at 50% 40%, rgba(76, 175, 80, 0.12) 0%, rgba(139, 195, 74, 0.06) 25%, rgba(76, 175, 80, 0.03) 45%, transparent 60%);
+    background: radial-gradient(circle at 50% 40%, rgba(34, 139, 34, 0.25) 0%, rgba(46, 125, 50, 0.15) 25%, rgba(34, 139, 34, 0.08) 45%, transparent 60%);
     transition: all 0.3s ease;
   }
 
   .nav-watercolor-archive:hover {
-    background: radial-gradient(circle at 50% 40%, rgba(76, 175, 80, 0.20) 0%, rgba(139, 195, 74, 0.12) 25%, rgba(76, 175, 80, 0.06) 45%, transparent 60%);
+    background: radial-gradient(circle at 50% 40%, rgba(34, 139, 34, 0.35) 0%, rgba(46, 125, 50, 0.25) 25%, rgba(34, 139, 34, 0.15) 45%, transparent 60%);
     transform: translateY(-1px);
   }
 
   .nav-watercolor-resources {
-    background: radial-gradient(circle at 45% 45%, rgba(33, 150, 243, 0.12) 0%, rgba(103, 58, 183, 0.06) 25%, rgba(33, 150, 243, 0.03) 45%, transparent 60%);
+    background: radial-gradient(circle at 45% 45%, rgba(25, 118, 210, 0.25) 0%, rgba(63, 81, 181, 0.15) 25%, rgba(25, 118, 210, 0.08) 45%, transparent 60%);
     transition: all 0.3s ease;
   }
 
   .nav-watercolor-resources:hover {
-    background: radial-gradient(circle at 45% 45%, rgba(33, 150, 243, 0.20) 0%, rgba(103, 58, 183, 0.12) 25%, rgba(33, 150, 243, 0.06) 45%, transparent 60%);
+    background: radial-gradient(circle at 45% 45%, rgba(25, 118, 210, 0.35) 0%, rgba(63, 81, 181, 0.25) 25%, rgba(25, 118, 210, 0.15) 45%, transparent 60%);
     transform: translateY(-1px);
   }
 
   .nav-watercolor-history {
-    background: radial-gradient(circle at 55% 45%, rgba(233, 30, 99, 0.12) 0%, rgba(156, 39, 176, 0.06) 25%, rgba(233, 30, 99, 0.03) 45%, transparent 60%);
+    background: radial-gradient(circle at 55% 45%, rgba(173, 20, 87, 0.25) 0%, rgba(136, 14, 79, 0.15) 25%, rgba(173, 20, 87, 0.08) 45%, transparent 60%);
     transition: all 0.3s ease;
   }
 
   .nav-watercolor-history:hover {
-    background: radial-gradient(circle at 55% 45%, rgba(233, 30, 99, 0.20) 0%, rgba(156, 39, 176, 0.12) 25%, rgba(233, 30, 99, 0.06) 45%, transparent 60%);
+    background: radial-gradient(circle at 55% 45%, rgba(173, 20, 87, 0.35) 0%, rgba(136, 14, 79, 0.25) 25%, rgba(173, 20, 87, 0.15) 45%, transparent 60%);
     transform: translateY(-1px);
   }
 
   .nav-watercolor-active.nav-watercolor-today {
-    background: radial-gradient(circle at 40% 50%, rgba(255, 165, 0, 0.28) 0%, rgba(255, 193, 7, 0.18) 25%, rgba(255, 165, 0, 0.08) 45%, transparent 60%) !important;
+    background: radial-gradient(circle at 40% 50%, rgba(139, 69, 19, 0.45) 0%, rgba(160, 82, 45, 0.35) 25%, rgba(139, 69, 19, 0.20) 45%, transparent 60%) !important;
   }
 
   .nav-watercolor-active.nav-watercolor-archive {
-    background: radial-gradient(circle at 50% 40%, rgba(76, 175, 80, 0.28) 0%, rgba(139, 195, 74, 0.18) 25%, rgba(76, 175, 80, 0.08) 45%, transparent 60%) !important;
+    background: radial-gradient(circle at 50% 40%, rgba(34, 139, 34, 0.45) 0%, rgba(46, 125, 50, 0.35) 25%, rgba(34, 139, 34, 0.20) 45%, transparent 60%) !important;
   }
 
   .nav-watercolor-active.nav-watercolor-resources {
-    background: radial-gradient(circle at 45% 45%, rgba(33, 150, 243, 0.28) 0%, rgba(103, 58, 183, 0.18) 25%, rgba(33, 150, 243, 0.08) 45%, transparent 60%) !important;
+    background: radial-gradient(circle at 45% 45%, rgba(25, 118, 210, 0.45) 0%, rgba(63, 81, 181, 0.35) 25%, rgba(25, 118, 210, 0.20) 45%, transparent 60%) !important;
   }
 
   .nav-watercolor-active.nav-watercolor-history {
-    background: radial-gradient(circle at 55% 45%, rgba(233, 30, 99, 0.28) 0%, rgba(156, 39, 176, 0.18) 25%, rgba(233, 30, 99, 0.08) 45%, transparent 60%) !important;
+    background: radial-gradient(circle at 55% 45%, rgba(173, 20, 87, 0.45) 0%, rgba(136, 14, 79, 0.35) 25%, rgba(173, 20, 87, 0.20) 45%, transparent 60%) !important;
   }
 
   /* Prevent hover effects on active buttons */
