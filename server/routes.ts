@@ -91,7 +91,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: 'Card not found' });
       }
       
-      const baseUrl = appUrl as string || req.protocol + '://' + req.get('host');
+      const qrCodeUrl = 'https://get.democracywins.app';
       const cardImagePath = path.join(process.cwd(), 'client/public/cards', card.filename);
       
       // Load the original card image
@@ -112,7 +112,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Generate QR code
       const qrSize = 80;
       const qrCanvas = createCanvas(qrSize, qrSize);
-      await QRCode.toCanvas(qrCanvas, baseUrl, {
+      await QRCode.toCanvas(qrCanvas, qrCodeUrl, {
         width: qrSize,
         margin: 0,
         color: {
