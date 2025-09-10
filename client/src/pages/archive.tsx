@@ -62,11 +62,9 @@ export default function Archive() {
               You haven't viewed any democracy cards yet. Check out today's card to get started!
             </p>
             <Link href="/">
-              <a>
-                <Button data-testid="button-view-today">
-                  View Today's Card
-                </Button>
-              </a>
+              <Button data-testid="button-view-today">
+                View Today's Card
+              </Button>
             </Link>
           </div>
         </section>
@@ -99,7 +97,7 @@ export default function Archive() {
                   data-testid={`card-archive-${cardId}`}
                 >
                   <Link href={`/card/${date}`}>
-                    <a className="block bg-card rounded-xl overflow-hidden card-shadow hover:scale-105 transition-transform duration-200">
+                    <div className="block bg-card rounded-xl overflow-hidden card-shadow hover:scale-105 transition-transform duration-200 cursor-pointer">
                       {card ? (
                         <div className="flex items-center p-4 space-x-4">
                           <img 
@@ -129,7 +127,7 @@ export default function Archive() {
                           </div>
                         </div>
                       )}
-                    </a>
+                    </div>
                   </Link>
                 </motion.div>
               );
@@ -138,11 +136,9 @@ export default function Archive() {
 
           <div className="mt-8 text-center">
             <Link href="/">
-              <a>
-                <Button variant="outline" data-testid="button-back-today">
-                  Back to Today's Card
-                </Button>
-              </a>
+              <Button variant="outline" data-testid="button-back-today">
+                Back to Today's Card
+              </Button>
             </Link>
           </div>
         </div>
