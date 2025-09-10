@@ -1,11 +1,13 @@
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { AppLayout } from "@/components/AppLayout";
-import { Home } from "lucide-react";
+import { Home, Loader2 } from "lucide-react";
 import { SiFacebook, SiX, SiBluesky, SiLinkedin, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { HiMail } from "react-icons/hi";
+import { getUserId } from "@/lib/user-tracking";
+import { getLocalDateString, getTimezone } from "@/lib/time";
 import type { Card } from "@shared/schema";
 
 // Enhanced caption generation for social media sharing (shared with CardToday)
@@ -55,27 +57,51 @@ const getEnhancedCaption = (cardId: string): { twitter: string; facebook: string
 export default function Share() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
-  const [card, setCard] = useState<Card | null>(null);
+  const userId = getUserId();
+  const timezone = getTimezone();
+  const localDate = getLocalDateString(timezone);
 
-  useEffect(() => {
-    // Get today's card
-    fetch('/api/cards/today')
-      .then(res => res.json())
-      .then(data => setCard(data.card))
-      .catch(err => console.error('Failed to fetch card:', err));
-  }, []);
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['/api/cards/today', { userId, tz: timezone }],
+    queryFn: async () => {
+      const params = new URLSearchParams({ userId, tz: timezone });
+      const response = await fetch(`/api/cards/today?${params}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch today\'s card');
+      }
+      return response.json();
+    },
+    staleTime: 5 * 60 * 1000, // 5 minutes
+  });
 
-  if (!card) {
+  if (isLoading) {
     return (
       <AppLayout>
         <div className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 min-h-screen flex items-center justify-center">
-          <div className="text-white text-center">Loading...</div>
+          <div className="text-white text-center">
+            <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
+            <p>Loading share options...</p>
+          </div>
         </div>
       </AppLayout>
     );
   }
 
-  const shareUrl = `${window.location.origin}/card/${new Date().toISOString().split('T')[0]}`;
+  if (error || !data?.card) {
+    return (
+      <AppLayout>
+        <div className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 min-h-screen flex items-center justify-center">
+          <div className="text-white text-center">
+            <p>Failed to load card data</p>
+          </div>
+        </div>
+      </AppLayout>
+    );
+  }
+
+  const card = data.card;
+
+  const shareUrl = `${window.location.origin}/card/${data.date || localDate}`;
   const captions = getEnhancedCaption(card.id);
   const cardTitle = getCardDisplayTitle(card.id);
 
