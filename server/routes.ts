@@ -248,23 +248,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     <meta name="title" content="${cardTitle} | Democracy Wins!">
     <meta name="description" content="${cardDescription}">
     
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph / Facebook / Instagram / LinkedIn / WhatsApp -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="${cardTitle}">
     <meta property="og:description" content="${cardDescription}">
-    <meta property="og:image" content="${cardImageUrl}">
+    <meta property="og:image" itemprop="image" content="${cardImageUrl}">
     <meta property="og:url" content="${cardUrl}">
     <meta property="og:site_name" content="Democracy Wins!">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
-    <meta property="fb:app_id" content="123456789012345">
     
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="${cardTitle}">
-    <meta property="twitter:description" content="${cardDescription}">
-    <meta property="twitter:image" content="${cardImageUrl}">
+    <!-- Twitter/X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${cardTitle}">
+    <meta name="twitter:description" content="${cardDescription}">
+    <meta name="twitter:image" content="${cardImageUrl}">
     
     <script>
       // Redirect to the React app after social scrapers get the meta tags
