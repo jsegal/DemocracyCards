@@ -32,16 +32,14 @@ export default function Blog() {
           style={{ objectPosition: '50% 60%' }}
         />
         
-      </section>
-
-      {/* Stories of Impact intro - moved below garden image */}
-      <section className="py-8 px-4 bg-gray-50">
-        <div className="container mx-auto max-w-3xl">
-          <div className="bg-white shadow-lg rounded-lg p-6">
-            <h2 className="text-2xl font-bold text-gray-900 mb-3">
+        
+        {/* Stories of Impact text overlay at bottom of garden image */}
+        <div className="absolute bottom-0 left-0 right-0 z-10">
+          <div className="bg-white shadow-lg rounded-t-lg mx-4 mb-0 p-6 max-w-2xl">
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">
               STORIES OF IMPACT: Your Community in Action
             </h2>
-            <p className="text-gray-700 leading-relaxed">
+            <p className="text-gray-700">
               Learn how you can get started with your daily action card ideas with our latest blog updates!
             </p>
           </div>
