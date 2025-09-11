@@ -1,7 +1,10 @@
-import { AppLayout } from "@/components/AppLayout";
 import { Link } from "wouter";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { Home, Archive, BookOpen, Clock } from "lucide-react";
 
 export default function Blog() {
+  const isMobile = useIsMobile();
+  
   // Sample blog posts data - we'll replace with real data later
   const blogPosts = [
     {
@@ -21,18 +24,18 @@ export default function Blog() {
   ];
 
   return (
-    <AppLayout>
-      {/* Full-screen Hero Section */}
-      <section className="relative h-[80vh] md:h-screen pt-16 bg-cover bg-[position:50%_85%] md:bg-center" 
+    <div className="min-h-screen">
+      {/* Full-screen Hero Section with integrated header like mockup */}
+      <section className="relative h-screen bg-cover bg-[position:50%_85%] md:bg-center" 
                style={{ 
                  backgroundImage: 'url("/blog-hero-final.png")'
                }}>
         {/* Light gradient overlay for text readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/15 to-transparent"></div>
         
-        {/* Header overlay */}
-        <div className="absolute top-0 left-0 right-0 z-10 pt-16 px-4">
-          <div className="flex items-center gap-2 mb-8">
+        {/* Democracy Wins! header overlay directly on image */}
+        <div className="absolute top-0 left-0 right-0 z-10 p-4 pt-8">
+          <div className="flex items-center gap-2">
             <div className="w-8 h-8 bg-white rounded flex items-center justify-center">
               <span className="text-blue-600 font-bold">✓</span>
             </div>
@@ -41,7 +44,7 @@ export default function Blog() {
         </div>
         
         {/* Text overlay box positioned like in mockup */}
-        <div className="absolute bottom-6 md:bottom-16 left-4 right-4 z-10">
+        <div className="absolute bottom-20 md:bottom-32 left-4 right-4 z-10">
           <div className="bg-white/90 shadow-lg rounded-lg p-6 max-w-sm">
             <h2 className="text-xl font-bold text-gray-900 mb-2">
               STORIES OF IMPACT: Your Community in Action
@@ -89,6 +92,49 @@ export default function Blog() {
           </div>
         </div>
       </section>
-    </AppLayout>
+
+      {/* Mobile Navigation */}
+      {isMobile && (
+        <nav className="fixed bottom-0 left-0 right-0 border-t border-border z-40" style={{ backgroundColor: '#061d71' }}>
+          <div className="grid grid-cols-4 py-2 place-items-center">
+            <Link 
+              href="/"
+              className="flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 text-white hover:text-cyan-400 active:text-cyan-400 focus-visible:text-cyan-400"
+              data-testid="nav-today"
+            >
+              <Home className="w-5 h-5 mb-1" />
+              <span className="text-xs font-medium">Today</span>
+            </Link>
+            
+            <Link 
+              href="/archive"
+              className="flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 text-white hover:text-cyan-400 active:text-cyan-400 focus-visible:text-cyan-400"
+              data-testid="nav-archive"
+            >
+              <Archive className="w-5 h-5 mb-1" />
+              <span className="text-xs font-medium">Archive</span>
+            </Link>
+            
+            <Link 
+              href="/resources"
+              className="flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 text-white hover:text-cyan-400 active:text-cyan-400 focus-visible:text-cyan-400"
+              data-testid="nav-resources"
+            >
+              <BookOpen className="w-5 h-5 mb-1" />
+              <span className="text-xs font-medium">Resources</span>
+            </Link>
+            
+            <Link 
+              href="/history"
+              className="flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 text-white hover:text-cyan-400 active:text-cyan-400 focus-visible:text-cyan-400"
+              data-testid="nav-history"
+            >
+              <Clock className="w-5 h-5 mb-1" />
+              <span className="text-xs font-medium">History</span>
+            </Link>
+          </div>
+        </nav>
+      )}
+    </div>
   );
 }
