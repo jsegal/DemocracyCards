@@ -203,8 +203,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).send('Card not found');
       }
 
-      const cardTitle = todayCard.title || `Democracy Action Card - ${date}`;
-      const cardDescription = todayCard.alt || "Today's civic engagement action to strengthen our democracy. Small actions that make a big difference!";
+      // Use enhanced titles and descriptions for social sharing
+      const getCardDisplayTitle = (cardId: string): string => {
+        const cardTitles: Record<string, string> = {
+          'card-7': 'Community Outreach',
+          'card-8': 'Spread Hope!',
+          'card-12': 'Voter Registration!',
+          'card-15': 'Local Elections',
+          'card-19': 'Civic Education',
+          'card-23': 'Town Hall Meeting',
+          'card-25': 'Make Democracy Win!',
+          'card-31': 'Volunteer Action',
+        };
+        return cardTitles[cardId] || 'Democracy Action';
+      };
+
+      const getEnhancedDescription = (cardId: string): string => {
+        const descriptions: Record<string, string> = {
+          'card-7': 'Community Outreach: Small actions, big impact! Every conversation strengthens democracy.',
+          'card-8': 'Spread Hope! In challenging times, hope is our greatest tool for democratic change.',
+          'card-12': 'Voter Registration! Every registered voter strengthens democracy. Help someone register today.',
+          'card-15': 'Local Elections: Your local vote has the biggest impact on your daily life.',
+          'card-19': 'Civic Education: Knowledge is power in democracy. Learn, share, and engage with civic processes.',
+          'card-23': 'Town Hall Meeting: Your voice matters in local government. Attend and participate in democracy.',
+          'card-25': 'Make Democracy Win! Small daily actions create lasting democratic change.',
+          'card-31': 'Volunteer Action: Democracy thrives when citizens volunteer for causes they believe in.',
+        };
+        return descriptions[cardId] || "Today's civic engagement action to strengthen our democracy. Small actions that make a big difference!";
+      };
+
+      const cardTitle = getCardDisplayTitle(todayCard.id);
+      const cardDescription = getEnhancedDescription(todayCard.id);
       const cardImageUrl = `${req.protocol}://${req.get('host')}/cards/${todayCard.filename}`;
       const cardUrl = `${req.protocol}://${req.get('host')}/card/${date}`;
 
@@ -226,8 +255,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     <meta property="og:image" content="${cardImageUrl}">
     <meta property="og:url" content="${cardUrl}">
     <meta property="og:site_name" content="Democracy Wins!">
-    <meta property="og:image:width" content="800">
-    <meta property="og:image:height" content="600">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
     
     <!-- Twitter -->
