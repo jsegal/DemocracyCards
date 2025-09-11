@@ -14,14 +14,14 @@ export default function Resources() {
     <AppLayout>
       <section className="py-4 px-4">
         <div className="container mx-auto max-w-3xl">
-          <div className="mb-6">
-            <div className="flex items-center gap-3 mb-4">
+          <div className="mb-4">
+            <div className="flex items-center gap-3 mb-2">
               <ResourcesHeroIcon 
                 withBackdrop={false}
               />
               <h2 className="text-2xl font-medium text-foreground">Democracy Resources</h2>
             </div>
-            <p className="text-white font-medium text-lg">
+            <p className="text-white text-lg">
               Essential tools and organizations to strengthen democracy
             </p>
           </div>
