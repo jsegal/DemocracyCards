@@ -1,6 +1,5 @@
 import { AppLayout } from "@/components/AppLayout";
 import { Link } from "wouter";
-import heroImg from "@assets/generated_images/Community_garden_hero_image_cf7d3aab.png";
 
 export default function Blog() {
   // Sample blog posts data - we'll replace with real data later
@@ -26,7 +25,7 @@ export default function Blog() {
       {/* Full-screen Hero Section */}
       <section className="relative h-[80vh] md:h-screen pt-16 bg-cover bg-[position:50%_85%] md:bg-center" 
                style={{ 
-                 backgroundImage: `url(${heroImg})`
+                 backgroundImage: 'url("/blog-hero-final.png")'
                }}>
         {/* Light gradient overlay for text readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/15 to-transparent"></div>
