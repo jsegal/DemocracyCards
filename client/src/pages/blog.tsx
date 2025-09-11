@@ -22,30 +22,16 @@ export default function Blog() {
 
   return (
     <AppLayout>
-      {/* Hero Banner - horizontal strip showing all 6 gardeners exactly like mockup */}
-      <section className="relative h-[35vh] overflow-hidden">
-        {/* Hero Image - cropped to show full group horizontally */}
+      {/* Hero Banner - using your perfectly cropped image showing all 6 gardeners */}
+      <section className="relative">
+        {/* Your pre-cropped banner image at natural size */}
         <img 
-          src="/blog-hero-final.png" 
+          src="/blog-hero-cropped.png" 
           alt="Community garden with people"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-          style={{ objectPosition: '50% 35%' }}
+          className="w-full h-auto"
         />
         
-        {/* Light gradient overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/15 to-transparent"></div>
-        
-        {/* "Democracy Wins!" header with dark background bar at very top */}
-        <div className="absolute top-0 left-0 right-0 z-10" style={{ backgroundColor: 'rgba(6, 29, 113, 0.9)' }}>
-          <div className="flex items-center gap-2 px-4 py-3">
-            <div className="w-8 h-8 bg-white rounded flex items-center justify-center">
-              <span className="text-blue-600 font-bold">✓</span>
-            </div>
-            <h1 className="text-white text-xl font-semibold">Democracy Wins!</h1>
-          </div>
-        </div>
-        
-        {/* Text overlay box positioned at bottom */}
+        {/* Text overlay box at bottom */}
         <div className="absolute bottom-4 left-4 right-4 z-10">
           <div className="bg-white/95 shadow-lg rounded-lg p-4 max-w-md">
             <h2 className="text-lg font-bold text-gray-900 mb-1">
