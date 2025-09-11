@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { AppLayout } from "@/components/AppLayout";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Home, Loader2 } from "lucide-react";
 import { SiFacebook, SiX, SiBluesky, SiLinkedin, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { HiMail } from "react-icons/hi";
@@ -255,20 +256,38 @@ export default function Share() {
 
             {/* Second Row - 3 icons */}
             <div className="grid grid-cols-3 gap-6 mb-8">
-              {middleRowOptions.map((option) => (
-                <Button
-                  key={option.name}
-                  variant="ghost"
-                  className="flex flex-col items-center space-y-3 p-6 h-auto hover:bg-white/10 rounded-2xl transition-colors"
-                  onClick={() => handleShareOption(option)}
-                  data-testid={`button-share-${option.name.toLowerCase().replace(/[^a-z]/g, '')}`}
-                >
-                  <div className={`w-16 h-16 ${option.color} rounded-2xl flex items-center justify-center text-white shadow-xl`}>
-                    {option.icon}
-                  </div>
-                  <span className="text-sm font-medium text-white text-center">{option.name}</span>
-                </Button>
-              ))}
+              {middleRowOptions.map((option) => {
+                const ButtonComponent = (
+                  <Button
+                    key={option.name}
+                    variant="ghost"
+                    className="flex flex-col items-center space-y-3 p-6 h-auto hover:bg-white/10 rounded-2xl transition-colors"
+                    onClick={() => handleShareOption(option)}
+                    data-testid={`button-share-${option.name.toLowerCase().replace(/[^a-z]/g, '')}`}
+                  >
+                    <div className={`w-16 h-16 ${option.color} rounded-2xl flex items-center justify-center text-white shadow-xl`}>
+                      {option.icon}
+                    </div>
+                    <span className="text-sm font-medium text-white text-center">{option.name}</span>
+                  </Button>
+                );
+
+                // Add tooltip specifically for LinkedIn
+                if (option.name === "LinkedIn") {
+                  return (
+                    <Tooltip key={option.name}>
+                      <TooltipTrigger asChild>
+                        {ButtonComponent}
+                      </TooltipTrigger>
+                      <TooltipContent className="bg-blue-800 text-white border-blue-600">
+                        <p className="text-sm">Click to share on LinkedIn, then paste for a great starter caption!</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  );
+                }
+
+                return ButtonComponent;
+              })}
             </div>
 
             {/* Third Row - Email + Pro Tip */}
