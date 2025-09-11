@@ -8,14 +8,14 @@ export default function Blog() {
       id: 1,
       title: "How to show up in inspiring ways, make friends and allies",
       excerpt: "Protest are a sign of the times we live in today. In this blog update we share inspiring ideas, tips, and resources to help you make a difference.",
-      image: "/cards/25.png", // Using existing card assets
+      image: "/blog-protest.png",
       link: "#"
     },
     {
       id: 2,
       title: "Stick up for your rights! Be Creative and spread hope.",
       excerpt: "Putting up stickers in spots where you get permission to place them can help people know they are not alone and inspire them to join your efforts.",
-      image: "/cards/15.png", // Using existing card assets
+      image: "/blog-stickers.png",
       link: "#"
     }
   ];
@@ -26,7 +26,7 @@ export default function Blog() {
       <section className="relative">
         <div className="h-80 bg-cover bg-center bg-gray-300 flex items-end" 
              style={{ 
-               backgroundImage: 'linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url("/cards/30.png")',
+               backgroundImage: 'linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url("/blog-hero.png")',
                backgroundSize: 'cover',
                backgroundPosition: 'center'
              }}>
