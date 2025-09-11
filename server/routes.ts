@@ -258,6 +258,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
+    <meta property="fb:app_id" content="123456789012345">
     
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
