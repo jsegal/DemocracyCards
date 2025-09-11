@@ -1,5 +1,6 @@
 import { AppLayout } from "@/components/AppLayout";
 import { Link } from "wouter";
+import heroImg from "@assets/generated_images/Community_garden_hero_image_cf7d3aab.png";
 
 export default function Blog() {
   // Sample blog posts data - we'll replace with real data later
@@ -23,14 +24,12 @@ export default function Blog() {
   return (
     <AppLayout>
       {/* Full-screen Hero Section */}
-      <section className="relative h-screen -mt-16 bg-cover bg-center" 
+      <section className="relative h-[80vh] md:h-screen pt-16 bg-cover bg-[position:50%_85%] md:bg-center" 
                style={{ 
-                 backgroundImage: 'url("/blog-hero.png")',
-                 backgroundSize: 'cover',
-                 backgroundPosition: 'center'
+                 backgroundImage: `url(${heroImg})`
                }}>
-        {/* Dark overlay for better text readability */}
-        <div className="absolute inset-0 bg-black/30"></div>
+        {/* Light gradient overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/15 to-transparent"></div>
         
         {/* Header overlay */}
         <div className="absolute top-0 left-0 right-0 z-10 pt-16 px-4">
@@ -43,8 +42,8 @@ export default function Blog() {
         </div>
         
         {/* Text overlay box positioned like in mockup */}
-        <div className="absolute bottom-32 left-4 right-4 z-10">
-          <div className="bg-white rounded-lg p-6 max-w-sm">
+        <div className="absolute bottom-6 md:bottom-16 left-4 right-4 z-10">
+          <div className="bg-white/90 shadow-lg rounded-lg p-6 max-w-sm">
             <h2 className="text-xl font-bold text-gray-900 mb-2">
               STORIES OF IMPACT: Your Community in Action
             </h2>
