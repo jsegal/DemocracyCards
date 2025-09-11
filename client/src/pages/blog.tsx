@@ -22,13 +22,13 @@ export default function Blog() {
 
   return (
     <AppLayout>
-      {/* Hero Section - reduced height to show full group gardening */}
-      <section className="relative h-[70vh] md:h-[80vh]">
-        {/* Hero Image - adjusted to show full group gardening together */}
+      {/* Hero Section - much shorter height to show full width with all gardeners */}
+      <section className="relative h-[40vh] md:h-[50vh]">
+        {/* Hero Image - much shorter to show full group horizontally */}
         <img 
           src="/blog-hero-final.png" 
           alt="Community garden with people"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-top"
         />
         
         {/* Light gradient overlay for text readability */}
