@@ -3,9 +3,10 @@ import { AppLayout } from "@/components/AppLayout";
 import { ResourceList } from "@/components/ResourceList";
 import { Loader2 } from "lucide-react";
 import resourceIconPath from "@assets/resource logo 1 transp_1757564723491.png";
+import type { Resource } from "@shared/schema";
 
 export default function Resources() {
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error } = useQuery<{ resources: Resource[] }>({
     queryKey: ['/api/resources'],
   });
 
