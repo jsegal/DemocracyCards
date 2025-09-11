@@ -22,19 +22,20 @@ export default function Blog() {
 
   return (
     <AppLayout>
-      {/* Hero Section - much shorter height to show full width with all gardeners */}
-      <section className="relative h-[40vh] md:h-[50vh]">
-        {/* Hero Image - much shorter to show full group horizontally */}
+      {/* Hero Banner - horizontal strip showing all 6 gardeners exactly like mockup */}
+      <section className="relative h-[35vh] overflow-hidden">
+        {/* Hero Image - cropped to show full group horizontally */}
         <img 
           src="/blog-hero-final.png" 
           alt="Community garden with people"
-          className="absolute inset-0 w-full h-full object-cover object-top"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          style={{ objectPosition: '50% 35%' }}
         />
         
         {/* Light gradient overlay for text readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/15 to-transparent"></div>
         
-        {/* "Democracy Wins!" header with dark background bar like in mockup */}
+        {/* "Democracy Wins!" header with dark background bar at very top */}
         <div className="absolute top-0 left-0 right-0 z-10" style={{ backgroundColor: 'rgba(6, 29, 113, 0.9)' }}>
           <div className="flex items-center gap-2 px-4 py-3">
             <div className="w-8 h-8 bg-white rounded flex items-center justify-center">
@@ -44,10 +45,10 @@ export default function Blog() {
           </div>
         </div>
         
-        {/* Text overlay box positioned at bottom like in mockup */}
-        <div className="absolute bottom-20 md:bottom-32 left-4 right-4 z-10">
-          <div className="bg-white/90 shadow-lg rounded-lg p-6 max-w-sm">
-            <h2 className="text-xl font-bold text-gray-900 mb-2">
+        {/* Text overlay box positioned at bottom */}
+        <div className="absolute bottom-4 left-4 right-4 z-10">
+          <div className="bg-white/95 shadow-lg rounded-lg p-4 max-w-md">
+            <h2 className="text-lg font-bold text-gray-900 mb-1">
               STORIES OF IMPACT: Your Community in Action
             </h2>
             <p className="text-gray-700 text-sm">
