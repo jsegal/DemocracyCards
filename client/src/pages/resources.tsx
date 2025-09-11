@@ -16,12 +16,14 @@ export default function Resources() {
         <div className="container mx-auto max-w-3xl">
           <div className="text-center mb-8">
             <div className="flex items-center justify-center mx-auto mb-4">
-              <img 
-                src={resourceIconPath} 
-                alt="Democracy Resources Icon" 
-                className="w-20 h-20"
-                data-testid="img-resources-icon"
-              />
+              <div className="w-24 h-24 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg border border-white/30">
+                <img 
+                  src={resourceIconPath} 
+                  alt="Democracy Resources Icon" 
+                  className="w-16 h-16 drop-shadow-lg"
+                  data-testid="img-resources-icon"
+                />
+              </div>
             </div>
             <h2 className="text-3xl font-bold text-foreground mb-4">Democracy Resources</h2>
             <p className="text-white font-medium text-lg">
