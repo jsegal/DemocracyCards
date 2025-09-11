@@ -17,7 +17,6 @@ export default function Resources() {
           <div className="mb-6">
             <div className="flex items-center gap-3 mb-4">
               <ResourcesHeroIcon 
-                size="w-8 h-8" 
                 withBackdrop={false}
               />
               <h2 className="text-2xl font-medium text-foreground">Democracy Resources</h2>

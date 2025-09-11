@@ -6,14 +6,14 @@ interface ResourcesHeroIconProps {
 }
 
 export function ResourcesHeroIcon({ 
-  size = "w-12 h-12", 
+  size = "", 
   withBackdrop = false 
 }: ResourcesHeroIconProps) {
   return (
     <img 
       src={newResourceIconPath} 
       alt="Democracy Resources" 
-      className={`${size} drop-shadow-lg`}
+      className="drop-shadow-lg"
       data-testid="img-resources-icon"
     />
   );
