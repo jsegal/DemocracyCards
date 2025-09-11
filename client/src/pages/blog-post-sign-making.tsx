@@ -6,7 +6,18 @@ import heroImage from "@assets/generated_images/Friends_making_readable_protest_
 export default function BlogPostSignMaking() {
   return (
     <AppLayout>
-      {/* Navigation back to blog */}
+      {/* Hero Image at very top */}
+      <section className="relative h-[400px] md:h-[500px] overflow-hidden">
+        <img 
+          src={heroImage}
+          alt="Diverse friends gathered around a kitchen table making colorful protest signs"
+          className="absolute inset-0 w-full h-full object-cover"
+          data-testid="img-hero-sign-making"
+        />
+        <div className="absolute inset-0 bg-black bg-opacity-30"></div>
+      </section>
+
+      {/* Navigation back to blog - below hero image */}
       <section className="bg-white border-b">
         <div className="container mx-auto max-w-4xl px-4 py-4">
           <Link 
@@ -18,17 +29,6 @@ export default function BlogPostSignMaking() {
             Back to Stories of Impact
           </Link>
         </div>
-      </section>
-
-      {/* Hero Image */}
-      <section className="relative h-[400px] md:h-[500px] overflow-hidden">
-        <img 
-          src={heroImage}
-          alt="Diverse friends gathered around a kitchen table making colorful protest signs"
-          className="absolute inset-0 w-full h-full object-cover"
-          data-testid="img-hero-sign-making"
-        />
-        <div className="absolute inset-0 bg-black bg-opacity-30"></div>
       </section>
 
       {/* Article Content */}
