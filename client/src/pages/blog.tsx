@@ -6,10 +6,10 @@ export default function Blog() {
   const blogPosts = [
     {
       id: 1,
-      title: "How to show up in inspiring ways, make friends and allies",
-      excerpt: "Protest are a sign of the times we live in today. In this blog update we share inspiring ideas, tips, and resources to help you make a difference.",
+      title: "Activism by Artwork! A Sign of the Times",
+      excerpt: "Making change has never been more creative—or more fun. Learn how sign-making parties transform solitary advocacy into community building through creativity and friendship.",
       image: "/blog-protest.png",
-      link: "#"
+      link: "/blog/activism-by-artwork"
     },
     {
       id: 2,
