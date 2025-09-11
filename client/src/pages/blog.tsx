@@ -22,13 +22,14 @@ export default function Blog() {
 
   return (
     <AppLayout>
-      {/* Hero Banner - using your perfectly cropped image showing all 6 gardeners */}
-      <section className="relative">
-        {/* Your pre-cropped banner image at natural size */}
+      {/* Hero Banner - horizontal strip showing all 6 gardeners */}
+      <section className="relative h-[300px] md:h-[350px] overflow-hidden">
+        {/* Hero Image - positioned to show all 6 people horizontally */}
         <img 
-          src="/blog-hero-cropped.png" 
+          src="/blog-hero-final.png" 
           alt="Community garden with people"
-          className="w-full h-auto"
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ objectPosition: '50% 60%' }}
         />
         
         {/* Text overlay box at bottom */}

@@ -14,8 +14,7 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   return (
     <div className="min-h-full flex flex-col">
-      {/* Hide header on blog route */}
-      {location !== '/blog' && <AppHeader />}
+      <AppHeader />
       
       <main className="flex-1">
         {children}
