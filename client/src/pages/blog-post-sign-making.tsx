@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { AppLayout } from "@/components/AppLayout";
-import heroImage from "@assets/generated_images/Friends_making_protest_signs_together_95671741.png";
+import heroImage from "@assets/generated_images/Friends_making_readable_protest_signs_49f91f59.png";
 
 export default function BlogPostSignMaking() {
   return (
@@ -32,9 +32,9 @@ export default function BlogPostSignMaking() {
       </section>
 
       {/* Article Content */}
-      <article className="py-8 px-4">
+      <article className="py-8 px-4 bg-white">
         <div className="container mx-auto max-w-3xl">
-          <div className="bg-white rounded-lg">
+          <div className="px-6">
             {/* Title */}
             <header className="mb-8">
               <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-testid="text-article-title">
@@ -49,7 +49,7 @@ export default function BlogPostSignMaking() {
             </header>
 
             {/* Article Sections */}
-            <div className="prose prose-lg max-w-none">
+            <div className="prose prose-lg max-w-none px-4">
               <section className="mb-8">
                 <h2 className="text-2xl font-semibold text-gray-900 mb-4">Why Sign-Making Parties Work</h2>
                 <p className="text-gray-700 mb-4 leading-relaxed">
@@ -168,7 +168,7 @@ export default function BlogPostSignMaking() {
                 </p>
               </section>
 
-              <section className="bg-blue-50 p-6 rounded-lg">
+              <section className="bg-blue-50 p-6 rounded-lg mx-4">
                 <h2 className="text-2xl font-semibold text-gray-900 mb-4">Ready to Get Started?</h2>
                 <p className="text-gray-700 leading-relaxed">
                   The next time you feel frustrated about current events, grab some poster board instead of your phone. Invite friends over, make some signs, and watch how creativity transforms individual concern into collective power.
@@ -183,7 +183,7 @@ export default function BlogPostSignMaking() {
       </article>
 
       {/* Back to blog link at bottom */}
-      <section className="py-8 px-4 bg-gray-50">
+      <section className="py-8 px-4 bg-white">
         <div className="container mx-auto max-w-3xl text-center">
           <Link 
             href="/blog"
