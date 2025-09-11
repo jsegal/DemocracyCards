@@ -26,11 +26,11 @@ export function AppLayout({ children }: AppLayoutProps) {
           <div className="grid grid-cols-4 py-2 place-items-center">
             <Link 
               href="/"
-              className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-today ${
-                location === '/' ? 'nav-watercolor-active' : ''
+              className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 hover:text-cyan-400 active:text-cyan-400 focus-visible:text-cyan-400 ${
+                location === '/' ? 'text-cyan-400' : 'text-white'
               }`}
-              style={{ color: 'white' }}
               data-testid="nav-today"
+              aria-current={location === '/' ? 'page' : undefined}
             >
               <Home className="w-5 h-5 mb-1" />
               <span className="text-xs font-medium">Today</span>
@@ -38,11 +38,11 @@ export function AppLayout({ children }: AppLayoutProps) {
             
             <Link 
               href="/archive"
-              className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-archive ${
-                location === '/archive' ? 'nav-watercolor-active' : ''
+              className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 hover:text-cyan-400 active:text-cyan-400 focus-visible:text-cyan-400 ${
+                location === '/archive' ? 'text-cyan-400' : 'text-white'
               }`}
-              style={{ color: 'white' }}
               data-testid="nav-archive"
+              aria-current={location === '/archive' ? 'page' : undefined}
             >
               <Archive className="w-5 h-5 mb-1" />
               <span className="text-xs font-medium">Archive</span>
@@ -50,11 +50,11 @@ export function AppLayout({ children }: AppLayoutProps) {
             
             <Link 
               href="/resources"
-              className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-resources ${
-                location === '/resources' ? 'nav-watercolor-active' : ''
+              className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 hover:text-cyan-400 active:text-cyan-400 focus-visible:text-cyan-400 ${
+                location === '/resources' ? 'text-cyan-400' : 'text-white'
               }`}
-              style={{ color: 'white' }}
               data-testid="nav-resources"
+              aria-current={location === '/resources' ? 'page' : undefined}
             >
               <BookOpen className="w-5 h-5 mb-1" />
               <span className="text-xs font-medium">Resources</span>
@@ -62,11 +62,11 @@ export function AppLayout({ children }: AppLayoutProps) {
             
             <Link 
               href="/history"
-              className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 nav-watercolor-history ${
-                location === '/history' ? 'nav-watercolor-active' : ''
+              className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 hover:text-cyan-400 active:text-cyan-400 focus-visible:text-cyan-400 ${
+                location === '/history' ? 'text-cyan-400' : 'text-white'
               }`}
-              style={{ color: 'white' }}
               data-testid="nav-history"
+              aria-current={location === '/history' ? 'page' : undefined}
             >
               <Clock className="w-5 h-5 mb-1" />
               <span className="text-xs font-medium">History</span>
