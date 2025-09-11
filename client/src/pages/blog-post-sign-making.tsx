@@ -33,12 +33,12 @@ export default function BlogPostSignMaking() {
 
       {/* Article Content */}
       <article className="py-8 px-4 bg-white">
-        <div className="container mx-auto max-w-3xl">
-          <div className="px-6">
+        <div className="container mx-auto max-w-4xl">
+          <div className="px-2">
             {/* Title */}
             <header className="mb-8">
               <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-testid="text-article-title">
-                Activism by Artwork! A Sign of the Times
+                Activism by Artwork!<br />A Sign of the Times
               </h1>
               <p className="text-lg text-gray-600 leading-relaxed">
                 Making change has never been more creative—or more fun. In a world where civic engagement can feel overwhelming, sometimes the most powerful activism starts with a simple invitation: "Hey, want to come over and make some signs?"
@@ -49,7 +49,7 @@ export default function BlogPostSignMaking() {
             </header>
 
             {/* Article Sections */}
-            <div className="prose prose-lg max-w-none px-4">
+            <div className="max-w-none px-2">
               <section className="mb-8">
                 <h2 className="text-2xl font-semibold text-gray-900 mb-4">Why Sign-Making Parties Work</h2>
                 <p className="text-gray-700 mb-4 leading-relaxed">
@@ -64,13 +64,13 @@ export default function BlogPostSignMaking() {
                 <h2 className="text-2xl font-semibold text-gray-900 mb-4">Planning Your Sign-Making Gathering</h2>
                 
                 <h3 className="text-xl font-medium text-gray-800 mb-3">Essential Supplies</h3>
-                <ul className="text-gray-700 mb-6 space-y-2">
-                  <li>• Poster board or cardboard (various sizes)</li>
-                  <li>• Thick markers and paint pens (weather-resistant)</li>
-                  <li>• Acrylic paints and brushes</li>
-                  <li>• Stencils for clean lettering</li>
-                  <li>• Duct tape and wooden stakes</li>
-                  <li>• Pencils for sketching first</li>
+                <ul className="text-gray-700 mb-6 space-y-2 list-disc ml-6">
+                  <li>Poster board or cardboard (various sizes)</li>
+                  <li>Thick markers and paint pens (weather-resistant)</li>
+                  <li>Acrylic paints and brushes</li>
+                  <li>Stencils for clean lettering</li>
+                  <li>Duct tape and wooden stakes</li>
+                  <li>Pencils for sketching first</li>
                 </ul>
 
                 <h3 className="text-xl font-medium text-gray-800 mb-3">Space Setup</h3>
@@ -86,17 +86,17 @@ export default function BlogPostSignMaking() {
                 <h2 className="text-2xl font-semibold text-gray-900 mb-4">Message Ideas That Make Impact</h2>
                 
                 <h3 className="text-xl font-medium text-gray-800 mb-3">Voting and Democracy</h3>
-                <ul className="text-gray-700 mb-4 space-y-1">
-                  <li>• "Your Vote = Your Voice"</li>
-                  <li>• "Democracy Depends on You"</li>
-                  <li>• "Make Your Mark in November"</li>
+                <ul className="text-gray-700 mb-4 space-y-1 list-disc ml-6">
+                  <li>"Your Vote = Your Voice"</li>
+                  <li>"Democracy Depends on You"</li>
+                  <li>"Make Your Mark in November"</li>
                 </ul>
 
                 <h3 className="text-xl font-medium text-gray-800 mb-3">Community Engagement</h3>
-                <ul className="text-gray-700 mb-4 space-y-1">
-                  <li>• "Local Action, Global Change"</li>
-                  <li>• "Neighbors Helping Neighbors"</li>
-                  <li>• "Community Over Competition"</li>
+                <ul className="text-gray-700 mb-4 space-y-1 list-disc ml-6">
+                  <li>"Local Action, Global Change"</li>
+                  <li>"Neighbors Helping Neighbors"</li>
+                  <li>"Community Over Competition"</li>
                 </ul>
 
                 <h3 className="text-xl font-medium text-gray-800 mb-3">Issue-Specific Messages</h3>
@@ -138,10 +138,10 @@ export default function BlogPostSignMaking() {
                 </p>
 
                 <h3 className="text-xl font-medium text-gray-800 mb-3">Digital Extensions</h3>
-                <ul className="text-gray-700 mb-4 space-y-2">
-                  <li>• Create a group chat for sharing news and event information</li>
-                  <li>• Start a social media group to coordinate future actions</li>
-                  <li>• Plan follow-up activities like letter-writing parties or community volunteering</li>
+                <ul className="text-gray-700 mb-4 space-y-2 list-disc ml-6">
+                  <li>Create a group chat for sharing news and event information</li>
+                  <li>Start a social media group to coordinate future actions</li>
+                  <li>Plan follow-up activities like letter-writing parties or community volunteering</li>
                 </ul>
               </section>
 
@@ -168,7 +168,7 @@ export default function BlogPostSignMaking() {
                 </p>
               </section>
 
-              <section className="bg-blue-50 p-6 rounded-lg mx-4">
+              <section className="bg-blue-50 p-6 rounded-lg mx-2">
                 <h2 className="text-2xl font-semibold text-gray-900 mb-4">Ready to Get Started?</h2>
                 <p className="text-gray-700 leading-relaxed">
                   The next time you feel frustrated about current events, grab some poster board instead of your phone. Invite friends over, make some signs, and watch how creativity transforms individual concern into collective power.
