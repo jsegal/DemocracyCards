@@ -127,6 +127,13 @@ export function AppLayout({ children }: AppLayoutProps) {
                 >
                   Feedback
                 </Link>
+                <Link 
+                  href="/blog"
+                  className="block text-muted-foreground hover:text-foreground transition-colors"
+                  data-testid="link-blog"
+                >
+                  Blog
+                </Link>
               </div>
             </div>
             
