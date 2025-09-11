@@ -15,30 +15,42 @@ export default function Blog() {
       id: 2,
       title: "Stick up for your rights! Be Creative and spread hope.",
       excerpt: "Putting up stickers in spots where you get permission to place them can help people know they are not alone and inspire them to join your efforts.",
-      image: "/blog-stickers.png",
+      image: "/blog-stickers.png", 
       link: "#"
     }
   ];
 
   return (
     <AppLayout>
-      {/* Hero Section */}
-      <section className="relative">
-        <div className="h-80 bg-cover bg-center bg-gray-300 flex items-end" 
-             style={{ 
-               backgroundImage: 'linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url("/blog-hero.png")',
-               backgroundSize: 'cover',
-               backgroundPosition: 'center'
-             }}>
-          <div className="container mx-auto px-4 pb-8">
-            <div className="bg-white rounded-lg p-6 max-w-md">
-              <h1 className="text-xl font-bold text-gray-900 mb-2">
-                STORIES OF IMPACT: Your Community in Action
-              </h1>
-              <p className="text-gray-700 text-sm">
-                Learn how you can get started with your daily action card ideas with our latest blog updates!
-              </p>
+      {/* Full-screen Hero Section */}
+      <section className="relative h-screen -mt-16 bg-cover bg-center" 
+               style={{ 
+                 backgroundImage: 'url("/blog-hero.png")',
+                 backgroundSize: 'cover',
+                 backgroundPosition: 'center'
+               }}>
+        {/* Dark overlay for better text readability */}
+        <div className="absolute inset-0 bg-black/30"></div>
+        
+        {/* Header overlay */}
+        <div className="absolute top-0 left-0 right-0 z-10 pt-16 px-4">
+          <div className="flex items-center gap-2 mb-8">
+            <div className="w-8 h-8 bg-white rounded flex items-center justify-center">
+              <span className="text-blue-600 font-bold">✓</span>
             </div>
+            <h1 className="text-white text-xl font-semibold">Democracy Wins!</h1>
+          </div>
+        </div>
+        
+        {/* Text overlay box positioned like in mockup */}
+        <div className="absolute bottom-32 left-4 right-4 z-10">
+          <div className="bg-white rounded-lg p-6 max-w-sm">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
+              STORIES OF IMPACT: Your Community in Action
+            </h2>
+            <p className="text-gray-700 text-sm">
+              Learn how you can get started with your daily action card ideas with our latest blog updates!
+            </p>
           </div>
         </div>
       </section>
