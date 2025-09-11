@@ -72,7 +72,7 @@ export default function Blog() {
                   </p>
                   <Link 
                     href={post.link}
-                    className="text-cyan-400 hover:text-cyan-500 text-sm font-medium transition-colors"
+                    className="text-blue-600 hover:text-blue-700 text-sm font-medium transition-colors"
                     data-testid={`link-continue-reading-${post.id}`}
                   >
                     Continue Reading →
