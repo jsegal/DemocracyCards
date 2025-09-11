@@ -279,8 +279,8 @@ export default function Share() {
                       <TooltipTrigger asChild>
                         {ButtonComponent}
                       </TooltipTrigger>
-                      <TooltipContent className="bg-blue-800 text-white border-blue-600">
-                        <p className="text-sm">Click to share on LinkedIn, then paste for a great starter caption!</p>
+                      <TooltipContent className="bg-blue-800 text-white border-blue-600 max-w-[200px]">
+                        <p className="text-xs">Click to share + paste for starter caption!</p>
                       </TooltipContent>
                     </Tooltip>
                   );
