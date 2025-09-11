@@ -22,8 +22,8 @@ export default function Blog() {
 
   return (
     <AppLayout>
-      {/* Full-screen Hero Section with CENTERED "Democracy Wins!" like mockup */}
-      <section className="relative min-h-screen flex items-center justify-center">
+      {/* Full-screen Hero Section exactly like mockup */}
+      <section className="relative min-h-screen">
         {/* Hero Image */}
         <img 
           src="/blog-hero-final.png" 
@@ -34,15 +34,13 @@ export default function Blog() {
         {/* Light gradient overlay for text readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/15 to-transparent"></div>
         
-        {/* CENTERED "Democracy Wins!" - PROMINENT like in mockup, not corner badge */}
-        <div className="relative z-10 text-center px-4">
-          <div className="flex items-center justify-center gap-3 mb-8">
-            <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
-              <span className="text-blue-600 font-bold text-xl">✓</span>
+        {/* "Democracy Wins!" header with dark background bar like in mockup */}
+        <div className="absolute top-0 left-0 right-0 z-10" style={{ backgroundColor: 'rgba(6, 29, 113, 0.9)' }}>
+          <div className="flex items-center gap-2 px-4 py-3">
+            <div className="w-8 h-8 bg-white rounded flex items-center justify-center">
+              <span className="text-blue-600 font-bold">✓</span>
             </div>
-            <h1 className="text-white text-4xl md:text-5xl font-bold drop-shadow-lg">
-              Democracy Wins!
-            </h1>
+            <h1 className="text-white text-xl font-semibold">Democracy Wins!</h1>
           </div>
         </div>
         
