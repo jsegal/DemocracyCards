@@ -33,16 +33,17 @@ export default function Blog() {
         />
         
         
-        {/* Small Stories of Impact text overlay at very bottom */}
-        <div className="absolute bottom-4 left-4 z-10">
-          <div className="bg-white shadow-lg rounded-lg p-4 max-w-md">
-            <h2 className="text-lg font-bold text-gray-900 mb-1">
-              STORIES OF IMPACT: Your Community in Action
-            </h2>
-            <p className="text-gray-700 text-sm">
-              Learn how you can get started with your daily action card ideas with our latest blog updates!
-            </p>
-          </div>
+      </section>
+
+      {/* Stories of Impact text box - overlaps bottom of hero slightly */}
+      <section className="px-4 -mt-16 relative z-10">
+        <div className="bg-white shadow-lg rounded-lg p-6 max-w-2xl mx-auto">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+            STORIES OF IMPACT: Your Community in Action
+          </h2>
+          <p className="text-gray-700">
+            Learn how you can get started with your daily action card ideas with our latest blog updates!
+          </p>
         </div>
       </section>
 
