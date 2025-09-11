@@ -190,6 +190,81 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Server-side rendered card pages for social sharing
+  app.get('/card/:date', async (req, res) => {
+    try {
+      const { date } = req.params;
+      const { userId = 'social-preview', tz = 'UTC' } = req.query;
+      
+      const cards = await storage.getCards();
+      const todayCard = getDailyCard(userId as string, cards, date, tz as string);
+      
+      if (!todayCard) {
+        return res.status(404).send('Card not found');
+      }
+
+      const cardTitle = todayCard.title || `Democracy Action Card - ${date}`;
+      const cardDescription = todayCard.alt || "Today's civic engagement action to strengthen our democracy. Small actions that make a big difference!";
+      const cardImageUrl = `${req.protocol}://${req.get('host')}/cards/${todayCard.filename}`;
+      const cardUrl = `${req.protocol}://${req.get('host')}/card/${date}`;
+
+      const html = `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    
+    <!-- Primary Meta Tags -->
+    <title>${cardTitle} | Democracy Wins!</title>
+    <meta name="title" content="${cardTitle} | Democracy Wins!">
+    <meta name="description" content="${cardDescription}">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="${cardTitle}">
+    <meta property="og:description" content="${cardDescription}">
+    <meta property="og:image" content="${cardImageUrl}">
+    <meta property="og:url" content="${cardUrl}">
+    <meta property="og:site_name" content="Democracy Wins!">
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:type" content="image/png">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="${cardTitle}">
+    <meta property="twitter:description" content="${cardDescription}">
+    <meta property="twitter:image" content="${cardImageUrl}">
+    
+    <script>
+      // Redirect to the React app after social scrapers get the meta tags
+      if (navigator.userAgent.includes('facebookexternalhit') || 
+          navigator.userAgent.includes('Twitterbot') ||
+          navigator.userAgent.includes('LinkedInBot')) {
+        // Keep the meta tags for social scrapers
+      } else {
+        // Redirect users to the React app
+        window.location.href = '/#/card/${date}';
+      }
+    </script>
+  </head>
+  <body>
+    <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+      <h1>${cardTitle}</h1>
+      <img src="${cardImageUrl}" alt="${cardDescription}" style="max-width: 100%; height: auto; margin: 20px 0;">
+      <p>${cardDescription}</p>
+      <p><a href="/">View on Democracy Wins!</a></p>
+    </div>
+  </body>
+</html>`;
+
+      res.send(html);
+    } catch (error) {
+      console.error('Error serving card page:', error);
+      res.status(500).send('Internal server error');
+    }
+  });
+
   app.get('/api/resources', async (req, res) => {
     try {
       const resources = await storage.getResources();
