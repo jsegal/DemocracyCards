@@ -51,7 +51,7 @@ export default function BlogPostSignMaking() {
             {/* Article Sections */}
             <div className="max-w-none px-2">
               <section className="mb-8">
-                <h2 className="text-2xl font-semibold text-gray-900 mb-4">Why Sign-Making Parties Work</h2>
+                <h2 className="text-2xl font-semibold text-gray-900 mb-4">Why Are Sign-Making Parties So Awesome</h2>
                 <p className="text-gray-700 mb-4 leading-relaxed">
                   Community engagement feels less daunting when it's social. When you invite friends over to create protest signs, you're doing more than crafting cardboard messages—you're building a movement one conversation at a time.
                 </p>
