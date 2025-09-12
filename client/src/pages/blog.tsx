@@ -14,9 +14,9 @@ export default function Blog() {
     {
       id: 2,
       title: "Stick up for your rights! Be Creative and spread hope.",
-      excerpt: "Putting up stickers in spots where you get permission to place them can help people know they are not alone and inspire them to join your efforts.",
+      excerpt: "Ever wanted to reach people you'll never meet with your most important message for years into the future? Learn how permission-based sticker campaigns create lasting visibility for democracy.",
       image: "/blog-stickers.png", 
-      link: "#"
+      link: "/blog/stick-up-for-your-rights"
     }
   ];
 
