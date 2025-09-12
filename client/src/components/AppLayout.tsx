@@ -1,7 +1,7 @@
 import { AppHeader } from "./AppHeader";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Link, useLocation } from "wouter";
-import { Home, Archive, BookOpen, Clock, Info } from "lucide-react";
+import { Home, Archive, BookOpen, Clock, Info, PenTool } from "lucide-react";
 import { SiX, SiFacebook, SiInstagram, SiBluesky } from "react-icons/si";
 
 interface AppLayoutProps {
@@ -23,7 +23,7 @@ export function AppLayout({ children }: AppLayoutProps) {
       {/* Mobile Navigation */}
       {isMobile && (
         <nav className="fixed bottom-0 left-0 right-0 border-t border-border z-40" style={{ backgroundColor: '#061d71' }}>
-          <div className="grid grid-cols-4 py-2 place-items-center">
+          <div className="grid grid-cols-5 py-2 place-items-center">
             <Link 
               href="/"
               className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 hover:text-cyan-400 active:text-cyan-400 focus-visible:text-cyan-400 ${
@@ -34,6 +34,18 @@ export function AppLayout({ children }: AppLayoutProps) {
             >
               <Home className="w-5 h-5 mb-1" />
               <span className="text-xs font-medium">Today</span>
+            </Link>
+            
+            <Link 
+              href="/blog"
+              className={`flex flex-col items-center py-3 px-2 mx-1 rounded-xl transition-all duration-300 hover:text-cyan-400 active:text-cyan-400 focus-visible:text-cyan-400 ${
+                location.startsWith('/blog') ? 'text-cyan-400' : 'text-white'
+              }`}
+              data-testid="nav-blog"
+              aria-current={location.startsWith('/blog') ? 'page' : undefined}
+            >
+              <PenTool className="w-5 h-5 mb-1" />
+              <span className="text-xs font-medium">Blog</span>
             </Link>
             
             <Link 
