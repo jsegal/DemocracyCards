@@ -45,8 +45,9 @@ Preferred communication style: Simple, everyday language.
 - **Social Sharing**: Web Share API with fallback to custom share menu for multiple platforms
 
 ### Blog System
-- **Individual Blog Posts**: Complete blog post pages with routing like `/blog/activism-by-artwork` and `/blog/stick-up-for-your-rights`
+- **Individual Blog Posts**: Complete blog post pages with routing like `/blog/activism-by-artwork`, `/blog/stick-up-for-your-rights`, and `/blog/shine-bright-blue-dot`
 - **Content Structure**: Full-featured articles with hero images, comprehensive sections, and practical information
+- **BlogPostTemplate Component**: Reusable template system standardizing hero images, navigation, typography, and mobile optimization
 - **Navigation Integration**: Blog accessible via mobile navigation icon and proper cross-linking between posts
 - **Mobile Optimization**: Custom blog icon in bottom navigation for prominent mobile access
 
