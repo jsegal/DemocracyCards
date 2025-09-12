@@ -17,6 +17,13 @@ export default function Blog() {
       excerpt: "Ever wanted to reach people you'll never meet with your most important message for years into the future? Learn how permission-based sticker campaigns create lasting visibility for democracy.",
       image: "/blog-stickers.png", 
       link: "/blog/stick-up-for-your-rights"
+    },
+    {
+      id: 3,
+      title: "Shine bright! Supporting progressive voices in conservative territory",
+      excerpt: "Imagine being a lifelong Democrat and progressive in a deep red state - how isolating that can feel? Learn how to help them feel seen, supported, and less alone through social media solidarity.",
+      image: "/blog-blue-dot.png", 
+      link: "/blog/shine-bright-blue-dot"
     }
   ];
 

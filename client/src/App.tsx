@@ -14,6 +14,7 @@ import History from "@/pages/history";
 import Blog from "@/pages/blog";
 import BlogPostSignMaking from "@/pages/blog-post-sign-making";
 import BlogPostStickers from "@/pages/blog-post-stickers";
+import BlogPostBlueDot from "@/pages/blog-post-blue-dot";
 import Share from "@/pages/share";
 import About from "@/pages/about";
 import Privacy from "@/pages/privacy";
@@ -43,6 +44,7 @@ function Router() {
       <Route path="/blog" component={Blog} />
       <Route path="/blog/activism-by-artwork" component={BlogPostSignMaking} />
       <Route path="/blog/stick-up-for-your-rights" component={BlogPostStickers} />
+      <Route path="/blog/shine-bright-blue-dot" component={BlogPostBlueDot} />
       <Route path="/share" component={Share} />
       <Route path="/about" component={About} />
       <Route path="/privacy" component={Privacy} />
