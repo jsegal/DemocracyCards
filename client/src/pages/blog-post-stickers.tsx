@@ -1,8 +1,7 @@
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { AppLayout } from "@/components/AppLayout";
-// Temporary placeholder - will be replaced with generated stickers image
-import heroImage from "@assets/generated_images/Friends_making_readable_protest_signs_49f91f59.png";
+import heroImage from "@assets/image_1757648615773.png";
 
 export default function BlogPostStickers() {
   return (
@@ -11,7 +10,7 @@ export default function BlogPostStickers() {
       <section className="relative h-[400px] md:h-[500px] overflow-hidden">
         <img 
           src={heroImage}
-          alt="Diverse people placing colorful democracy stickers on a community bulletin board"
+          alt="People placing democracy and activism stickers in various public spaces"
           className="absolute inset-0 w-full h-full object-cover"
           data-testid="img-hero-stickers"
         />
