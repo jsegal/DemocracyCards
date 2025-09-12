@@ -11,7 +11,7 @@ export default function BlogPostStickers() {
         <img 
           src={heroImage}
           alt="People placing democracy and activism stickers in various public spaces"
-          className="absolute inset-0 w-full h-full object-cover filter brightness-115 contrast-105 saturate-110"
+          className="absolute inset-0 w-full h-full object-cover filter brightness-[1.15] contrast-105 saturate-110"
           data-testid="img-hero-stickers"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-transparent"></div>
