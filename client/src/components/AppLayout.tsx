@@ -1,7 +1,8 @@
 import { AppHeader } from "./AppHeader";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Link, useLocation } from "wouter";
-import { Home, Archive, BookOpen, Clock, Info, PenTool } from "lucide-react";
+import { Home, Archive, BookOpen, Clock, Info } from "lucide-react";
+import blogIcon from "@assets/image_1757639468777.png";
 import { SiX, SiFacebook, SiInstagram, SiBluesky } from "react-icons/si";
 
 interface AppLayoutProps {
@@ -44,7 +45,13 @@ export function AppLayout({ children }: AppLayoutProps) {
               data-testid="nav-blog"
               aria-current={location.startsWith('/blog') ? 'page' : undefined}
             >
-              <PenTool className="w-5 h-5 mb-1" />
+              <img 
+                src={blogIcon} 
+                alt="Blog" 
+                className={`w-5 h-5 mb-1 transition-all duration-300 ${
+                  location.startsWith('/blog') ? 'brightness-0 invert' : 'brightness-0 invert opacity-80'
+                }`}
+              />
               <span className="text-xs font-medium">Blog</span>
             </Link>
             
