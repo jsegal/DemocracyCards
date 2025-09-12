@@ -38,11 +38,10 @@ export default function BlogPostStickers() {
             {/* Title */}
             <header className="mb-8">
               <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-testid="text-article-title">
-                <span className="inline-block">Stick up</span>{' '}
-                <span className="inline-block">for your</span>{' '}
-                <span className="inline-block">rights! Be</span>{' '}
-                <span className="inline-block">Creative and</span>{' '}
-                <span className="inline-block">spread hope</span>
+                Stick up<br />
+                for your rights!<br />
+                Be creative and<br />
+                spread hope!
               </h1>
               <p className="text-lg text-gray-600 leading-relaxed font-medium mb-4">
                 Ever wanted to reach people you'll never meet with your most important message for years into the future? Stick around and read this!
