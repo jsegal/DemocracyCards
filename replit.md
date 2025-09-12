@@ -44,6 +44,12 @@ Preferred communication style: Simple, everyday language.
 - **Push Notifications**: VAPID keys for browser push notifications (optional)
 - **Social Sharing**: Web Share API with fallback to custom share menu for multiple platforms
 
+### Blog System
+- **Individual Blog Posts**: Complete blog post pages with routing like `/blog/activism-by-artwork` and `/blog/stick-up-for-your-rights`
+- **Content Structure**: Full-featured articles with hero images, comprehensive sections, and practical information
+- **Navigation Integration**: Blog accessible via mobile navigation icon and proper cross-linking between posts
+- **Mobile Optimization**: Custom blog icon in bottom navigation for prominent mobile access
+
 ## External Dependencies
 
 ### Core Dependencies
