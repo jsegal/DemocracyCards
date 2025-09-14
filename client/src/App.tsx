@@ -31,6 +31,7 @@ import AdminCards from "@/pages/admin/cards";
 import AdminResources from "@/pages/admin/resources";
 import AdminSettings from "@/pages/admin/settings";
 import AdminVerify2FA from "@/pages/admin/verify-2fa";
+import AdminVerifyCards from "@/pages/admin/verify-cards";
 
 import NotFound from "@/pages/not-found";
 
@@ -63,6 +64,7 @@ function Router() {
       <Route path="/admin/cards" component={AdminCards} />
       <Route path="/admin/resources" component={AdminResources} />
       <Route path="/admin/settings" component={AdminSettings} />
+      <Route path="/admin/verify-cards" component={AdminVerifyCards} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />
