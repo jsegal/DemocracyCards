@@ -165,28 +165,28 @@ export function AppLayout({ children }: AppLayoutProps) {
                   className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center hover:bg-muted/80 transition-colors"
                   aria-label="Twitter"
                 >
-                  <SiX className="w-4 h-4 text-muted-foreground" />
+                  <SiX className="w-4 h-4 text-muted-foreground hover:text-primary transition-colors" />
                 </a>
                 <a 
                   href="#" 
                   className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center hover:bg-muted/80 transition-colors"
                   aria-label="Facebook"
                 >
-                  <SiFacebook className="w-4 h-4 text-muted-foreground" />
+                  <SiFacebook className="w-4 h-4 text-muted-foreground hover:text-primary transition-colors" />
                 </a>
                 <a 
                   href="#" 
                   className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center hover:bg-muted/80 transition-colors"
                   aria-label="Instagram"
                 >
-                  <SiInstagram className="w-4 h-4 text-muted-foreground" />
+                  <SiInstagram className="w-4 h-4 text-muted-foreground hover:text-primary transition-colors" />
                 </a>
                 <a 
                   href="#" 
                   className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center hover:bg-muted/80 transition-colors"
                   aria-label="Bluesky"
                 >
-                  <SiBluesky className="w-4 h-4 text-muted-foreground" />
+                  <SiBluesky className="w-4 h-4 text-muted-foreground hover:text-primary transition-colors" />
                 </a>
               </div>
             </div>
