@@ -37,9 +37,8 @@ export function AppLayout({ children }: AppLayoutProps) {
               <img 
                 src={logoImage} 
                 alt="Today" 
-                className={`w-5 h-5 mb-1 transition-all duration-300 ${
-                  location === '/' ? 'brightness-0 invert' : 'brightness-0 invert opacity-80'
-                }`}
+                className="w-5 h-5 mb-1"
+                style={{ filter: location === '/' ? 'brightness(0) invert(1)' : 'brightness(0) invert(1) opacity(0.8)' }}
               />
               <span className="text-xs font-medium">Today</span>
             </Link>
@@ -107,13 +106,11 @@ export function AppLayout({ children }: AppLayoutProps) {
           <div className="grid md:grid-cols-3 gap-8">
             <div>
               <div className="flex items-center justify-center space-x-2 mb-4">
-                <div className="w-6 h-6 bg-primary rounded-lg flex items-center justify-center">
-                  <img 
-                    src={logoImage} 
-                    alt="Democracy Wins! logo" 
-                    className="w-4 h-4 brightness-0 invert"
-                  />
-                </div>
+                <img 
+                  src={logoImage} 
+                  alt="Democracy Wins! logo" 
+                  className="w-8 h-8"
+                />
                 <span className="font-semibold text-foreground">Democracy Wins!</span>
               </div>
               <p className="text-sm text-foreground mb-3 text-center">
