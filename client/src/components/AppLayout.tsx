@@ -149,7 +149,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                 </Link>
                 <Link 
                   href="/blog"
-                  className="block text-muted-foreground hover:text-primary transition-colors"
+                  className="block text-muted-foreground hover:text-cyan-400 transition-colors"
                   data-testid="link-blog"
                 >
                   Blog
