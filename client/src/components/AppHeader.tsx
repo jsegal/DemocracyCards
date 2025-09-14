@@ -33,7 +33,7 @@ export function AppHeader() {
             <img 
               src={logoImage} 
               alt="Democracy Wins! logo" 
-              className="w-8 h-8"
+              className="w-10 h-10"
             />
             <h1 className="text-xl font-bold text-white">Democracy Wins!</h1>
           </Link>
