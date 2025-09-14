@@ -149,7 +149,13 @@ export function AppLayout({ children }: AppLayoutProps) {
                 </Link>
                 <Link 
                   href="/blog"
-                  className="block text-muted-foreground hover:text-cyan-400 transition-colors"
+                  className="block text-muted-foreground transition-colors"
+                  style={{ 
+                    color: 'rgb(156, 163, 175)',
+                    transition: 'color 0.3s ease'
+                  }}
+                  onMouseEnter={(e) => (e.target as HTMLElement).style.color = '#06b6d4'}
+                  onMouseLeave={(e) => (e.target as HTMLElement).style.color = 'rgb(156, 163, 175)'}
                   data-testid="link-blog"
                 >
                   Blog
