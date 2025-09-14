@@ -8,6 +8,38 @@ Democracy Wins! is a mobile-first Progressive Web App (PWA) that delivers daily 
 
 Preferred communication style: Simple, everyday language.
 
+### Image Generation Guidelines
+
+All editorial blog header images must follow these requirements:
+
+**Image Size & Quality**
+- Optimal size: 3200×1600 pixels
+- Minimum acceptable: 1920×1000 pixels
+- Format: WebP, target 500–800 KB after compression
+
+**Composition**
+- Keep main subjects centered within the middle 40–60% of the frame for safe cropping.
+- Ensure center-safe composition for both desktop (wide crop) and mobile (square crop).
+- Do not crop faces or cut off people awkwardly.
+- Use aspect ratio 16:9, 3:2, or 2:1, with extra vertical space for flexible cropping.
+
+**Style & Tone**
+- Show real people engaged in the civic action described.
+- People should appear natural, diverse in age, ethnicity, and gender.
+- Atmosphere should be hopeful, uplifting, and human-centered.
+- Use natural light, warm tones, and approachable, authentic expressions.
+
+**Text & Signs**
+- If signs or text are shown, make them look handwritten, casual, and realistic, not printed perfectly.
+- Do not include gibberish or typos.
+- If the action doesn't require text, omit it completely.
+
+**Avoid**
+- Overly bright or over-processed images (template already adjusts contrast/brightness).
+- Cluttered backgrounds.
+- Unrealistic or distorted human features.
+- Cropped or incomplete people.
+
 ## System Architecture
 
 ### Frontend Architecture
