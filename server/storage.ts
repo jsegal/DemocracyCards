@@ -2,7 +2,7 @@ import { type Card, type Resource, type AppState, type InsertCard, type UpdateCa
 import { randomUUID } from "crypto";
 import fs from "fs/promises";
 import path from "path";
-import { hashPassword } from "./lib/auth";
+import { hashPassword, hashEmail } from "./lib/auth";
 
 const DB_KEY = 'dw:state';
 const BACKUPS_DIR = path.join(process.cwd(), 'backups');
@@ -122,7 +122,7 @@ export class MemStorage implements IStorage {
           captionTemplate: "Today's #DemocracyWins action: {title}.\nDo one small thing to strengthen democracy. 💪\n{permalink}\n#Vote #CivicAction #Democracy",
         },
         admin: {
-          emailHash: 'segalsmail@gmail.com', // In real app, this would be hashed
+          emailHash: hashEmail('admin@democracywins.com'),
           passwordHash: adminPasswordHash,
           twoFA: {
             mode: 'disabled',
