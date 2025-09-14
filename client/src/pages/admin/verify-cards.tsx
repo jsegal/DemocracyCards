@@ -9,63 +9,10 @@ import Tesseract from 'tesseract.js';
 import { diff_match_patch } from 'diff-match-patch';
 // @ts-ignore - string-similarity doesn't have types
 import { compareTwoStrings } from 'string-similarity';
+import { CARD_TEXTS, DATA_VERSION } from '@/data/cards';
 
-// CORRECTED CSV data (verified against actual card images on 2025-09-14)
-const currentCSVData = [
-  "Post protest stickers or posters in visible spots. Use coffee shops, bulletin boards, or your car.",
-  "Post protest stickers or posters in visible spots. Use coffee shops, bulletin boards, or your car.",
-  "Search 'Blue Dot in Red State' online. Repost their content and send support so they know they are not alone.",
-  "Print protest signs & memes from activism sites and community groups. Share them or hang them in your neighborhood.",
-  "Launch a podcast or video series. Tell your story, highlight activism, or interview advocates. Story telling is very powerful!",
-  "Submit an op-ed or letter to the editor. Focus on threats to democracy and civil liberties. How will recent cuts impact your family and neighbors?",
-  "Join a local civic group like Indivisible. Attend meetings and take part in actions. Exchange contact information with kind people you meet there.",
-  "Share and celebrate civic wins online or in person. We win by lifting others up, not tearing others down! Choose hope over despair.",
-  "Paint or chalk murals and positive messages in public spaces. Of course, obey local laws.",
-  "Organize or join a musical flash mob, sit-in vigil, or street performance. Protest creatively!",
-  "Start or share petitions. Use props or art to grab public attention. What issues do you care about most right now?",
-  "Volunteer to run voter registration tables at local events.",
-  "Go door-to-door or distribute leaflets about candidates you support in upcoming elections and key issues.",
-  "Spark kind conversations with strangers. A sincere compliment goes a long way these days! Talk about the America you want to see.",
-  "Volunteer to speak at a local public school about how Democracy works and helps all of us!",
-  "Call or write your state representatives. Share your concerns and expectations. Hold them accountable!",
-  "Call your United State's Senators and share your ideas and views about the issues that matter most to you.",
-  "Post with hashtags like #NotNormal or #DontNormalize. #LibertyAndJusticeNow Encourage others to join.",
-  "Donate to or volunteer with any great pro-democracy organization, or to a candidate you believe in. They always need more help. You make a difference!",
-  "Hold teach-ins or workshops at libraries, parks, or community centers. Everyone needs to learn more.",
-  "Encourage three people in person or online. Find something you have in common. Share a button with them, and keep them hopeful.",
-  "Volunteer or fundraise for pro-democracy candidates who only take donations from actual voters like you.",
-  "Join or start a letter-writing campaign. Urge public figures like celebrities to speak out for justice & equality.",
-  "Attend a protest. Hold a sign in support of civil liberties and freedom. Protests give people hope and show them that they are not alone.",
-  "Search for and share uplifting videos about the power of local activism and democracy.",
-  "Publicly show support for vulnerable communities online and where you live. Any one of us can find ourselves in a vulnerable community next!",
-  "Start or join a food drive to support your local food bank.",
-  "Create a 'Democracy Pod' of four or five people you know so you can support each other and plan your activities together.",
-  "Coordinate with existing local groups and work together to boost your community's impact.",
-  "Check in with elderly neighbors and see if they need a ride to the polls. Listen to them, they know a lot and have been through a lot.",
-  "Keep learning about authoritarian threats and civil rights. Teach others as well. Read about our history and current events.",
-  "Challenge misinformation. Defend truth in everyday conversations. Arguing with people doesn't help. Instead, try to find common ground.",
-  "Host community meals or potlucks. Build trust, share stories, and talk about local issues. Make new friends & create activities together.",
-  "Organize neighborhood cleanups. Connect civic pride with civic engagement. These are our communities!",
-  "Create care packages for vulnerable neighbors. Add information about local resources and voting. Share some compassion.",
-  "Start a kindness campaign. Share notes, postcards, or small gifts with positive messages where people will find them and smile.",
-  "Form a book or film club. Discuss titles on civil rights, democracy, or social change. Lead a discussion afterwards.",
-  "Offer skill-sharing workshops. Teach digital safety, organizing tools, storytelling or something fun like cooking.",
-  "Build interfaith or intercultural circles. Strengthen our bonds across differences. It's all about love!",
-  "Hold listening sessions. Invite neighbors to share what they care about, focus on and brainstorm solutions to some of your mutual concerns.",
-  "Organize letters or postcards of love and hope. Send them to activists or people living in communities under attack.",
-  "Create pop-up libraries or info tables. Stock them with civic resources and democracy-focused reading, as well as other books people could enjoy.",
-  "Celebrate cultural and historic holidays tied to justice and freedom. Use them to spark reflection and action.",
-  "Host a Democracy Game Night with neighbors, work, or college friends. Play trivia or create board games around history, rights, and civic heroes to make learning fun.",
-  "Make art together. Create banners, puppets, or theater for joyful protest activities.",
-  "Start a neighborhood mutual aid group. Share rides, groceries, tools, childcare, or information.",
-  "Support local independent media. Share their work, donate, subscribe, or write stories about their stories to help keep truth alive.",
-  "Launch a Postcard Positivity Drive. Design and mail colorful postcards with messages of encouragement, reminders to vote, or invitations to local events.",
-  "Organize candlelight vigils. Honor those harmed by injustice and keep attention on urgent issues.",
-  "Build a neighborhood hope wall. Invite people to post notes on it about what they're fighting for and how they feel.",
-  "Partner with local schools. Help students practice civic engagement through art contests, debate, or public service projects.",
-  "Start a Community Music Jam. Invite local musicians to play songs of freedom and hope in a park or public space. Use it to gather people and share information."
-];
-
+// Using centralized card data to prevent drift between systems
+const currentCSVData = CARD_TEXTS;
 interface CardVerification {
   id: number;
   currentText: string;
@@ -92,7 +39,7 @@ export default function VerifyCards() {
     } else {
       // Initialize with current CSV data
       const initialData: CardVerification[] = [];
-      for (let i = 1; i <= 52; i++) {
+      for (let i = 1; i <= CARD_TEXTS.length; i++) {
         initialData.push({
           id: i,
           currentText: currentCSVData[i - 1] || "",
