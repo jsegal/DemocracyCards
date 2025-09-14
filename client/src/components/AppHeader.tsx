@@ -5,7 +5,7 @@ import { useTheme } from "./ThemeProvider";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import logoImage from "@assets/democracy-wins-logo.png";
+import logoImage from "@assets/new logo with white stroke 2_1757887152291.png";
 
 export function AppHeader() {
   const { theme, toggleTheme } = useTheme();
