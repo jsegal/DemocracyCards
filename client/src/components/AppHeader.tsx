@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Vote, Sun, Moon, Menu, X } from "lucide-react";
+import { Sun, Moon, Menu, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import logoImage from "@assets/democracy-wins-logo.png";
 
 export function AppHeader() {
   const { theme, toggleTheme } = useTheme();
@@ -29,9 +30,11 @@ export function AppHeader() {
             className="flex items-center space-x-3" 
             data-testid="link-home"
           >
-            <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
-              <Vote className="w-5 h-5 text-blue-600" />
-            </div>
+            <img 
+              src={logoImage} 
+              alt="Democracy Wins! logo" 
+              className="w-8 h-8"
+            />
             <h1 className="text-xl font-bold text-white">Democracy Wins!</h1>
           </Link>
           
