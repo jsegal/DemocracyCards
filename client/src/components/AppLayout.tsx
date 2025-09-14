@@ -1,8 +1,9 @@
 import { AppHeader } from "./AppHeader";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Link, useLocation } from "wouter";
-import { Home, Archive, BookOpen, Clock, Info } from "lucide-react";
+import { Archive, BookOpen, Clock, Info } from "lucide-react";
 import blogIcon from "@assets/image_1757639468777.png";
+import logoImage from "@assets/new logo with white stroke 2_1757887152291.png";
 import { SiX, SiFacebook, SiInstagram, SiBluesky } from "react-icons/si";
 
 interface AppLayoutProps {
@@ -33,7 +34,13 @@ export function AppLayout({ children }: AppLayoutProps) {
               data-testid="nav-today"
               aria-current={location === '/' ? 'page' : undefined}
             >
-              <Home className="w-5 h-5 mb-1" />
+              <img 
+                src={logoImage} 
+                alt="Today" 
+                className={`w-5 h-5 mb-1 transition-all duration-300 ${
+                  location === '/' ? 'brightness-0 invert' : 'brightness-0 invert opacity-80'
+                }`}
+              />
               <span className="text-xs font-medium">Today</span>
             </Link>
             
@@ -100,9 +107,11 @@ export function AppLayout({ children }: AppLayoutProps) {
           <div className="grid md:grid-cols-3 gap-8">
             <div>
               <div className="flex items-center justify-center space-x-2 mb-4">
-                <div className="w-6 h-6 bg-primary rounded-lg flex items-center justify-center">
-                  <Home className="w-4 h-4 text-primary-foreground" />
-                </div>
+                <img 
+                  src={logoImage} 
+                  alt="Democracy Wins! logo" 
+                  className="w-6 h-6"
+                />
                 <span className="font-semibold text-foreground">Democracy Wins!</span>
               </div>
               <p className="text-sm text-foreground mb-3 text-center">
