@@ -5,6 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 import { AppLayout } from "@/components/AppLayout";
 import { SiFacebook, SiX, SiBluesky, SiLinkedin, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { HiMail } from "react-icons/hi";
+import logoImage from "@assets/new logo with white stroke 2_1757887152291.png";
 import type { Card } from "@shared/schema";
 
 // Enhanced caption generation for social media sharing (shared with CardToday)
@@ -189,7 +190,11 @@ export function ShareMenu({ card, onClose, onHome }: ShareMenuProps) {
               className="text-white hover:bg-white/10 text-sm px-3 py-1"
               data-testid="button-home"
             >
-              <Home className="w-4 h-4 mr-1" />
+              <img 
+                src={logoImage} 
+                alt="Democracy Wins!" 
+                className="w-4 h-4 mr-1 brightness-0 invert"
+              />
               HOME
             </Button>
           </div>
