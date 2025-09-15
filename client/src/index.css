@@ -184,3 +184,8 @@
     animation: none;
   }
 }
+
+/* Fix for footer Blog link hover - override cascade conflicts */
+[data-testid="link-blog"]:hover {
+  color: hsl(var(--primary)) !important;
+}
