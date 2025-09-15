@@ -1,10 +1,11 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { HelmetProvider } from "react-helmet-async";
+import { useEffect, useLayoutEffect } from "react";
 
 // Public pages
 import Today from "@/pages/today";
@@ -37,6 +38,27 @@ import AdminVerify2FA from "@/pages/admin/verify-2fa";
 import AdminVerifyCards from "@/pages/admin/verify-cards";
 
 import NotFound from "@/pages/not-found";
+
+// ScrollManager component to handle scroll-to-top on route changes
+function ScrollManager() {
+  const [location] = useLocation();
+  
+  useEffect(() => {
+    // Disable browser scroll restoration to prevent conflicts
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
+  
+  useLayoutEffect(() => {
+    // Scroll to top on blog post navigation
+    if (location.startsWith('/blog/')) {
+      window.scrollTo(0, 0);
+    }
+  }, [location]);
+  
+  return null;
+}
 
 function Router() {
   return (
@@ -85,6 +107,7 @@ function App() {
         <ThemeProvider>
           <TooltipProvider>
             <Toaster />
+            <ScrollManager />
             <Router />
           </TooltipProvider>
         </ThemeProvider>

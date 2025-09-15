@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { AppLayout } from "@/components/AppLayout";
-import { ReactNode, useEffect } from "react";
+import { ReactNode } from "react";
 
 interface BlogPostTemplateProps {
   heroImage: string;
@@ -22,11 +22,6 @@ export function BlogPostTemplate({
   children,
   dataTestId = "blog-post"
 }: BlogPostTemplateProps) {
-  // Scroll to top when blog post loads
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <AppLayout>
       {/* Hero Image at very top */}
