@@ -101,9 +101,11 @@ export function AppLayout({ children }: AppLayoutProps) {
           <div className="grid md:grid-cols-3 gap-8">
             <div>
               <div className="flex items-center justify-center space-x-2 mb-4">
-                <div className="w-6 h-6 bg-primary rounded-lg flex items-center justify-center">
-                  <Home className="w-4 h-4 text-primary-foreground" />
-                </div>
+                <img 
+                  src={logoImage} 
+                  alt="Democracy Wins! logo" 
+                  className="w-6 h-6"
+                />
                 <span className="font-semibold text-foreground">Democracy Wins!</span>
               </div>
               <p className="text-sm text-foreground mb-3 text-center">
