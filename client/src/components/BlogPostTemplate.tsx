@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { AppLayout } from "@/components/AppLayout";
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 
 interface BlogPostTemplateProps {
   heroImage: string;
@@ -22,6 +22,11 @@ export function BlogPostTemplate({
   children,
   dataTestId = "blog-post"
 }: BlogPostTemplateProps) {
+  useEffect(() => {
+    // Always scroll to top when a blog post loads
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <AppLayout>
       {/* Anchor for top of page */}

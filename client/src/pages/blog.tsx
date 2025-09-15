@@ -99,7 +99,7 @@ export default function Blog() {
                     {post.excerpt}
                   </p>
                   <Link 
-                    href={`${post.link}#top`}
+                    href={post.link}
                     className="text-blue-600 hover:text-blue-700 text-sm font-medium transition-colors"
                     data-testid={`link-continue-reading-${post.id}`}
                   >
