@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { AppLayout } from "@/components/AppLayout";
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, useLayoutEffect } from "react";
 
 interface BlogPostTemplateProps {
   heroImage: string;
@@ -23,8 +23,22 @@ export function BlogPostTemplate({
   dataTestId = "blog-post"
 }: BlogPostTemplateProps) {
   useEffect(() => {
-    // Always scroll to top when a blog post loads
+    // Disable browser scroll restoration
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
+
+  useLayoutEffect(() => {
+    // Scroll to top immediately before browser paint
     window.scrollTo(0, 0);
+    
+    // Also set a timeout to handle any async scroll restoration
+    const timer = setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 50);
+    
+    return () => clearTimeout(timer);
   }, []);
 
   return (
