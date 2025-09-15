@@ -24,6 +24,27 @@ export default function Blog() {
       excerpt: "Imagine being a lifelong Democrat and progressive in a deep red state - how isolating that can feel? Learn how to help them feel seen, supported, and less alone through social media solidarity.",
       image: "/blog-blue-dot.png", 
       link: "/blog/shine-bright-blue-dot"
+    },
+    {
+      id: 4,
+      title: "Print Your Power! Democracy at Home, Change on the Streets",
+      excerpt: "Turn your home printer into a democracy tool! Learn how to download activism memes from social feeds, print them at home, and use guerrilla posting strategies from proven activist art sites.",
+      image: "/blog-protest.png",
+      link: "/blog/print-protest-signs"
+    },
+    {
+      id: 5,
+      title: "Your Voice, Your Story, Your Democracy Platform",
+      excerpt: "Ready to launch your podcast or video series? Get comprehensive resources for free platforms, direct setup links, and step-by-step guidance to amplify your democracy message to the world.",
+      image: "/blog-protest.png",
+      link: "/blog/launch-podcast-or-video"
+    },
+    {
+      id: 6,
+      title: "Your Voice in Print: Op-Eds That Defend Democracy",
+      excerpt: "Democracy faces real threats, and your local newspaper needs your voice. Learn practical submission strategies, writing templates, and timing guidance to get your op-ed published.",
+      image: "/blog-protest.png",
+      link: "/blog/submit-op-ed-or-letter"
     }
   ];
 
@@ -78,7 +99,7 @@ export default function Blog() {
                     {post.excerpt}
                   </p>
                   <Link 
-                    href={post.link}
+                    href={`${post.link}#top`}
                     className="text-blue-600 hover:text-blue-700 text-sm font-medium transition-colors"
                     data-testid={`link-continue-reading-${post.id}`}
                   >

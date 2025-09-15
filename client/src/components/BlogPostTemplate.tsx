@@ -24,6 +24,9 @@ export function BlogPostTemplate({
 }: BlogPostTemplateProps) {
   return (
     <AppLayout>
+      {/* Anchor for top of page */}
+      <div id="top" />
+      
       {/* Hero Image at very top */}
       <section className="relative h-[400px] md:h-[500px] overflow-hidden">
         <img 
