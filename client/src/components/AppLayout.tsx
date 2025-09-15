@@ -18,7 +18,7 @@ export function AppLayout({ children }: AppLayoutProps) {
     <div className="min-h-full flex flex-col">
       <AppHeader />
       
-      <main className="flex-1">
+      <main data-scroll-container className="flex-1">
         {children}
       </main>
 

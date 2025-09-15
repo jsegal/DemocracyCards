@@ -1,10 +1,11 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { HelmetProvider } from "react-helmet-async";
+import { useEffect } from "react";
 
 // Public pages
 import Today from "@/pages/today";
@@ -37,6 +38,36 @@ import AdminVerify2FA from "@/pages/admin/verify-2fa";
 import AdminVerifyCards from "@/pages/admin/verify-cards";
 
 import NotFound from "@/pages/not-found";
+
+// ScrollReset component to handle scroll-to-top on route changes
+function ScrollReset() {
+  const [location] = useLocation();
+  
+  useEffect(() => {
+    // Disable browser scroll restoration
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    
+    // Find the scroll container and reset its scroll position
+    const container = document.querySelector('[data-scroll-container]') || 
+                     document.scrollingElement || 
+                     document.documentElement;
+    
+    if (container) {
+      // Use requestAnimationFrame to ensure DOM is ready
+      requestAnimationFrame(() => {
+        (container as HTMLElement).scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        // Backup timeout to handle any async scroll restoration
+        setTimeout(() => {
+          (container as HTMLElement).scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        }, 0);
+      });
+    }
+  }, [location]);
+  
+  return null;
+}
 
 function Router() {
   return (
@@ -85,6 +116,7 @@ function App() {
         <ThemeProvider>
           <TooltipProvider>
             <Toaster />
+            <ScrollReset />
             <Router />
           </TooltipProvider>
         </ThemeProvider>
