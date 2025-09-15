@@ -15,6 +15,9 @@ import Blog from "@/pages/blog";
 import BlogPostSignMaking from "@/pages/blog-post-sign-making";
 import BlogPostStickers from "@/pages/blog-post-stickers";
 import BlogPostBlueDot from "@/pages/blog-post-blue-dot";
+import BlogPostPrintSigns from "@/pages/blog-post-print-signs";
+import BlogPostPodcastLaunch from "@/pages/blog-post-podcast-launch";
+import BlogPostOpEd from "@/pages/blog-post-op-ed";
 import Share from "@/pages/share";
 import DownloadCSV from "@/pages/download-csv";
 import About from "@/pages/about";
@@ -47,6 +50,9 @@ function Router() {
       <Route path="/blog/activism-by-artwork" component={BlogPostSignMaking} />
       <Route path="/blog/stick-up-for-your-rights" component={BlogPostStickers} />
       <Route path="/blog/shine-bright-blue-dot" component={BlogPostBlueDot} />
+      <Route path="/blog/print-protest-signs" component={BlogPostPrintSigns} />
+      <Route path="/blog/launch-podcast-or-video" component={BlogPostPodcastLaunch} />
+      <Route path="/blog/submit-op-ed-or-letter" component={BlogPostOpEd} />
       <Route path="/share" component={Share} />
       <Route path="/download-csv" component={DownloadCSV} />
       <Route path="/about" component={About} />

@@ -83,6 +83,51 @@ All editorial blog header images must follow these requirements:
 - **Navigation Integration**: Blog accessible via mobile navigation icon and proper cross-linking between posts
 - **Mobile Optimization**: Custom blog icon in bottom navigation for prominent mobile access
 
+#### Blog Content Guidelines & Structure
+
+**Template Components:**
+- Hero Image (mobile-optimized, brightened with filters)
+- Navigation (back to blog at top and bottom)
+- Article Header with title, hook, and description
+- Content sections (comprehensive, actionable)
+
+**Content Structure:**
+
+1. **Title**
+   - Punchy, memorable phrasing
+   - Strategic line breaks for impact (avoid single words alone)
+   - Action-oriented
+
+2. **Hook Paragraph**
+   - Compelling opening that grabs attention immediately
+   - Personal/relatable angle that draws readers in
+   - Sets up the "why this matters" premise
+
+3. **Description Paragraph**
+   - Explains the concept and value proposition
+   - Connects to broader democratic/civic engagement themes
+   - Transitions into practical content
+
+4. **Main Content Sections** (5-8 sections typically):
+   - **Why it works/matters** - the psychology/impact
+   - **Getting started** - practical first steps
+   - **Specific how-to guidance** - detailed instructions
+   - **Tools/resources** - where to get supplies, platforms to use
+   - **Examples** - concrete templates, scripts, captions
+   - **Building community** - how to involve others
+   - **Measuring impact** - signs of success
+   - **Call to action** - immediate next steps
+
+5. **Content Principles:**
+   - **Practical and actionable** - readers can implement immediately
+   - **Permission-based approaches** - legal, sustainable methods
+   - **Community building focus** - turning individual action into collective power
+   - **Empowering tone** - you can make a difference
+   - **Specific examples** - concrete templates and scripts
+   - **Democratic values** - tie back to strengthening democracy
+
+*This structure creates comprehensive, inspiring posts that transform individual frustration into collective civic action! Add two to three relevant editorial images in the blog sections that help build visual interest.*
+
 ## External Dependencies
 
 ### Core Dependencies
